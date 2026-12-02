@@ -1,116 +1,265 @@
-import { Megaphone, Workflow, Palette, Search, Code2, Video } from "lucide-react";
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Code2,
+  Megaphone,
+  Palette,
+  Search,
+  Video,
+  Workflow,
+} from "lucide-react";
 import "./hero-fonts.css";
 
 const reelSlots = [
   {
     id: "01",
-    label: "Performance Marketing",
-    category: "Paid Media",
-    video: "/videos/meta.mp4",
-    desc: "Google Ads, Meta Ads, and multi-channel campaigns engineered for measurable ROAS.",
+    line1: "Performance",
+    line2: "Marketing",
+    videoSrc: "/videos/meta.mp4",
+    title: "Performance Marketing reel",
+    description:
+      "Google Ads, Meta Ads, and multi-channel campaigns engineered for measurable ROAS.",
     Icon: Megaphone,
   },
   {
     id: "02",
-    label: "Business Automation",
-    category: "Operations",
-    video: "/videos/reels/busniess.mp4",
-    desc: "n8n-powered workflows that eliminate repetitive tasks and scale your operations.",
+    line1: "Business",
+    line2: "Automation",
+    videoSrc: "/videos/business.mp4",
+    title: "Business Automation reel",
+    description:
+      "n8n-powered workflows that eliminate repetitive tasks and scale your operations.",
     Icon: Workflow,
   },
   {
     id: "03",
-    label: "Search Engine Optimisation",
-    category: "SEO",
-    video: "/videos/seo.mp4",
-    desc: "On-page, off-page, technical SEO and backlink strategies that drive sustainable organic growth.",
-    Icon: Search,
-  },
-  {
-    id: "04",
-    label: "Design Creatives",
-    category: "Brand",
-    video: "/videos/design.mp4",
-    desc: "Scroll-stopping posters, social creatives and brand assets that convert attention into action.",
+    line1: "Design",
+    line2: "Creatives",
+    videoSrc: "/videos/design.mp4",
+    title: "Design Creatives reel",
+    description:
+      "Scroll-stopping posters, social creatives and brand assets that convert attention into action.",
     Icon: Palette,
   },
   {
+    id: "04",
+    line1: "Search Engine",
+    line2: "Optimisation",
+    videoSrc: "/videos/seo.mp4",
+    title: "Search Engine Optimisation reel",
+    description:
+      "On-page, off-page, technical SEO and backlink strategies that drive sustainable organic growth.",
+    Icon: Search,
+  },
+  {
     id: "05",
-    label: "Web Design & Development",
-    category: "Web",
-    video: "/videos/web.mp4",
-    desc: "High-converting websites and landing pages built for performance, not just looks.",
+    line1: "Web Design &",
+    line2: "Development",
+    videoSrc: "/videos/web.mp4",
+    title: "Web Design and Development reel",
+    description:
+      "High-converting websites and landing pages built for performance, not just looks.",
     Icon: Code2,
   },
   {
     id: "06",
-    label: "Video Production & Editing",
-    category: "Content",
-    video: "/videos/editing.mp4",
-    desc: "From concept to cut — reels, ads, and brand films that tell your growth story.",
+    line1: "Video Production",
+    line2: "& Editing",
+    videoSrc: "/videos/edit.mp4",
+    title: "Video Production and Editing reel",
+    description:
+      "From concept to cut — reels, ads, and brand films that tell your growth story.",
     Icon: Video,
   },
 ] as const;
 
 export default function ReelShowcase() {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [tappedId, setTappedId] = useState<string | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+  const lastPointerType = useRef<string>("mouse");
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const syncScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const ratio = maxScroll > 1 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 0;
+    setScrollProgress(ratio);
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft < maxScroll - 4);
+  }, []);
+
+  useEffect(() => {
+    syncScrollState();
+    const el = trackRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(syncScrollState);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [syncScrollState]);
+
+  const scrollByCard = (direction: -1 | 1) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector("article");
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 24 : 280;
+    el.scrollBy({ left: direction * step, behavior: "smooth" });
+  };
+
   return (
     <section
+      id="services"
       aria-label="Featured Social Reels"
-      className="relative w-full bg-[#BEEBFE] px-5 pt-20 pb-10 sm:px-8 sm:pt-28 sm:pb-14 lg:px-10 lg:pt-32"
+      className="relative w-full bg-[#BEEBFE] pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-4"
     >
-      <div className="mx-auto max-w-[1520px]">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-10 xl:gap-12">
+      <div className="w-full">
+        <div
+          ref={trackRef}
+          onScroll={syncScrollState}
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-5 px-5 py-4 sm:gap-6 sm:scroll-pl-8 sm:px-8 lg:gap-6 lg:scroll-pl-12 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {reelSlots.map((item) => {
             const Icon = item.Icon;
+            const isFlipped = hoveredId === item.id || tappedId === item.id;
+
             return (
               <article
                 key={item.id}
-                className="perspective-[1000px] group"
+                tabIndex={0}
+                aria-label={`${item.line1} ${item.line2} — flip card for details`}
+                onPointerDown={(e) => {
+                  lastPointerType.current = e.pointerType;
+                }}
+                onPointerEnter={(e) => {
+                  lastPointerType.current = e.pointerType;
+                  if (e.pointerType === "mouse") {
+                    setHoveredId(item.id);
+                  }
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse") {
+                    setHoveredId((prev) => (prev === item.id ? null : prev));
+                  }
+                }}
+                onClick={() => {
+                  if (lastPointerType.current !== "mouse") {
+                    setTappedId((prev) => (prev === item.id ? null : item.id));
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setTappedId((prev) => (prev === item.id ? null : item.id));
+                  }
+                }}
+                className="group h-[452px] w-[245px] shrink-0 snap-start cursor-pointer select-none outline-none [perspective:1200px] border border-[#0039FF]/25 hover:border-[#0039FF]/70 hover:shadow-[0_0_48px_rgba(0,57,255,0.25)] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
               >
                 <div
-                  className="flip-inner relative w-full aspect-[9/16] rounded-[22px] overflow-hidden shadow-[0_12px_30px_rgba(12,24,105,0.12)] transition-all duration-500 group-hover:shadow-[0_24px_60px_rgba(12,24,105,0.25)] transform-style-[preserve-3d] transition-transform duration-700 group-hover:rotate-y-[180deg]"
+                  className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isFlipped
+                    ? "[transform:rotateY(180deg)]"
+                    : "[transform:rotateY(0deg)]"
+                    }`}
                 >
-                  {/* FRONT: video background */}
-                  <div
-                    className="flip-front absolute inset-0 backface-hidden flex flex-col justify-between p-4"
-                  >
-                    <video
-                      src={item.video}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="absolute inset-0 w-full h-full object-cover brightness-90 contrast-110 saturate-105"
-                      poster=""
-                    />
-                    <div className="z-10 flex flex-col items-start justify-end h-full w-full p-4">
-                      <div className="flex items-center gap-2 rounded-full border border-white/40 bg-[#0039FF]/70 px-3 py-1.5 backdrop-blur-md">
-                        <Icon className="h-4 w-4 text-white" aria-hidden="true" />
-                        <span className="hero-ref-sans text-[11px] font-bold uppercase tracking-tighter text-white">
-                          {item.category}
-                        </span>
-                      </div>
-                      <span className="mt-4 hero-ref-sans text-[18px] xl:text-[22px] font-extrabold tracking-tight text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]">
-                        {item.label}
+                  {/* FRONT FACE — HD/4K Video + Bold 2-line white label bar */}
+                  <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_14px_34px_rgba(12,24,105,0.08)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)]">
+                    <div className="relative h-[374px] w-full overflow-hidden bg-[#0E1E4A] sm:h-[396px] lg:h-[422px]">
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E4A]/80 to-transparent pointer-events-none z-10" />
+                      <span className="absolute z-20 top-3 left-3 flex h-6 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white/90 backdrop-blur-sm border border-white/10">
+                        <span className="flex h-2 w-2 rounded-full bg-[#00FF88] box-shadow-[0_0_10px_#00FF88]" aria-hidden="true" />
+                        HD 4K
+                      </span>
+                      <video
+                        src={item.videoSrc}
+                        aria-label={item.title}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        preload="auto"
+                        disableRemotePlayback
+                        className="h-full w-full object-cover object-center [filter:contrast(1.1)_saturate(1.16)_brightness(1.04)]"
+                      />
+                    </div>
+
+                    <div className="flex min-h-[74px] flex-1 items-center justify-center bg-white px-4 py-3 text-center">
+                      <span className="hero-ref-sans block text-[17px] font-extrabold leading-[1.2] tracking-tight text-[#151010] sm:text-[19px]">
+                        <span className="block">{item.line1}</span>
+                        <span className="block">{item.line2}</span>
                       </span>
                     </div>
                   </div>
 
-                  {/* BACK: description */}
-                  <div
-                    className="flip-back absolute inset-0 backface-hidden rotate-y-[180deg] flex flex-col items-center justify-center p-6 text-center bg-[#0039FF] border border-white/10"
-                  >
-                    <span className="hero-ref-sans mb-3 block text-[11px] font-bold uppercase tracking-widest text-[#CEFF00]">
-                      {item.label}
-                    </span>
-                    <p className="hero-ref-sans text-[14px] xl:text-[16px] font-semibold leading-relaxed tracking-tight text-white max-w-[220px] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
-                      {item.desc}
+                  {/* BACK FACE — Clean white detail card without arrow button */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 overflow-hidden rounded-[16px] bg-white px-6 py-8 text-center shadow-[0_18px_40px_rgba(12,24,105,0.14)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] sm:px-7 sm:py-9">
+                    <div className="flex flex-col items-center">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0039FF]/10 text-[#0039FF]">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="hero-ref-sans text-[19px] font-extrabold leading-[1.15] tracking-tight text-[#0039FF] sm:text-[21px]">
+                        <span className="block">{item.line1}</span>
+                        <span className="block">{item.line2}</span>
+                      </h3>
+                    </div>
+
+                    <p className="hero-ref-sans max-w-[23ch] text-[15px] font-semibold leading-[1.55] text-[#151010] sm:text-[15.5px]">
+                      {item.description}
                     </p>
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+
+        {/* Bottom bar matching reference: Our Work pill + progress bar + circular prev/next arrows */}
+        <div className="mt-5 flex items-center gap-5 px-5 sm:mt-6 sm:gap-8 sm:px-8 lg:px-12">
+          <a
+            href="#work"
+            className="hero-ref-sans inline-flex h-[52px] shrink-0 items-center gap-3 rounded-[10px] bg-[#CEFF00] px-6 text-[16px] font-extrabold tracking-tight text-[#151010] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#d8ff33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151010] sm:h-[58px] sm:px-7 sm:text-[18px]"
+          >
+            <span>Our Work</span>
+            <ArrowRight className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
+          </a>
+
+          <div
+            aria-hidden="true"
+            className="relative h-[1.5px] flex-1 rounded-full bg-[#151010]/15"
+          >
+            <div
+              className="absolute -top-[1px] h-[3.5px] rounded-full bg-[#0039FF] transition-[left] duration-200 ease-out"
+              style={{
+                width: "26%",
+                left: `${scrollProgress * 74}%`,
+              }}
+            />
+          </div>
+
+          <div className="flex shrink-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              disabled={!canPrev}
+              aria-label="Previous service reels"
+              className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
+            >
+              <ArrowLeft className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              disabled={!canNext}
+              aria-label="Next service reels"
+              className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
+            >
+              <ArrowRight className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>
