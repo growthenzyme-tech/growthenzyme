@@ -1,11 +1,11 @@
 "use client";
 
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getPublishedCaseStudies } from "@/app/lib/case-studies";
 import { useState, useEffect } from "react";
 import "./hero-fonts.css";
 
-interface MetricCard {
+interface CaseStudyCard {
   id: string;
   client: string;
   shortDescription: string;
@@ -16,7 +16,7 @@ interface MetricCard {
 }
 
 export default function CaseStudyFlip() {
-  const [studies, setStudies] = useState<MetricCard[]>([]);
+  const [studies, setStudies] = useState<CaseStudyCard[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -77,95 +77,84 @@ export default function CaseStudyFlip() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:gap-12">
+        {/* Horizontal carousel of white cards */}
+        <div className="flex gap-6 overflow-x-auto scrollbar-hide pb-8 sm:gap-8 lg:gap-10">
           {studies.map((study) => {
             const metrics = study.metrics.slice(0, 3);
             return (
               <article
                 key={study.id}
-                className="perspective-[1000px] group"
+                className="flex-shrink-0 w-[320px] sm:w-[360px] rounded-[30px] border border-white/70 bg-white shadow-[0_20px_50px_rgba(12,24,105,0.14)] overflow-hidden flex flex-col"
               >
-                <div
-                  className="flip-inner w-full max-w-[340px] rounded-[30px] overflow-hidden shadow-[0_20px_50px_rgba(12,24,105,0.16)] border border-white/60 bg-white transform-style-[preserve-3d] transition-transform duration-700 group-hover:rotate-y-[180deg] mx-auto"
-                >
-                  {/* FRONT: mobile metrics card */}
-                  <div className="flip-front absolute inset-0 backface-hidden flex flex-col p-6">
-                    {/* header: logo + arrow */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-2">
-                        <img
-                          src={study.coverImage}
-                          alt={study.coverImageAlt || study.client}
-                          className="h-8 w-8 rounded-xl object-cover"
-                          loading="lazy"
-                        />
-                        <span className="hero-ref-sans text-[12px] font-bold text-[#151010]">
-                          {study.client}
+                {/* Image panel (left on mobile card look) */}
+                <div className="relative h-[640px] sm:h-[720px] overflow-hidden">
+                  <img
+                    src={study.coverImage}
+                    alt={study.coverImageAlt || study.client}
+                    className="absolute inset-0 w-full h-full object-cover brightness-70 contrast-110"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-[#0039FF]/40" />
+                  {/* Right-side scrollable metrics panel */}
+                  <div className="absolute top-0 right-0 bottom-0 w-[34px] bg-white/60 backdrop-blur-sm border-l border-white/40 flex flex-col items-center gap-1 px-1 overflow-y-auto scrollbar-hide">
+                    {metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="flex flex-col items-center justify-center gap-0.5 py-1"
+                      >
+                        <span className="text-[10px] font-extrabold tracking-tight text-[#151010] leading-none">
+                          {m.value}
+                        </span>
+                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#506B59] leading-none">
+                          {m.label}
                         </span>
                       </div>
-                      <div className="w-6 h-6 rounded-full border border-[#0039FF]/30 flex items-center justify-center text-[10px] font-bold text-[#0039FF]">
-                        <ArrowRight className="h-3 w-3" />
-                      </div>
-                    </div>
-
-                    {/* body text */}
-                    <p className="hero-ref-sans text-[13px] leading-relaxed text-[#374151] mb-6">
-                      {study.shortDescription}
-                    </p>
-
-                    {/* metrics */}
-                    <div className="space-y-3 flex-1">
-                      {metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="flex items-center justify-between"
-                        >
-                          <span className="hero-ref-sans text-[32px] xl:text-[40px] font-extrabold tracking-tight text-[#151010] leading-none">
-                            {m.value}
-                          </span>
-                          <span className="hero-ref-sans text-[12px] font-bold uppercase tracking-wider text-[#506B59]">
-                            {m.label}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* bottom green arrow button */}
-                    <div className="mt-6 flex justify-center">
-                      <div
-                        className="w-14 h-14 rounded-full bg-[#CEFF00] flex items-center justify-center shadow-[0_6px_22px_rgba(13,17,10,0.25)] transition-transform duration-300 group-hover:scale-110"
-                      >
-                        <ArrowRight className="h-7 w-7 text-[#151010]" />
-                      </div>
-                    </div>
+                    ))}
                   </div>
-
-                  {/* BACK: results detail */}
-                  <div
-                    className="flip-back absolute inset-0 backface-hidden rotate-y-[180deg] flex flex-col items-center justify-center p-8 text-center bg-[#0039FF] border border-white/10"
-                  >
-                    <div className="w-12 h-12 rounded-full bg-[#CEFF00]/20 flex items-center justify-center mb-5 text-[#CEFF00]">
-                      <Sparkles className="h-6 w-6" />
-                    </div>
-                    <span className="hero-ref-sans mb-4 block text-[11px] font-bold uppercase tracking-widest text-[#CEFF00]">
-                      {study.client} — Results
+                  {/* Left brand badge */}
+                  <div className="absolute top-4 left-4 flex items-center gap-2 bg-white/80 backdrop-blur-md rounded-full px-3 py-1.5 border border-white/60">
+                    <img
+                      src={study.coverImage}
+                      alt={study.coverImageAlt || study.client}
+                      className="h-6 w-6 rounded-md object-cover"
+                      loading="lazy"
+                    />
+                    <span className="hero-ref-sans text-[11px] font-bold text-[#151010]">
+                      {study.client}
                     </span>
-                    <p className="hero-ref-sans text-[15px] xl:text-[18px] font-semibold leading-relaxed tracking-tight text-white max-w-[260px] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
-                      {study.theResults}
-                    </p>
-                    <div className="mt-8 flex items-center justify-center gap-2">
-                      <div className="w-10 h-10 rounded-full border border-white/30 bg-white/10 flex items-center justify-center text-white">
-                        <ArrowRight className="h-4 w-4" />
-                      </div>
-                      <span className="hero-ref-sans text-[13px] font-bold text-white uppercase tracking-tighter">
-                        View Case Study
+                  </div>
+                </div>
+
+                {/* Bottom: big number + label */}
+                <div className="mt-4 px-4 pb-6 flex flex-col items-start gap-1">
+                  {metrics.length > 0 && (
+                    <>
+                      <span className="hero-ref-sans text-[36px] font-extrabold tracking-tight text-[#151010] leading-none">
+                        {metrics[0]?.value}
                       </span>
-                    </div>
+                      <span className="hero-ref-sans text-[11px] font-bold uppercase tracking-wider text-[#506B59]">
+                        {metrics[0]?.label}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {/* Green arrow button */}
+                <div className="mt-auto px-4 pb-4">
+                  <div className="w-12 h-12 rounded-full bg-[#CEFF00] flex items-center justify-center shadow-[0_6px_22px_rgba(13,17,10,0.25)]">
+                    <ArrowRight className="h-6 w-6 text-[#151010]" />
                   </div>
                 </div>
               </article>
             );
           })}
+        </div>
+
+        {/* Scroll hint */}
+        <div className="mt-8 flex items-center justify-center gap-2 opacity-60 transition-opacity duration-300 group-hover:opacity-100">
+          <ArrowRight className="h-4 w-4 text-[#506B59]" />
+          <span className="hero-ref-sans text-xs font-bold uppercase tracking-wider text-[#506B59]">Scroll to see more results</span>
+          <ArrowRight className="h-4 w-4 text-[#506B59]" />
         </div>
       </div>
     </section>
