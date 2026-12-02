@@ -75,22 +75,14 @@ button *,
   font-family: 'Instrument Sans', var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
 }
 
-/* All paragraphs use Instrument Sans */
-p,
-.font-paragraph,
-[data-font="paragraph"] {
-  font-family: 'Instrument Sans', var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+/* Scoped hero reference display & UI font classes matching requested typography */
+.hero-ref-display {
+  font-family: 'Transforma', var(--font-fredoka), 'Fredoka', 'Bricolage Grotesque', var(--font-bricolage), sans-serif !important;
 }
 
-/* All buttons and button text use Instrument Sans */
-button,
-button *,
-.btn,
-.btn *,
-.font-instrument,
-.font-button,
-[data-font="button"] {
-  font-family: 'Instrument Sans', var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+.hero-ref-sans,
+.hero-ref-sans * {
+  font-family: 'Proxima Nova', var(--font-figtree), 'Figtree', var(--font-plus-jakarta), 'Plus Jakarta Sans', 'Instrument Sans', var(--font-instrument-sans), sans-serif !important;
 }
 
 
