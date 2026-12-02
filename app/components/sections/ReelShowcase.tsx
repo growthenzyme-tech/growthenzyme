@@ -158,7 +158,7 @@ export default function ReelShowcase() {
                     setTappedId((prev) => (prev === item.id ? null : item.id));
                   }
                 }}
-                className="group h-[452px] w-[245px] shrink-0 snap-start cursor-pointer select-none outline-none [perspective:1200px] border border-[#0039FF]/25 hover:border-[#0039FF]/70 hover:shadow-[0_0_48px_rgba(0,57,255,0.25)] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
+                className="group h-[452px] w-[245px] shrink-0 snap-start cursor-pointer select-none outline-none [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
               >
                 <div
                   className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isFlipped
@@ -166,14 +166,9 @@ export default function ReelShowcase() {
                     : "[transform:rotateY(0deg)]"
                     }`}
                 >
-                  {/* FRONT FACE — HD/4K Video + Bold 2-line white label bar */}
+                  {/* FRONT FACE — Video + Bold 2-line white label bar */}
                   <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_14px_34px_rgba(12,24,105,0.08)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)]">
                     <div className="relative h-[374px] w-full overflow-hidden bg-[#0E1E4A] sm:h-[396px] lg:h-[422px]">
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1E4A]/80 to-transparent pointer-events-none z-10" />
-                      <span className="absolute z-20 top-3 left-3 flex h-6 items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-bold text-white/90 backdrop-blur-sm border border-white/10">
-                        <span className="flex h-2 w-2 rounded-full bg-[#00FF88] box-shadow-[0_0_10px_#00FF88]" aria-hidden="true" />
-                        HD 4K
-                      </span>
                       <video
                         src={item.videoSrc}
                         aria-label={item.title}
@@ -183,7 +178,7 @@ export default function ReelShowcase() {
                         playsInline
                         preload="auto"
                         disableRemotePlayback
-                        className="h-full w-full object-cover object-center [filter:contrast(1.1)_saturate(1.16)_brightness(1.04)]"
+                        className="h-full w-full object-cover object-center"
                       />
                     </div>
 
