@@ -1,0 +1,11 @@
+/* Scoped hero font stacks prioritizing requested families with Next.js self-hosted fallbacks */
+.hero-ref-display {
+  font-family: "Transforma", var(--font-fredoka), "Fredoka", "Bricolage Grotesque", var(--font-bricolage), sans-serif !important;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.hero-ref-sans,
+.hero-ref-sans * {
+  font-family: "Proxima Nova", var(--font-figtree), "Figtree", var(--font-plus-jakarta), "Plus Jakarta Sans", "Instrument Sans", var(--font-instrument-sans), sans-serif !important;
+}

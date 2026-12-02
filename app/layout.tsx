@@ -4,10 +4,32 @@ import {
   getDefaultSocialImage,
 } from "@/app/lib/settings-server";
 import localFont from "next/font/local";
+import { Figtree, Fredoka, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SiteNavbar from "./components/SiteNavbar";
 import SplashScreen from "./components/SplashScreen";
 import OfflineDetector from "@/app/components/OfflineDetector";
+
+const figtree = Figtree({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-figtree",
+  display: "swap",
+});
+
+const fredoka = Fredoka({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-fredoka",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
 
 const bricolageGrotesque = localFont({
   src: "../public/fonts/BricolageGrotesque.woff2",
@@ -86,7 +108,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} ${instrumentSans.variable} ${fredoka.variable} ${figtree.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -100,7 +122,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Instrument+Sans:wght@400..700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Fredoka:wght@500;600&family=Instrument+Sans:wght@400..700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>

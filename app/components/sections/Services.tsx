@@ -100,18 +100,12 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative w-full overflow-hidden bg-white px-4 py-14 text-[#29382F] sm:px-10 sm:py-24 lg:px-14 lg:py-28 "
+      className="relative w-full overflow-hidden bg-[#BEEBFE] px-4 pt-12 pb-16 text-[#29382F] sm:px-10 sm:pt-16 sm:pb-24 lg:px-14 lg:pt-20 lg:pb-28"
     >
-      <div className="mx-auto max-w-[1320px] -translate-y-8 sm:-translate-y-28">
+      <div className="mx-auto max-w-[1320px]">
 
         {/* LEFT HEADING + RIGHT SERVICE CARDS */}
         <div className="relative isolate grid grid-cols-1 gap-7 sm:gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:items-center lg:gap-16">
-
-          {/* FULL-WIDTH TOP GREEN BACKGROUND SHADE */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-[98px] z-0 hidden h-[380px] w-screen -translate-x-1/2 bg-gradient-to-b from-[#DCE8D7] via-[#EAF0E6] to-white lg:block"
-          />
 
           {/* LEFT SIDE - HEADING */}
           <div className="relative z-10 flex flex-col items-center text-center sm:items-start sm:text-left lg:sticky lg:top-28">
