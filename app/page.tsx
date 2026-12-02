@@ -1,6 +1,7 @@
 
 import Hero from "./components/sections/Hero";
 import ReelShowcase from "./components/sections/ReelShowcase";
+import CaseStudyFlip from "./components/sections/CaseStudyFlip";
 import Services from "./components/sections/Services";
 import Work from "./components/sections/Work";
 import Process from "./components/sections/Process";
@@ -17,6 +18,7 @@ export default function Home() {
       {/* Main Website Content */}
       <div className="w-full">
         <ReelShowcase />
+        <CaseStudyFlip />
         <Services />
         {/* Services component goes here */}
 
