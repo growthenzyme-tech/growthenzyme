@@ -1,285 +1,451 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { getGeneralSettings } from "@/app/lib/settings";
+import { useState } from "react";
+import type { JSX } from "react";
+
+/* ── Palette sampled from darencurtis.sk/en/ ── */
+const BLUE = "#0039FF";
+const LIME = "#CEFF00";
+const SKY = "#BEEBFD";
+const FIELD = "#ADE1F5";
+const INK = "#000000";
+const SECTION_ABOVE = "#FFFFFF"; // White background on top wave
+const LINE = "#AED9E9";
 
 const services = [
-  { id: "01", name: "Performance Marketing", href: "/#services" },
-  { id: "02", name: "SEO", href: "/#services" },
-  { id: "03", name: "Web Design", href: "/#services" },
-  { id: "04", name: "Automation", href: "/#services" },
-  { id: "05", name: "Creatives", href: "/#services" },
-  { id: "06", name: "Video", href: "/#services" },
+    { id: "01", name: "Performance Marketing", href: "/#services" },
+    { id: "02", name: "SEO", href: "/#services" },
+    { id: "03", name: "Web Design", href: "/#services" },
+    { id: "04", name: "Automation", href: "/#services" },
+    { id: "05", name: "Creatives", href: "/#services" },
+    { id: "06", name: "Video", href: "/#services" },
 ];
 
-const companyLinks = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/#services" },
-  { name: "Works", href: "/#work" },
-  { name: "Process", href: "/#process" },
-  { name: "Case Studies", href: "/case-studies" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/#contact" },
+const socials = [
+    {
+        name: "LinkedIn",
+        href: "https://www.linkedin.com/company/growth-enzyme/posts/",
+        icon: (
+            <path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM20.44 13.4c0-3.1-1.65-4.9-4.3-4.9-1.4 0-2.4.7-2.9 1.5V8.5H9.9V20h3.4v-6.2c0-1.6.7-2.6 2-2.6 1.3 0 1.8 1 1.8 2.6V20h3.4v-6.6Z" />
+        ),
+    },
+    {
+        name: "Instagram",
+        href: "https://www.instagram.com/growthenzyme/",
+        icon: (
+            <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z" />
+        ),
+    },
+    {
+        name: "Facebook",
+        href: "https://www.facebook.com/growthenzyme/",
+        icon: (
+            <path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.7 1.8-1.7h1.5V3.4S15.5 3.2 14.3 3.2c-2.6 0-4.3 1.6-4.3 4.4v2.2H7.2V13H10v8h3.5Z" />
+        ),
+    },
+    {
+        name: "Threads",
+        href: "https://www.threads.net/@growthenzyme",
+        icon: (
+            <text x="12" y="18" textAnchor="middle" fontSize="17" fontWeight="800">@</text>
+        ),
+    },
+    {
+        name: "X (Twitter)",
+        href: "https://x.com/growthenzyme",
+        icon: (
+            <path d="M17.8 3h3l-6.5 7.5L22 21h-6l-4.7-6.1L5.9 21h-3l7-8L2.5 3h6.1l4.2 5.6L17.8 3Zm-1 16.2h1.7L7.7 4.7H5.9l10.9 14.5Z" />
+        ),
+    },
 ];
+
+const infoCells: {
+    label: string;
+    value: string;
+    href: string;
+    icon: JSX.Element;
+}[] = [
+        {
+            label: "Headquarters",
+            value: "Growth Enzyme",
+            href: "",
+            icon: (
+                <path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M3 21h18M8 8h2M8 12h2M8 16h2" />
+            ),
+        },
+        {
+            label: "Email",
+            value: "contact@growthenzyme.com",
+            href: "mailto:contact@growthenzyme.com",
+            icon: <path d="M3 6h18v12H3zM3 7l9 7 9-7" />,
+        },
+        {
+            label: "Direct Line",
+            value: "+91 88074 57959",
+            href: "tel:+918807457959",
+            icon: (
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+            ),
+        },
+    ];
+
+function ArrowRight({ className = "" }: { className?: string }) {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className={`h-[18px] w-[18px] ${className}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+    );
+}
+
+function Chevron() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            className="h-[18px] w-[18px] shrink-0"
+            fill="none"
+            stroke={BLUE}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <path d="m9 5 7 7-7 7" />
+        </svg>
+    );
+}
+
+/* Smooth continuous sinusoidal wave tile: 300 x 28 */
+const CURVE = "M0 22 C55 22 95 6 150 6 C205 6 245 22 300 22";
+const tile = (fill: string, below: boolean) =>
+    `url("data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='28' viewBox='0 0 300 28'><path d='${CURVE} V${below ? 28 : 0} H0 Z' fill='${fill}'/></svg>`
+    )}")`;
+const WAVE_BOTTOM = tile(SKY, true);
+const WAVE_TOP = tile(SECTION_ABOVE, false);
 
 export default function Footer() {
-  const [websiteName, setWebsiteName] = useState("Growth Enzyme");
-  const [footerCopyright, setFooterCopyright] = useState("");
-  const [contactEmail, setContactEmail] = useState("contact@growthenzyme.com");
-  const [phone, setPhone] = useState("+91 88074 57959");
-  const [address, setAddress] = useState("");
+    const [email, setEmail] = useState("");
+    const [agree, setAgree] = useState(false);
+    const [sent, setSent] = useState(false);
 
-  const [socialLinks, setSocialLinks] = useState({
-    linkedin: "",
-    instagram: "",
-    facebook: "",
-    threads: "",
-    x: "",
-  });
-
-  useEffect(() => {
-    let isMounted = true;
-
-    getGeneralSettings()
-      .then((settings) => {
-        if (!isMounted) return;
-
-        if (settings.websiteName?.trim()) {
-          setWebsiteName(settings.websiteName.trim());
-        }
-
-        setFooterCopyright(settings.footerCopyright?.trim() || "");
-        setContactEmail(
-          settings.contactEmail?.trim() || "contact@growthenzyme.com"
-        );
-        setPhone(settings.phone?.trim() || "+91 88074 57959");
-        setAddress(settings.address?.trim() || "");
-
-        setSocialLinks({
-          linkedin: settings.socialLinks?.linkedin?.trim() || "",
-          instagram: settings.socialLinks?.instagram?.trim() || "",
-          facebook: settings.socialLinks?.facebook?.trim() || "",
-          threads: settings.socialLinks?.threads?.trim() || "",
-          x: settings.socialLinks?.x?.trim() || "",
-        });
-      })
-      .catch((error) => {
-        console.error("Failed to load footer settings:", error);
-      });
-
-    return () => {
-      isMounted = false;
+    const onSubscribe = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!email.trim() || !agree) return;
+        setSent(true);
+        setEmail("");
     };
-  }, []);
 
-  const socials = [
-    {
-      name: "LinkedIn",
-      href:
-        socialLinks.linkedin ||
-        "https://www.linkedin.com/company/growth-enzyme/posts/",
-    },
-    {
-      name: "Instagram",
-      href:
-        socialLinks.instagram || "https://www.instagram.com/growthenzyme/",
-    },
-    {
-      name: "Facebook",
-      href: socialLinks.facebook || "https://www.facebook.com/growthenzyme/",
-    },
-    {
-      name: "Threads",
-      href: socialLinks.threads,
-    },
-    {
-      name: "X (Twitter)",
-      href: socialLinks.x,
-    },
-  ].filter((social) => social.href);
+    const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
-  const phoneHref = phone.replace(/[^\d+]/g, "");
+    return (
+        <footer
+            id="contact"
+            className="ft relative z-30 w-full [overflow-x:clip]"
+            style={{ background: SKY, color: INK }}
+        >
+            <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        .ft, .ft * { font-family: 'Poppins', system-ui, sans-serif; }
+        @keyframes ftDrift { from { background-position-x: 0; } to { background-position-x: -300px; } }
+        @keyframes ftStarCycle {
+          0%, 72% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+          76% { opacity: 1; transform: scale(1) rotate(35deg); }
+          96% { opacity: 1; transform: scale(1) rotate(325deg); }
+          100% { opacity: 0; transform: scale(0.3) rotate(360deg); }
+        }
+        @keyframes ftSpin { to { transform: rotate(360deg); } }
+        .ft-wave { animation: ftDrift 2.2s linear infinite; }
+        .ft-star { opacity: 0; animation: ftStarCycle 8s linear infinite; }
+        .ft-spin { animation: ftSpin 16s linear infinite; }
+        @media (prefers-reduced-motion: reduce) {
+          .ft-wave, .ft-spin, .ft-star { animation: none; }
+        }
+      `}</style>
 
-  return (
-    <footer className="relative w-full overflow-hidden bg-transparent text-white">
-      {/* ─────────────────────────────────────────────────────────────
-          COMPACT UNDULATING HORIZON WAVE WITH TECHNICAL SILHOUETTES
-      ───────────────────────────────────────────────────────────── */}
-    
+            {/* ───────── CTA BAND ───────── */}
+            <div
+                className="relative px-6 pb-20 pt-16 text-center md:pb-24 md:pt-20"
+                style={{ background: BLUE }}
+            >
+                {/* Top-right cresting ocean wave swoosh (matched to darencurtis.sk reference) */}
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 260 440"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute right-0"
+                    style={{
+                        width: "clamp(150px, 16vw, 270px)",
+                        height: "auto",
+                        bottom: "calc(100% - 42px)",
+                        zIndex: 2,
+                    }}
+                >
+                    <path
+                        d="M260 20 C226 12 172 24 126 64 C116 72 108 79 101 85 C107 82 113 78 117 76 C96 100 84 122 86 135 C88 139 91 139 95 135 C84 156 82 178 89 194 C91 198 94 196 95 190 C97 176 100 167 105 163 C108 161 111 169 114 172 C118 175 121 168 121 156 C121 142 126 129 134 124 C128 136 125 148 128 156 C131 162 137 159 144 150 C153 139 161 130 169 127 C194 142 214 174 214 222 C214 282 190 342 144 384 C108 416 62 426 0 426 V440 H260 Z"
+                        fill={BLUE}
+                    />
+                </svg>
 
-      {/* ─────────────────────────────────────────────────────────────
-          COMPACT MAIN FOOTER BODY
-      ───────────────────────────────────────────────────────────── */}
-      <div className="relative z-0 w-full bg-[#0E2921] px-6 pb-6 pt-10 sm:px-10 sm:pb-8 md:px-14 lg:px-20 xl:px-24 ">
-        <div className="mx-auto max-w-[1400px]">
-          {/* TOP CONTENT GRID (4 COLUMNS - COMPACT GAPS & PADDING) */}
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.9fr_0.9fr_1fr] lg:gap-8 xl:gap-10">
-            {/* ── COL 1: BRAND LOGO & HEADLINE ── */}
-            <div className="flex flex-col justify-start">
-              <Link href="/" className="group inline-flex items-center gap-3">
-                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-2 ring-white/10 shadow-md transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11">
-                  <Image
-                    src="/images/logo.png"
-                    alt={`${websiteName} logo`}
-                    width={44}
-                    height={44}
-                    className="h-full w-full object-contain p-1"
-                  />
-                </div>
-                <span className="font-heading text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                  {websiteName}
-                </span>
-              </Link>
+                {/* Top wave (section above -> blue) */}
+                <div
+                    aria-hidden="true"
+                    className="ft-wave pointer-events-none absolute inset-x-0 top-[-1px] h-[28px]"
+                    style={{
+                        backgroundImage: WAVE_TOP,
+                        backgroundRepeat: "repeat-x",
+                        backgroundSize: "300px 28px",
+                    }}
+                />
 
-              {/* HEADLINE & SUBTITLE */}
-              <div className="mt-3.5">
-                <h2 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">
-                  Catalyzing Digital Growth
+                <h2 className="text-[clamp(1.6rem,3.8vw,3.2rem)] font-normal leading-[1.1] tracking-tight text-white">
+                    Ready To Catalyze Your Growth?
                 </h2>
-                <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-[#B6CBA9] sm:text-base">
-                  A full-service digital growth agency.
+
+                <p
+                    className="text-[clamp(1.8rem,4.1vw,3.4rem)] font-extrabold leading-[1.1] tracking-tight"
+                    style={{ color: LIME }}
+                >
+                    We Got You!
                 </p>
-              </div>
+
+                <Link
+                    href="/#contact"
+                    className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[15px] font-semibold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
+                >
+                    Get in Touch
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
+
+                {/* Bottom wave (blue -> sky) */}
+                <div
+                    aria-hidden="true"
+                    className="ft-wave pointer-events-none absolute inset-x-0 bottom-[-1px] h-[28px]"
+                    style={{
+                        backgroundImage: WAVE_BOTTOM,
+                        backgroundRepeat: "repeat-x",
+                        backgroundSize: "300px 28px",
+                    }}
+                />
+
+                {/* Rotating lime 4-point star (takes 6s to appear, visible 2s, disappears) */}
+                <svg
+                    aria-hidden="true"
+                    viewBox="0 0 100 100"
+                    className="ft-star pointer-events-none absolute bottom-[-8px] left-[12%] h-[60px] w-[60px] md:h-[84px] md:w-[84px]"
+                >
+                    <path
+                        d="M50 2 C56 34 66 44 98 50 C66 56 56 66 50 98 C44 66 34 56 2 50 C34 44 44 34 50 2Z"
+                        fill={LIME}
+                        stroke={INK}
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
+                    />
+                </svg>
             </div>
 
-            {/* ── COL 2: SERVICES ── */}
-            <div>
-              <h3 className="font-heading text-[13px] font-bold uppercase tracking-[0.18em] text-[#B6CBA9] sm:text-sm">
-                Services
-              </h3>
+            {/* ───────── BODY ───────── */}
+            <div className="px-6 pb-5 pt-6 sm:px-10 lg:px-20">
+                <div className="mx-auto max-w-[1760px]">
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.75fr_1.05fr_0.8fr] lg:gap-8">
+                        {/* Services */}
+                        <div>
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[32px]">
+                                Services
+                            </h3>
+                            <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
+                                {services.map((service) => (
+                                    <li key={service.id}>
+                                        <Link
+                                            href={service.href}
+                                            className="group flex items-center gap-2.5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[14px]"
+                                        >
+                                            <Chevron />
+                                            <span className="transition-colors duration-200 group-hover:text-[#0039FF]">
+                                                {service.name}
+                                            </span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
 
-              <ul className="mt-3.5 space-y-2">
-                {services.map((service) => (
-                  <li key={service.id}>
-                    <Link
-                      href={service.href}
-                      className="group flex items-center text-sm font-medium text-white/85 transition-colors hover:text-[#D78359] sm:text-[15px]"
-                    >
-                      <span className="transition-transform duration-200 group-hover:translate-x-1">
-                        {service.name}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                        {/* Newsletter */}
+                        <div>
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[32px]">
+                                Don&apos;t Miss Out!
+                            </h3>
+                            <p className="mt-5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
+                                Subscribe to our newsletter
+                            </p>
 
-            {/* ── COL 3: INFORMATION / NAVIGATION ── */}
-            <div>
-              <h3 className="font-heading text-[13px] font-bold uppercase tracking-[0.18em] text-[#B6CBA9] sm:text-sm">
-                Information
-              </h3>
+                            {sent ? (
+                                <p
+                                    className="mt-3 rounded-xl px-5 py-3.5 text-[13.5px] font-semibold tracking-[-0.01em] sm:text-[14px]"
+                                    style={{ background: LIME }}
+                                >
+                                    Thank you — you&apos;re on the list.
+                                </p>
+                            ) : (
+                                <form onSubmit={onSubscribe} className="mt-3">
+                                    <div className="flex flex-col overflow-hidden rounded-xl sm:flex-row">
+                                        <input
+                                            type="email"
+                                            required
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            placeholder="Your email address"
+                                            className="min-w-0 flex-1 px-5 py-3 text-[13.5px] font-normal tracking-[-0.01em] outline-none placeholder:text-[#0039FF]/45 sm:px-5 sm:py-3.5 sm:text-[14px]"
+                                            style={{ background: FIELD }}
+                                        />
+                                        <button
+                                            type="submit"
+                                            className="group inline-flex cursor-pointer items-center justify-center gap-3 px-6 py-3 text-[13.5px] font-bold tracking-[-0.01em] sm:px-6 sm:py-3.5 sm:text-[14px]"
+                                            style={{ background: LIME }}
+                                        >
+                                            Subscribe
+                                            <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
+                                        </button>
+                                    </div>
+                                    <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[12px] font-normal tracking-[-0.01em] sm:text-[13px]">
+                                        <input
+                                            type="checkbox"
+                                            required
+                                            checked={agree}
+                                            onChange={(e) => setAgree(e.target.checked)}
+                                            className="h-5 w-5 shrink-0 cursor-pointer rounded-md border-2 accent-[#0039FF]"
+                                            style={{ borderColor: BLUE }}
+                                        />
+                                        I agree to the processing of personal data (GDPR)
+                                    </label>
+                                </form>
+                            )}
+                        </div>
 
-              <ul className="mt-3.5 space-y-2">
-                {companyLinks.map((link) => (
-                  <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-center text-sm font-medium text-white/85 transition-colors hover:text-[#D78359] sm:text-[15px]"
-                    >
-                      <span className="transition-transform duration-200 group-hover:translate-x-1">
-                        {link.name}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                        {/* Connect */}
+                        <div className="lg:justify-self-end">
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[32px] lg:whitespace-nowrap">
+                                Connect With Us
+                            </h3>
+                            <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
+                                {socials.map((social) => (
+                                    <a
+                                        key={social.name}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={social.name}
+                                        className="flex h-[42px] w-[42px] items-center justify-center rounded-full transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
+                                        style={{ background: LIME }}
+                                    >
+                                        <svg viewBox="0 0 24 24" className="h-[20px] w-[20px]" fill={INK}>
+                                            {social.icon}
+                                        </svg>
+                                    </a>
+                                ))}
+                            </div>
 
-            {/* ── COL 4: CONTACT & SOCIALS ── */}
-            <div>
-              <h3 className="font-heading text-[13px] font-bold uppercase tracking-[0.18em] text-[#B6CBA9] sm:text-sm">
-                Contact
-              </h3>
-
-              <div className="mt-3.5 space-y-3 text-sm sm:text-[15px]">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-[#B6CBA9]/80 font-semibold">
-                    Headquarters
-                  </p>
-                  <p className="mt-0.5 font-medium text-white">
-                    {websiteName}
-                  </p>
-                </div>
-
-                {contactEmail && (
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-[#B6CBA9]/80 font-semibold">
-                      Email
-                    </p>
-                    <a
-                      href={`mailto:${contactEmail}`}
-                      className="mt-0.5 block break-all font-medium text-white transition-colors hover:text-[#D78359]"
-                    >
-                      {contactEmail}
-                    </a>
-                  </div>
-                )}
-
-                {phone && (
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-[#B6CBA9]/80 font-semibold">
-                      Direct Line
-                    </p>
-                    <a
-                      href={`tel:${phoneHref}`}
-                      className="mt-0.5 block font-medium text-white transition-colors hover:text-[#D78359]"
-                    >
-                      {phone}
-                    </a>
-                  </div>
-                )}
-
-                {address && (
-                  <div>
-                    <p className="text-xs uppercase tracking-wider text-[#B6CBA9]/80 font-semibold">
-                      Office Address
-                    </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-white/80 sm:text-sm">
-                      {address}
-                    </p>
-                  </div>
-                )}
-
-                {/* Social Media Links */}
-                {socials.length > 0 && (
-                  <div className="pt-1">
-                    <p className="text-xs uppercase tracking-wider text-[#B6CBA9]/80 font-semibold mb-2">
-                      Follow {websiteName}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {socials.map((social) => (
-                        <a
-                          key={social.name}
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={social.name}
-                          className="flex h-8 items-center justify-center rounded-lg border border-white/15 bg-white/[0.06] px-3 text-xs font-semibold text-white transition-all hover:border-[#D78359] hover:bg-[#D78359] hover:scale-105"
-                        >
-                          <span>{social.name}</span>
-                        </a>
-                      ))}
+                            <button
+                                type="button"
+                                onClick={toTop}
+                                aria-label="Back to top"
+                                className="group relative mt-3 flex h-[106px] w-[106px] cursor-pointer items-center justify-center lg:ml-auto"
+                            >
+                                <svg
+                                    viewBox="0 0 130 130"
+                                    className="ft-spin absolute inset-0 h-full w-full"
+                                >
+                                    <defs>
+                                        <path
+                                            id="ft-circ"
+                                            d="M65,65 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"
+                                        />
+                                    </defs>
+                                    <text fontSize="10.5" fontWeight="700" letterSpacing="0.04em" fill={INK}>
+                                        <textPath
+                                            href="#ft-circ"
+                                            textLength="305"
+                                            lengthAdjust="spacing"
+                                        >
+                                            “ TAKE ME TO THE TOP ” TAKE ME TO THE TOP ”
+                                        </textPath>
+                                    </text>
+                                </svg>
+                                <span
+                                    className="flex h-[50px] w-[50px] items-center justify-center rounded-full transition-transform duration-300 group-hover:-translate-y-1"
+                                    style={{ background: LIME }}
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        className="h-5 w-5"
+                                        fill="none"
+                                        stroke={INK}
+                                        strokeWidth="2.8"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        <path d="M12 19V5M5 12l7-7 7 7" />
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
 
-          {/* ─────────────────────────────────────────────────────────────
-              COPYRIGHT LINE
-          ───────────────────────────────────────────────────────────── */}
-          <div className="mt-8 pt-4 border-t border-white/10 text-center text-xs sm:text-[13px] text-white/60">
-            <p>
-              © {new Date().getFullYear()}{" "}
-              {footerCopyright || `${websiteName}. All rights reserved.`}
-            </p>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+                    {/* 3-cell bordered info strip */}
+                    <div
+                        className="mt-7 grid grid-cols-1 overflow-hidden rounded-[24px] border md:grid-cols-3"
+                        style={{ borderColor: LINE }}
+                    >
+                        {infoCells.map((cell, i) => (
+                            <div
+                                key={cell.label}
+                                className={`flex items-center gap-4 px-5 py-4 lg:px-6 lg:py-5 ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""
+                                    }`}
+                                style={{ borderColor: LINE }}
+                            >
+                                <span className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-md bg-white">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        className="h-7 w-7"
+                                        fill="none"
+                                        stroke={BLUE}
+                                        strokeWidth="1.8"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    >
+                                        {cell.icon}
+                                    </svg>
+                                </span>
+                                <div className="min-w-0 text-[12.5px] leading-[1.35] tracking-[-0.01em] sm:text-[13px]">
+                                    <p className="font-normal text-black/70">{cell.label}</p>
+                                    {cell.href ? (
+                                        <a
+                                            href={cell.href}
+                                            className="block break-words font-semibold hover:text-[#0039FF]"
+                                        >
+                                            {cell.value}
+                                        </a>
+                                    ) : (
+                                        <p className="break-words font-semibold">{cell.value}</p>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Copyright */}
+                    <div className="mt-5 flex items-center justify-center text-[12px] font-semibold tracking-[-0.01em] sm:text-[12.5px]">
+                        <span>© {new Date().getFullYear()} Growth Enzyme. All rights reserved.</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
 }

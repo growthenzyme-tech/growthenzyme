@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import BlogArticleClient from "./BlogArticleClient";
 import { getPublishedBlogSeo } from "@/app/lib/blog-server";
 
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };

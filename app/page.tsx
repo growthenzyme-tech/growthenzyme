@@ -5,7 +5,7 @@ import Services from "./components/sections/Services";
 import Work from "./components/sections/Work";
 import Process from "./components/sections/Process";
 import Stats from "./components/sections/Stats";
-import ContactCTA from "./components/sections/ContactCTA";
+// import ContactCTA from "./components/sections/ContactCTA";
 import Footer from "./components/sections/Footer";
 import LeadCapture from "./components/sections/LeadCapture";
 export default function Home() {
@@ -25,7 +25,7 @@ export default function Home() {
         {/* Process component goes here */}
         <Process />
         <Stats/>
-        <ContactCTA />
+        {/* <ContactCTA /> */}
         <LeadCapture />
 <Footer />
 
