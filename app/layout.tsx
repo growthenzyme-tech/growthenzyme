@@ -8,6 +8,7 @@ import { Figtree, Fredoka, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SiteNavbar from "./components/SiteNavbar";
 import SplashScreen from "./components/SplashScreen";
+import OfflineDetector from "@/app/components/OfflineDetector";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -126,6 +127,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans">
+         <OfflineDetector />
         <SplashScreen />
         <SiteNavbar />
         {children}

@@ -183,15 +183,15 @@ export default function BlogPage() {
     <>
       <main className="min-h-screen overflow-hidden bg-[#FFFDF8]">
         {/* ================= BLOG HERO ================= */}
-        <section className="relative flex min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] w-full items-center justify-center overflow-hidden bg-[#1F5930] px-6 py-20 text-center text-white">
+        <section className="relative flex min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] w-full items-center justify-center overflow-hidden bg-[#B6CBA9]  px-6 py-20 text-center text-white">
           {/* Background Hero Image with user-selected green gradient */}
-          <Image
+           <Image
             src="/images/blog-hero-bg.png"
             alt="The Blog Hero"
             fill
             priority
             className="object-cover object-center"
-          />
+          /> 
 
           {/* Soft ambient tint overlay to preserve contrast while keeping the exact rich green vibrant */}
           <div
@@ -202,17 +202,31 @@ export default function BlogPage() {
           {/* Centered Editorial Content matching reference template */}
           <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-4">
             {/* Top Tagline */}
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/20 px-4 py-1.5 backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D78359]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-white">
-                GrowthEnzyme Journal
-              </span>
-            </div>
+  <div className="font-instrument relative -top-4 mb-4 inline-flex items-center gap-3">
+  <span className="h-1.5 w-1.5 rounded-full bg-[#D78359]" />
+  <span
+    style={{
+      fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
+      fontSize: "12px",
+      fontWeight: 600,
+      fontStyle: "normal",
+      lineHeight: "14.4px",
+      letterSpacing: "0.72px",
+      color: "#FFFFFF",
+      textTransform: "uppercase",
+    }}
+  >
+    GrowthEnzyme Journal
+  </span>
+</div>
 
             {/* Largely text: THE BLOG */}
-            <h1 className="font-heading text-[clamp(3rem,8.5vw,5.5rem)] font-extrabold uppercase tracking-[0.16em] text-white sm:tracking-[0.2em] drop-shadow-xl">
-              The Blog
-            </h1>
+          <h1 className="whitespace-nowrap font-heading text-[clamp(2.6rem,8vw,5rem)] font-bold leading-[0.98] tracking-[-0.065em] text-[#29382F]">
+  The{" "}
+  <span className="inline-block rounded-full bg-[#29382F] px-5 py-2.5 text-white sm:px-8">
+    Blog
+  </span>
+</h1>
 
             {/* Subtitle matching reference */}
             <p className="mt-4 max-w-2xl text-xs font-semibold uppercase tracking-[0.22em] text-white sm:text-sm md:text-base leading-relaxed drop-shadow-md">
@@ -220,21 +234,29 @@ export default function BlogPage() {
             </p>
 
             {/* Quick Actions */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-              <a
-                href="#blog-feed"
-                className="inline-flex items-center gap-2 rounded-full border border-[#29382F] bg-[#29382F] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:scale-105 hover:bg-[#173D32]"
-              >
-                <BookOpen size={14} />
-                Explore Articles
-              </a>
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/20 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all duration-300 hover:bg-white/30"
-              >
-                Back to Home <ArrowUpRight size={14} />
-              </Link>
-            </div>
+<div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+  <a
+    href="#blog-feed"
+   className="group inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#D5E1CC] bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#29382F] shadow-[0_5px_0_#6F9259,0_9px_18px_rgba(41,56,47,0.18),inset_0_2px_3px_rgba(255,255,255,0.65)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5F7F2] hover:shadow-[0_7px_0_#6F9259,0_12px_22px_rgba(41,56,47,0.2)] active:translate-y-1 active:shadow-[0_2px_0_#6F9259] sm:w-auto"
+  >
+    <BookOpen
+      size={15}
+      className="transition-transform duration-300 group-hover:-translate-y-0.5"
+    />
+    Explore Articles
+  </a>
+
+  <Link
+    href="/"
+    className="group inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#D5E1CC] bg-gradient-to-b from-[#B9D99C] via-[#A5CC83] to-[#8DB76D] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#29382F] shadow-[0_5px_0_#6F9259,0_9px_18px_rgba(41,56,47,0.18),inset_0_2px_3px_rgba(255,255,255,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_7px_0_#6F9259,0_12px_22px_rgba(41,56,47,0.2)] active:translate-y-1 active:shadow-[0_2px_0_#6F9259] sm:w-auto"
+  >
+    Back to Home
+    <ArrowUpRight
+      size={15}
+      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+    />
+  </Link>
+</div>
           </div>
 
           {/* Bottom subtle fade into page */}
@@ -454,7 +476,7 @@ export default function BlogPage() {
                         </Link>
 
                         {/* Right: Article Details */}
-                        <div className="relative z-20 -ml-5 flex min-h-[220px] min-w-0 flex-col items-start rounded-2xl border border-[#29382F]/[0.06] bg-[#FFFDF8] p-4 shadow-[0_15px_40px_rgba(41,56,47,0.09)] sm:-ml-8 sm:min-h-[260px] sm:p-6">
+                        <div className="relative z-20 -ml-5 flex min-h-[220px] min-w-0 flex-col items-start rounded-2xl border border-[#29382F]/[0.06] bg-white p-4 shadow-[0_15px_40px_rgba(41,56,47,0.09)] sm:-ml-8 sm:min-h-[260px] sm:p-6">
                           <span className="mb-3 rounded-full bg-[#D5E1CC] px-3 py-1.5 text-[8px] font-bold uppercase tracking-widest text-[#405C48]">
                             {blog.category || "Insights"}
                           </span>
