@@ -117,8 +117,8 @@ export default function Work() {
             className="wk relative w-full overflow-hidden bg-[#FCF5EB] px-5 py-16 text-[#0A0A0A] sm:px-10 sm:py-20 lg:px-16 lg:py-24"
         >
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap');
-                .wk, .wk * { font-family: 'Onest', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+                @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+                .wk, .wk * { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
                 @keyframes wkStarCycle {
                     0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
                     4% { opacity: 1; transform: scale(1) rotate(8deg); }
@@ -137,7 +137,7 @@ export default function Work() {
                         <span className="inline-flex items-center rounded-[6px] bg-[#BEEBFD] px-2.5 py-1 text-[11px] font-medium tracking-[-0.01em] text-[#0A0A0A]">
                             Our Portfolio
                         </span>
-                        <h2 className="mt-2.5 text-[28px] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#0039FF] sm:text-[32px] lg:text-[36px]">
+                        <h2 className="mt-2.5 text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] sm:text-[36px] lg:text-[40px]">
                             Work we&apos;re proud of.
                         </h2>
                         <p className="mt-2 max-w-[540px] text-[13.5px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80 sm:text-[14.5px]">
@@ -231,7 +231,7 @@ export default function Work() {
                                             return (
                                                 <span
                                                     key={category}
-                                                    className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-[10.5px] font-medium leading-none tracking-[-0.01em] sm:text-[11px] ${isInProgress
+                                                    className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-[11px] font-medium leading-none tracking-[0.01em] ${isInProgress
                                                             ? "bg-[#CEFF00] text-[#0A0A0A]"
                                                             : "bg-[#BEEBFD] text-[#0A0A0A]"
                                                         }`}
@@ -244,7 +244,7 @@ export default function Work() {
                                             );
                                         })}
 
-                                        <h3 className="ml-0.5 text-[15.5px] font-bold leading-[1.3] tracking-[-0.025em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] sm:text-[16.5px]">
+                                        <h3 className="ml-1 text-[17px] font-bold leading-[1.28] tracking-[-0.02em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] sm:text-[18.5px]">
                                             {project.name}
                                         </h3>
                                     </div>
