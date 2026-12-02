@@ -2,12 +2,12 @@ import { Megaphone, Workflow, Palette, Search, Code2, Video } from "lucide-react
 import "./hero-fonts.css";
 
 const reelSlots = [
-  { id: "01", label: "Video 1", line1: "Performance", line2: "Marketing", Icon: Megaphone },
-  { id: "02", label: "Video 2", line1: "Business", line2: "Automation", Icon: Workflow },
-  { id: "03", label: "Video 3", line1: "Design", line2: "Creatives", Icon: Palette },
-  { id: "04", label: "Video 4", line1: "Search Engine", line2: "Optimisation", Icon: Search },
-  { id: "05", label: "Video 5", line1: "Web Design &", line2: "Development", Icon: Code2 },
-  { id: "06", label: "Video 6", line1: "Video Production", line2: "& Editing", Icon: Video },
+  { id: "01", label: "Performance Marketing", line1: "Performance", line2: "Marketing", Icon: Megaphone },
+  { id: "02", label: "Business Automation", line1: "Business", line2: "Automation", Icon: Workflow },
+  { id: "03", label: "Design Creatives", line1: "Design", line2: "Creatives", Icon: Palette },
+  { id: "04", label: "Search Engine Optimisation", line1: "Search Engine", line2: "Optimisation", Icon: Search },
+  { id: "05", label: "Web Design & Development", line1: "Web Design &", line2: "Development", Icon: Code2 },
+  { id: "06", label: "Video Production & Editing", line1: "Video Production", line2: "& Editing", Icon: Video },
 ] as const;
 
 export default function ReelShowcase() {
@@ -27,14 +27,14 @@ export default function ReelShowcase() {
               >
                 {/* 9:16 vertical video container placeholder ready for service reel upload */}
                 <div className="relative flex aspect-[9/15] w-full flex-col items-center justify-center gap-3 border-b border-[#BEEBFE]/60 bg-[#E2F4FF] px-3 text-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#0039FF]/20 bg-white text-[#0039FF] shadow-sm transition-transform duration-300 group-hover:scale-105">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#0039FF]/30 bg-[#0039FF]/10 text-[#0039FF] shadow-[0_0_0_8px_rgba(0,57,255,0.12)] transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <span className="hero-ref-sans text-[16px] font-extrabold tracking-tight text-[#151010]">
                     {item.label}
                   </span>
                   <span className="hero-ref-sans text-[11px] font-bold uppercase tracking-wider text-[#151010]/55">
-                    9:16 Slot
+                    Reel
                   </span>
                 </div>
 
