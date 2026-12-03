@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import type { JSX } from "react";
 
@@ -9,7 +9,6 @@ import type { JSX } from "react";
 const BLUE = "#0039FF";
 const LIME = "#CEFF00";
 const SKY = "#BEEBFD";
-const FIELD = "#ADE1F5";
 const INK = "#000000";
 const SECTION_ABOVE = "#FCF5EB"; // White background on top wave
 const LINE = "#AED9E9";
@@ -133,43 +132,32 @@ const WAVE_BOTTOM = tile(SKY, true);
 const WAVE_TOP = tile(SECTION_ABOVE, false);
 
 export default function Footer() {
-    const [email, setEmail] = useState("");
-    const [agree, setAgree] = useState(false);
-    const [sent, setSent] = useState(false);
-
-    const onSubscribe = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!email.trim() || !agree) return;
-        setSent(true);
-        setEmail("");
-    };
-
     const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-const waveRef = useRef<SVGSVGElement>(null);
+    const waveRef = useRef<SVGSVGElement>(null);
 
-useEffect(() => {
-    const wave = waveRef.current;
-    if (!wave) return;
+    useEffect(() => {
+        const wave = waveRef.current;
+        if (!wave) return;
 
-    const animation = gsap.to(wave, {
-        x: 18,
-        duration: 5,
-        ease: "sine.inOut",
-        repeat: -1,
-        yoyo: true,
-    });
+        const animation = gsap.to(wave, {
+            x: 18,
+            duration: 5,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+        });
 
-    return () => {
-        animation.kill();
-    };
-}, []);
+        return () => {
+            animation.kill();
+        };
+    }, []);
     return (
         <footer
             id="contact"
             className="ft relative z-30 w-full [overflow-x:clip]"
             style={{ background: SKY, color: INK }}
         >
-<style>{`
+            <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
     @font-face {
@@ -306,7 +294,7 @@ useEffect(() => {
             >
                 {/* Top-right cresting ocean wave swoosh (matched to darencurtis.sk reference) */}
                 <svg
-                ref={waveRef}
+                    ref={waveRef}
                     aria-hidden="true"
                     viewBox="0 0 260 440"
                     preserveAspectRatio="none"
@@ -335,41 +323,41 @@ useEffect(() => {
                     }}
                 />
 
-<h2 className="font-transforma-script text-[44px] font-normal leading-[1.1] tracking-tight text-white">
-    Ready To Catalyze Your Growth?
-</h2>
+                <h2 className="font-transforma-script text-[44px] font-normal leading-[1.1] tracking-tight text-white">
+                    Ready To Catalyze Your Growth?
+                </h2>
 
-              <p
-    className="text-[48px] font-extrabold leading-[1.1] tracking-tight"
-    style={{ color: LIME }}
->
-    We Got You!
-</p>
+                <p
+                    className="text-[48px] font-extrabold leading-[1.1] tracking-tight"
+                    style={{ color: LIME }}
+                >
+                    We Got You!
+                </p>
 
-<Link
-    href="/#contact"
-    className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[16px] font-bold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
-    style={{
-    transition: "transform 80ms ease-out, background-color 300ms ease, color 300ms ease",
-}}
-onMouseMove={(e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
+                <Link
+                    href="/#contact"
+                    className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[16px] font-bold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
+                    style={{
+                        transition: "transform 80ms ease-out, background-color 300ms ease, color 300ms ease",
+                    }}
+                    onMouseMove={(e) => {
+                        const rect = e.currentTarget.getBoundingClientRect();
 
-    const x = (e.clientX - rect.left - rect.width / 2) * 0.65;
-    const y = (e.clientY - rect.top - rect.height / 2) * 0.65;
+                        const x = (e.clientX - rect.left - rect.width / 2) * 0.65;
+                        const y = (e.clientY - rect.top - rect.height / 2) * 0.65;
 
-    e.currentTarget.style.transform = `translate(
+                        e.currentTarget.style.transform = `translate(
         ${Math.max(-25, Math.min(25, x))}px,
         ${Math.max(-25, Math.min(25, y))}px
     )`;
-}}
-onMouseLeave={(e) => {
-    e.currentTarget.style.transform = "translate(0, 0)";
-}}
->
-    Get in Touch
-    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-</Link>
+                    }}
+                    onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "translate(0, 0)";
+                    }}
+                >
+                    Get in Touch
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                </Link>
 
                 {/* Bottom wave (blue -> sky) */}
                 <div
@@ -401,13 +389,13 @@ onMouseLeave={(e) => {
             {/* ───────── BODY ───────── */}
             <div className="px-6 pb-5 pt-6 sm:px-10 lg:px-20">
                 <div className="mx-auto max-w-[1760px]">
-                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.75fr_1.05fr_0.8fr] lg:gap-8">
-                        {/* Services */}
+                    <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.4fr_auto] lg:gap-12">
+                        {/* Services — expanded cleanly across 3 columns on desktop to fill horizontal space */}
                         <div>
                             <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px]">
                                 Services
                             </h3>
-                            <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
+                            <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
                                 {services.map((service) => (
                                     <li key={service.id}>
                                         <Link
@@ -424,86 +412,36 @@ onMouseLeave={(e) => {
                             </ul>
                         </div>
 
-                        {/* Newsletter */}
-                        <div>
-                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px]">
-                                Don&apos;t Miss Out!
-                            </h3>
-                            <p className="mt-5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[16px]">
-                                Subscribe to our newsletter
-                            </p>
-
-                            {sent ? (
-                                <p
-                                    className="mt-3 rounded-xl px-5 py-3.5 text-[13.5px] font-semibold tracking-[-0.01em] sm:text-[16px]"
-                                    style={{ background: LIME }}
-                                >
-                                    Thank you — you&apos;re on the list.
-                                </p>
-                            ) : (
-                                <form onSubmit={onSubscribe} className="mt-3">
-                                    <div className="flex flex-col overflow-hidden rounded-xl sm:flex-row">
-                                        <input
-                                            type="email"
-                                            required
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            placeholder="Your email address"
-                                            className="min-w-0 flex-1 px-5 py-3 text-[13.5px] font-normal tracking-[-0.01em] outline-none placeholder:text-[#0039FF]/45 sm:px-5 sm:py-3.5 sm:text-[16px]"
-                                            style={{ background: FIELD }}
-                                        />
-                                        <button
-                                            type="submit"
-                                            className="group inline-flex cursor-pointer items-center justify-center gap-3 px-6 py-3 text-[13.5px] font-bold tracking-[-0.01em] sm:px-6 sm:py-3.5 sm:text-[16px]"
+                        {/* Connect — socials & back-to-top balanced side-by-side to eliminate vertical free space */}
+                        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between lg:justify-end lg:gap-8">
+                            <div className="lg:text-right">
+                                <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px] lg:whitespace-nowrap">
+                                    Connect With Us
+                                </h3>
+                                <div className="mt-4 flex flex-wrap gap-3 lg:justify-end">
+                                    {socials.map((social) => (
+                                        <a
+                                            key={social.name}
+                                            href={social.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={social.name}
+                                            className="flex h-[42px] w-[42px] items-center justify-center rounded-full transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
                                             style={{ background: LIME }}
                                         >
-                                            Subscribe
-                                            <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
-                                        </button>
-                                    </div>
-                                    <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[12px] font-normal tracking-[-0.01em] sm:text-[16px]">
-                                        <input
-                                            type="checkbox"
-                                            required
-                                            checked={agree}
-                                            onChange={(e) => setAgree(e.target.checked)}
-                                            className="h-5 w-5 shrink-0 cursor-pointer rounded-md border-2 accent-[#0039FF]"
-                                            style={{ borderColor: BLUE }}
-                                        />
-                                        I agree to the processing of personal data (GDPR)
-                                    </label>
-                                </form>
-                            )}
-                        </div>
-
-                        {/* Connect */}
-                        <div className="lg:justify-self-end">
-                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px] lg:whitespace-nowrap">
-                                Connect With Us
-                            </h3>
-                            <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
-                                {socials.map((social) => (
-                                    <a
-                                        key={social.name}
-                                        href={social.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={social.name}
-                                        className="flex h-[42px] w-[42px] items-center justify-center rounded-full transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
-                                        style={{ background: LIME }}
-                                    >
-                                        <svg viewBox="0 0 24 24" className="h-[20px] w-[20px]" fill={INK}>
-                                            {social.icon}
-                                        </svg>
-                                    </a>
-                                ))}
+                                            <svg viewBox="0 0 24 24" className="h-[20px] w-[20px]" fill={INK}>
+                                                {social.icon}
+                                            </svg>
+                                        </a>
+                                    ))}
+                                </div>
                             </div>
 
                             <button
                                 type="button"
                                 onClick={toTop}
                                 aria-label="Back to top"
-                                className="group relative mt-3 flex h-[106px] w-[106px] cursor-pointer items-center justify-center lg:ml-auto"
+                                className="group relative flex h-[106px] w-[106px] shrink-0 cursor-pointer items-center justify-center"
                             >
                                 <svg
                                     viewBox="0 0 130 130"
@@ -547,7 +485,7 @@ onMouseLeave={(e) => {
 
                     {/* 3-cell bordered info strip */}
                     <div
-                        className="mt-7 grid grid-cols-1 overflow-hidden rounded-[24px] border md:grid-cols-3"
+                        className="mt-6 grid grid-cols-1 overflow-hidden rounded-[24px] border md:grid-cols-3"
                         style={{ borderColor: LINE }}
                     >
                         {infoCells.map((cell, i) => (
