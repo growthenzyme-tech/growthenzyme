@@ -41,12 +41,12 @@ import { getGeneralSettings } from "@/app/lib/settings";
 import "./sections/hero-fonts.css";
 
 const navLinks = [
-  { name: "Home", href: "https://growthenzyme.growthenzymetech.workers.dev/" },
-  { name: "Services", href: "https://growthenzyme.growthenzymetech.workers.dev/#services" },
-  { name: "Works", href: "https://growthenzyme.growthenzymetech.workers.dev/#work" },
-  { name: "Process", href: "https://growthenzyme.growthenzymetech.workers.dev/#process" },
-  { name: "Case Studies", href: "https://growthenzyme.growthenzymetech.workers.dev/case-studies" },
-  { name: "Blog", href: "https://growthenzyme.growthenzymetech.workers.dev/blog" },
+  { name: "Home", href: "/" },
+  { name: "Services", href: "/#services" },
+  { name: "Works", href: "/#work" },
+  { name: "Process", href: "/#process" },
+  { name: "Case Studies", href: "/case-studies" },
+  { name: "Blog", href: "/blog" },
 ];
 
 export default function Navbar() {
@@ -115,14 +115,9 @@ export default function Navbar() {
   }, []);
 
   function isActiveLink(href: string) {
-    if (href === "/" || href.endsWith(".dev/")) return pathname === "/";
+    if (href === "/") return pathname === "/";
     if (href.includes("#")) return false;
-    try {
-      const path = new URL(href).pathname;
-      return pathname === path || pathname.startsWith(`${path}/`);
-    } catch {
-      return pathname === href || pathname.startsWith(`${href}/`);
-    }
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
   return (
@@ -158,7 +153,7 @@ export default function Navbar() {
           <nav className="mx-auto flex h-[96px] sm:h-[108px] pt-3 sm:pt-4 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
             {/* Logo pill: white-bordered on hero/dark, dark-bordered on light #BEEBFE */}
             <Link
-              href="https://growthenzyme.growthenzymetech.workers.dev/"
+              href="/"
               aria-label={`${websiteName} home`}
               className={`hero-ref-sans pointer-events-auto relative z-50 flex items-center gap-2.5 transition-transform duration-300 hover:scale-[1.03] ${isHome
                 ? darkLogoInk
@@ -218,7 +213,7 @@ export default function Navbar() {
 
                 {/* Let's Talk Button */}
                 <Link
-                  href="https://growthenzyme.growthenzymetech.workers.dev/#contact"
+                  href="/#contact"
                   className="hero-ref-sans ml-1 lg:ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[10px] bg-[#CEFF00] px-6 py-3 sm:px-7 sm:py-3.5 text-[18px] lg:text-[20px] font-extrabold leading-[1.135] tracking-[-0.015em] text-[#151010] shadow-[0_4px_18px_rgba(13,17,10,0.16)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-[#d8ff24]"
                 >
                   Let's Talk
@@ -290,7 +285,7 @@ export default function Navbar() {
                 {/* Bottom CTA + circular dark social buttons */}
                 <div className="flex flex-col gap-6 pt-2">
                   <Link
-                    href="https://growthenzyme.growthenzymetech.workers.dev/#contact"
+                    href="/#contact"
                     onClick={() => setMenuOpen(false)}
                     className="hero-ref-sans inline-flex w-fit items-center gap-3 rounded-[12px] bg-[#CEFF00] px-7 py-4 text-[18px] font-extrabold leading-none tracking-[-0.015em] text-[#151010] shadow-[0_6px_22px_rgba(13,17,10,0.2)] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#d8ff33]"
                   >

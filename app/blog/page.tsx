@@ -1,539 +1,471 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import {
-  Search,
-  CalendarDays,
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
+    Search,
+    CalendarDays,
+    ArrowRight,
+    ArrowDown,
 } from "lucide-react";
 
 import {
-  getPublishedBlogs,
-  getMediaById,
+    getPublishedBlogs,
+    getMediaById,
 } from "@/app/lib/blog";
 
 import { getGeneralSettings } from "@/app/lib/settings";
 import Footer from "@/app/components/sections/Footer";
 
 type Blog = {
-  id: string;
-  title?: string;
-  slug?: string;
-  excerpt?: string;
-  category?: string;
-  coverImageId?: string;
-  coverImage?: string | null;
-  authorName?: string;
-  createdAt?: any;
-  publishedAt?: any;
+    id: string;
+    title?: string;
+    slug?: string;
+    excerpt?: string;
+    category?: string;
+    coverImageId?: string;
+    coverImage?: string | null;
+    authorName?: string;
+    createdAt?: any;
+    publishedAt?: any;
 };
 
 export default function BlogPage() {
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+    const [blogs, setBlogs] = useState<Blog[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [search, setSearch] = useState("");
-  const [featuredBlogId, setFeaturedBlogId] = useState("");
-  const [visibleCount, setVisibleCount] = useState(4);
+    const [activeCategory, setActiveCategory] = useState("All");
+    const [search, setSearch] = useState("");
+    const [featuredBlogId, setFeaturedBlogId] = useState("");
+    const [visibleCount, setVisibleCount] = useState(4);
 
-  // Fetch published blogs and the admin-selected Lead Article
-  useEffect(() => {
-    async function fetchBlogs() {
-      try {
-        const data = await getPublishedBlogs();
+    // Fetch published blogs and the admin-selected Lead Article
+    useEffect(() => {
+        async function fetchBlogs() {
+            try {
+                const data = await getPublishedBlogs();
 
-        try {
-          const settings = await getGeneralSettings();
-          setFeaturedBlogId(settings.featuredBlogId || "");
-        } catch (settingsError) {
-          console.error("Error fetching blog settings:", settingsError);
+                try {
+                    const settings = await getGeneralSettings();
+                    setFeaturedBlogId(settings.featuredBlogId || "");
+                } catch (settingsError) {
+                    console.error("Error fetching blog settings:", settingsError);
+                }
+
+                const blogsWithImages = await Promise.all(
+                    data.map(async (blog: any) => {
+                        try {
+                            const coverImage = blog.coverImageId
+                                ? await getMediaById(blog.coverImageId)
+                                : null;
+
+                            return { ...blog, coverImage };
+                        } catch (imageError) {
+                            console.error("Cover image error:", imageError);
+                            return { ...blog, coverImage: null };
+                        }
+                    })
+                );
+
+                setBlogs(blogsWithImages as Blog[]);
+            } catch (err) {
+                console.error("Error fetching published blogs:", err);
+                setError("Unable to load articles at the moment.");
+            } finally {
+                setLoading(false);
+            }
         }
 
-        const blogsWithImages = await Promise.all(
-          data.map(async (blog: any) => {
-            try {
-              const coverImage = blog.coverImageId
-                ? await getMediaById(blog.coverImageId)
-                : null;
+        fetchBlogs();
+    }, []);
 
-              return { ...blog, coverImage };
-            } catch (imageError) {
-              console.error("Cover image error:", imageError);
-              return { ...blog, coverImage: null };
-            }
-          })
-        );
+    useEffect(() => {
+        setVisibleCount(4);
+    }, [activeCategory, search]);
 
-        setBlogs(blogsWithImages as Blog[]);
-      } catch (err) {
-        console.error("Error fetching published blogs:", err);
-        setError("Unable to load articles at the moment.");
-      } finally {
-        setLoading(false);
-      }
+    // Format Firebase dates
+    function formatDate(timestamp: any) {
+        if (!timestamp) return "";
+
+        const date = timestamp?.toDate
+            ? timestamp.toDate()
+            : new Date(timestamp);
+
+        if (Number.isNaN(date.getTime())) return "";
+
+        return date.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "long",
+            year: "numeric",
+        });
     }
 
-    fetchBlogs();
-  }, []);
+    // Generate categories dynamically
+    const categories = useMemo(() => {
+        const uniqueCategories = Array.from(
+            new Set(
+                blogs
+                    .map((blog) => blog.category)
+                    .filter((category): category is string => Boolean(category))
+            )
+        );
 
-  useEffect(() => {
-    setVisibleCount(4);
-  }, [activeCategory, search]);
+        return ["All", ...uniqueCategories];
+    }, [blogs]);
 
-  // Format Firebase dates
-  function formatDate(timestamp: any) {
-    if (!timestamp) return "";
+    // Category and search filtering
+    const filteredBlogs = useMemo(() => {
+        return blogs.filter((blog) => {
+            const matchesCategory =
+                activeCategory === "All" ||
+                blog.category === activeCategory;
 
-    const date = timestamp?.toDate
-      ? timestamp.toDate()
-      : new Date(timestamp);
+            const searchText = search.toLowerCase();
 
-    if (Number.isNaN(date.getTime())) return "";
+            const matchesSearch =
+                (blog.title || "").toLowerCase().includes(searchText) ||
+                (blog.excerpt || "").toLowerCase().includes(searchText) ||
+                (blog.category || "").toLowerCase().includes(searchText);
 
-    return date.toLocaleDateString("en-IN", {
-      day: "2-digit",
-      month: "long",
-      year: "numeric",
-    });
-  }
+            return matchesCategory && matchesSearch;
+        });
+    }, [blogs, activeCategory, search]);
 
-  // Generate categories dynamically
-  const categories = useMemo(() => {
-    const uniqueCategories = Array.from(
-      new Set(
-        blogs
-          .map((blog) => blog.category)
-          .filter((category): category is string => Boolean(category))
-      )
+    // Admin-selected Lead Article
+    const leadBlog = filteredBlogs.find(
+        (blog) => blog.id === featuredBlogId
     );
 
-    return ["All", ...uniqueCategories];
-  }, [blogs]);
+    // All other articles
+    const remainingBlogs = leadBlog
+        ? filteredBlogs.filter((blog) => blog.id !== leadBlog.id)
+        : filteredBlogs;
 
-  // Category and search filtering
-  const filteredBlogs = useMemo(() => {
-    return blogs.filter((blog) => {
-      const matchesCategory =
-        activeCategory === "All" ||
-        blog.category === activeCategory;
+    // Sort Latest Articles by newest publication date
+    const sortedLatestBlogs = useMemo(() => {
+        return [...remainingBlogs].sort((a, b) => {
+            const getDate = (blog: Blog) => {
+                const timestamp = blog.publishedAt || blog.createdAt;
+                if (!timestamp) return 0;
+                const date = timestamp?.toDate
+                    ? timestamp.toDate()
+                    : new Date(timestamp);
+                return date.getTime() || 0;
+            };
 
-      const searchText = search.toLowerCase();
+            return getDate(b) - getDate(a);
+        });
+    }, [remainingBlogs]);
 
-      const matchesSearch =
-        (blog.title || "").toLowerCase().includes(searchText) ||
-        (blog.excerpt || "").toLowerCase().includes(searchText) ||
-        (blog.category || "").toLowerCase().includes(searchText);
+    // Top 2 featured cards for the top cream 2-column row (matching reference)
+    const topFeaturedBlogs = useMemo(() => {
+        if (leadBlog) {
+            return [leadBlog, ...sortedLatestBlogs.slice(0, 1)];
+        }
+        return sortedLatestBlogs.slice(0, 2);
+    }, [leadBlog, sortedLatestBlogs]);
 
-      return matchesCategory && matchesSearch;
-    });
-  }, [blogs, activeCategory, search]);
+    // Remaining articles for the sky-blue 4-column grid below
+    const gridBlogs = useMemo(() => {
+        return leadBlog
+            ? sortedLatestBlogs.slice(1)
+            : sortedLatestBlogs.slice(2);
+    }, [leadBlog, sortedLatestBlogs]);
 
-  // Admin-selected Lead Article
-  const leadBlog = filteredBlogs.find(
-    (blog) => blog.id === featuredBlogId
-  );
+    // Display 4 articles initially
+    const visibleBlogs = gridBlogs.slice(0, visibleCount);
+    const remainingCount = Math.max(0, gridBlogs.length - visibleCount);
 
-  // All other articles
-  const remainingBlogs = leadBlog
-    ? filteredBlogs.filter((blog) => blog.id !== leadBlog.id)
-    : filteredBlogs;
+    return (
+        <>
+            <main className="bl min-h-screen overflow-hidden bg-[#FCF5EB] text-[#0A0A0A]">
+                <style>{`
+                    @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
+                    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+                    .bl, .bl * { font-family: 'Proxima Nova', 'proxima-nova', 'Plus Jakarta Sans', system-ui, sans-serif; }
+                    .bl-magnify {
+                        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, color 200ms ease, box-shadow 240ms ease;
+                    }
+                    .bl-magnify:hover {
+                        transform: scale(1.06);
+                    }
+                    .bl-magnify:active {
+                        transform: scale(0.97);
+                    }
+                `}</style>
 
-  // Sort Latest Articles by newest publication date
-  const sortedLatestBlogs = useMemo(() => {
-    return [...remainingBlogs].sort((a, b) => {
-      const getDate = (blog: Blog) => {
-        const timestamp = blog.publishedAt || blog.createdAt;
-        if (!timestamp) return 0;
-        const date = timestamp?.toDate
-          ? timestamp.toDate()
-          : new Date(timestamp);
-        return date.getTime() || 0;
-      };
-
-      return getDate(b) - getDate(a);
-    });
-  }, [remainingBlogs]);
-
-  // Top 3 published articles for the Hero right-side collage
-  const heroSpotlights = useMemo(() => {
-    const sortedAll = [...blogs].sort((a, b) => {
-      const getDate = (blog: Blog) => {
-        const timestamp = blog.publishedAt || blog.createdAt;
-        if (!timestamp) return 0;
-        const date = timestamp?.toDate
-          ? timestamp.toDate()
-          : new Date(timestamp);
-        return date.getTime() || 0;
-      };
-      return getDate(b) - getDate(a);
-    });
-    return sortedAll.slice(0, 3);
-  }, [blogs]);
-
-  // Display 4 articles initially
-  const visibleBlogs = sortedLatestBlogs.slice(0, visibleCount);
-
-  return (
-    <>
-      <main className="min-h-screen overflow-hidden bg-[#FFFDF8]">
-        {/* ================= BLOG HERO ================= */}
-        <section className="relative flex min-h-[380px] sm:min-h-[440px] lg:min-h-[500px] w-full items-center justify-center overflow-hidden bg-[#B6CBA9]  px-6 py-20 text-center text-white">
-          {/* Background Hero Image with user-selected green gradient */}
-           <Image
-            src="/images/blog-hero-bg.png"
-            alt="The Blog Hero"
-            fill
-            priority
-            className="object-cover object-center"
-          /> 
-
-          {/* Soft ambient tint overlay to preserve contrast while keeping the exact rich green vibrant */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-black/10 backdrop-blur-[0px]"
-          />
-
-          {/* Centered Editorial Content matching reference template */}
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center justify-center px-4">
-            {/* Top Tagline */}
-  <div className="font-instrument relative -top-4 mb-4 inline-flex items-center gap-3">
-  <span className="h-1.5 w-1.5 rounded-full bg-[#D78359]" />
-  <span
-    style={{
-      fontFamily: '"Instrument Sans", "Instrument Sans Placeholder", sans-serif',
-      fontSize: "12px",
-      fontWeight: 600,
-      fontStyle: "normal",
-      lineHeight: "14.4px",
-      letterSpacing: "0.72px",
-      color: "#FFFFFF",
-      textTransform: "uppercase",
-    }}
-  >
-    GrowthEnzyme Journal
-  </span>
-</div>
-
-            {/* Largely text: THE BLOG */}
-          <h1 className="whitespace-nowrap font-heading text-[clamp(2.6rem,8vw,5rem)] font-bold leading-[0.98] tracking-[-0.065em] text-[#29382F]">
-  The{" "}
-  <span className="inline-block rounded-full bg-[#29382F] px-5 py-2.5 text-white sm:px-8">
-    Blog
-  </span>
-</h1>
-
-            {/* Subtitle matching reference */}
-            <p className="mt-4 max-w-2xl text-xs font-semibold uppercase tracking-[0.22em] text-white sm:text-sm md:text-base leading-relaxed drop-shadow-md">
-              Stay up to date on tips, tricks, &amp; trends for social media &amp; digital marketing
-            </p>
-
-            {/* Quick Actions */}
-<div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-  <a
-    href="#blog-feed"
-   className="group inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#D5E1CC] bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#29382F] shadow-[0_5px_0_#6F9259,0_9px_18px_rgba(41,56,47,0.18),inset_0_2px_3px_rgba(255,255,255,0.65)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5F7F2] hover:shadow-[0_7px_0_#6F9259,0_12px_22px_rgba(41,56,47,0.2)] active:translate-y-1 active:shadow-[0_2px_0_#6F9259] sm:w-auto"
-  >
-    <BookOpen
-      size={15}
-      className="transition-transform duration-300 group-hover:-translate-y-0.5"
-    />
-    Explore Articles
-  </a>
-
-  <Link
-    href="/"
-    className="group inline-flex w-full items-center justify-center gap-3 overflow-hidden rounded-xl border border-[#D5E1CC] bg-gradient-to-b from-[#B9D99C] via-[#A5CC83] to-[#8DB76D] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#29382F] shadow-[0_5px_0_#6F9259,0_9px_18px_rgba(41,56,47,0.18),inset_0_2px_3px_rgba(255,255,255,0.65)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_7px_0_#6F9259,0_12px_22px_rgba(41,56,47,0.2)] active:translate-y-1 active:shadow-[0_2px_0_#6F9259] sm:w-auto"
-  >
-    Back to Home
-    <ArrowUpRight
-      size={15}
-      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-    />
-  </Link>
-</div>
-          </div>
-
-          {/* Bottom subtle fade into page */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-b from-transparent to-[#FFFDF8]" />
-        </section>
-
-        {/* ================= CATEGORY FILTERS ================= */}
-        <section
-          id="blog-feed"
-          className="border-b border-[#29382F]/10 bg-[#FFFDF8] px-6 py-7 md:px-12 lg:px-20"
-        >
-          <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            {/* Category Tabs */}
-            <div className="flex w-fit max-w-full items-center overflow-x-auto rounded-xl border border-[#29382F]/[0.06] bg-white p-1 shadow-[0_4px_18px_rgba(41,56,47,0.06)]">
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setActiveCategory(category)}
-                  className={`relative shrink-0 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] transition-all duration-300 sm:px-7 ${
-                    activeCategory === category
-                      ? "text-[#29382F]"
-                      : "text-[#829181] hover:text-[#29382F]"
-                  }`}
+                {/* ================= TOP FILTER BAR ONLY (Category Pills + Search, 16px) ================= */}
+                <section
+                    id="blog-feed"
+                    className="bg-[#FCF5EB] px-6 pb-8 pt-24 sm:px-10 sm:pt-28 lg:px-16"
                 >
-                  {category}
-
-                  {activeCategory === category && (
-                    <span className="absolute inset-x-3 bottom-0 h-[3px] rounded-full bg-[#8DA77F] sm:inset-x-5" />
-                  )}
-                </button>
-              ))}
-            </div>
-
-            {/* Search */}
-            <div className="relative w-full lg:max-w-[240px]">
-              <Search
-                size={15}
-                className="absolute left-0 top-1/2 -translate-y-1/2 text-[#829181]"
-              />
-
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search articles..."
-                className="w-full border-b border-[#29382F]/20 bg-transparent py-3 pl-7 text-xs text-[#29382F] outline-none placeholder:text-[#829181] transition-colors focus:border-[#506B59]"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* ================= BLOG CONTENT ================= */}
-        {loading ? (
-          <section className="bg-[#FFFDF8] px-6 py-28 text-center">
-            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#B6CBA9] border-t-[#29382F]" />
-            <p className="mt-4 text-xs text-[#667267]">
-              Loading articles...
-            </p>
-          </section>
-        ) : error ? (
-          <section className="bg-[#FFFDF8] px-6 py-28 text-center">
-            <p className="text-sm text-red-600">{error}</p>
-          </section>
-        ) : filteredBlogs.length === 0 ? (
-          <section className="bg-[#FFFDF8] px-6 py-28 text-center">
-            <h2
-              className="text-4xl text-[#29382F]"
-              style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
-              }}
-            >
-              No articles found
-            </h2>
-
-            <p className="mt-3 text-xs text-[#667267]">
-              Try another category or search term.
-            </p>
-
-            <button
-              onClick={() => {
-                setSearch("");
-                setActiveCategory("All");
-              }}
-              className="mt-6 text-[10px] font-bold uppercase tracking-widest text-[#506B59] underline underline-offset-4"
-            >
-              Clear Filters
-            </button>
-          </section>
-        ) : (
-          <section className="bg-[#FFFDF8] px-6 py-16 md:px-12 md:py-20 lg:px-20">
-            <div className="mx-auto max-w-7xl">
-              {/* ================= LEAD ARTICLE ================= */}
-              {leadBlog && (
-                <div className="mb-20">
-                  <div className="mb-8 flex items-center gap-4">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#829181]">
-                      Editor's Pick
-                    </p>
-                    <span className="h-px flex-1 bg-[#29382F]/15" />
-                  </div>
-
-                  <article className="relative grid items-center lg:grid-cols-[1.35fr_0.65fr]">
-                    {/* Article Image */}
-                    <Link
-                      href={`/blog/${leadBlog.slug || leadBlog.id}`}
-                      className="group relative block h-[280px] overflow-hidden bg-[#E9E5DA] sm:h-[380px] lg:h-[460px]"
-                    >
-                      {leadBlog.coverImage ? (
-                        <img
-                          src={leadBlog.coverImage}
-                          alt={leadBlog.title || "Featured article"}
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full items-center justify-center bg-[#B6CBA9] text-sm text-[#29382F]">
-                          Featured Article
+                    <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 lg:flex-row">
+                        {/* Category Filter Pills (16px) matching reference */}
+                        <div className="flex flex-wrap items-center justify-center gap-2.5">
+                            {categories.map((category) => {
+                                const isActive = activeCategory === category;
+                                return (
+                                    <button
+                                        key={category}
+                                        type="button"
+                                        onClick={() => setActiveCategory(category)}
+                                        className={`bl-magnify cursor-pointer rounded-[8px] px-4 py-2 text-[16px] font-medium tracking-[-0.01em] ${
+                                            isActive
+                                                ? "bg-[#0039FF] font-semibold text-white shadow-sm"
+                                                : "border border-black/10 bg-white text-[#0A0A0A] hover:border-[#0039FF]/40 hover:text-[#0039FF]"
+                                        }`}
+                                    >
+                                        {category}
+                                    </button>
+                                );
+                            })}
                         </div>
-                      )}
 
-                      <span className="absolute left-5 top-5 bg-[#29382F] px-4 py-2 text-[9px] font-bold uppercase tracking-widest text-white">
-                        {leadBlog.category || "Featured"}
-                      </span>
-                    </Link>
-
-                    {/* Overlapping Content Card */}
-                    <div className="relative z-10 -mt-8 ml-4 bg-white p-7 shadow-[0_20px_55px_rgba(41,56,47,0.12)] sm:ml-10 sm:p-10 lg:-ml-20 lg:mt-0 lg:p-12">
-                      <p className="mb-5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#8DA77F]">
-                        Featured Article
-                      </p>
-
-                      <h2 className="font-heading text-3xl font-semibold leading-tight text-[#29382F] sm:text-4xl lg:text-5xl">
-                        {leadBlog.title}
-                      </h2>
-
-                      <p className="mt-5 line-clamp-4 text-xs leading-7 text-[#667267] sm:text-sm">
-                        {leadBlog.excerpt ||
-                          "Discover our latest insights and ideas."}
-                      </p>
-
-                      <div className="mt-6 flex flex-wrap items-center gap-4 text-[10px] text-[#829181]">
-                        <span className="inline-flex items-center gap-2">
-                          <CalendarDays size={13} />
-                          {formatDate(
-                            leadBlog.publishedAt || leadBlog.createdAt
-                          )}
-                        </span>
-
-                        {leadBlog.authorName && (
-                          <span>By {leadBlog.authorName}</span>
-                        )}
-                      </div>
-
-                      <Link
-                        href={`/blog/${leadBlog.slug || leadBlog.id}`}
-                        className="mt-8 inline-flex w-fit items-center gap-3 rounded-full bg-[#29382F] px-6 py-3.5 text-[9px] font-bold uppercase tracking-widest text-white transition hover:bg-[#506B59]"
-                      >
-                        Read Article
-                      </Link>
-                    </div>
-                  </article>
-                </div>
-              )}
-
-              {/* ================= LATEST ARTICLES ================= */}
-              <div>
-                {/* Section Heading */}
-                <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-                  <div>
-                    <p className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.22em] text-[#829181]">
-                      <span className="h-px w-8 bg-[#8DA77F]" />
-                      Explore Our Journal
-                    </p>
-
-                    <h2 className="font-heading text-[clamp(2.5rem,7vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.055em] text-[#29382F]">
-                      Latest
-                      <span className="ml-2 inline-block rounded-full bg-[#29382F] px-5 py-2 text-white sm:ml-3 sm:px-7">
-                        Articles.
-                      </span>
-                    </h2>
-                  </div>
-
-                  <span className="pb-2 text-[10px] font-bold uppercase tracking-[0.15em] text-[#829181]">
-                    {remainingBlogs.length} Articles
-                  </span>
-                </div>
-
-                {/* Articles Grid */}
-                {remainingBlogs.length === 0 ? (
-                  <div className="border border-[#29382F]/10 bg-[#F5F0E5] px-6 py-16 text-center">
-                    <p className="font-heading text-2xl text-[#29382F]">
-                      No more articles to display.
-                    </p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 gap-x-12 gap-y-16 lg:grid-cols-2">
-                    {visibleBlogs.map((blog) => (
-                      <article
-                        key={blog.id}
-                        className="group grid min-w-0 grid-cols-[0.9fr_1.1fr] items-center"
-                      >
-                        {/* Left: Cover Image */}
-                        <Link
-                          href={`/blog/${blog.slug || blog.id}`}
-                          className="relative z-10 block aspect-[4/5] min-w-0 overflow-hidden rounded-2xl bg-[#E9E5DA]"
-                        >
-                          {blog.coverImage ? (
-                            <img
-                              src={blog.coverImage}
-                              alt={blog.title || "Blog article"}
-                              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        {/* Search Input (16px) */}
+                        <div className="relative w-full max-w-[300px]">
+                            <Search
+                                size={17}
+                                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0039FF]"
                             />
-                          ) : (
-                            <div className="flex h-full items-center justify-center bg-[#B6CBA9] text-xs font-bold text-[#29382F]">
-                              GrowthEnzyme
-                            </div>
-                          )}
-                        </Link>
-
-                        {/* Right: Article Details */}
-                        <div className="relative z-20 -ml-5 flex min-h-[220px] min-w-0 flex-col items-start rounded-2xl border border-[#29382F]/[0.06] bg-white p-4 shadow-[0_15px_40px_rgba(41,56,47,0.09)] sm:-ml-8 sm:min-h-[260px] sm:p-6">
-                          <span className="mb-3 rounded-full bg-[#D5E1CC] px-3 py-1.5 text-[8px] font-bold uppercase tracking-widest text-[#405C48]">
-                            {blog.category || "Insights"}
-                          </span>
-
-                          <div className="mb-3 flex items-center gap-1.5 text-[9px] text-[#829181]">
-                            <CalendarDays size={11} />
-                            {formatDate(blog.publishedAt || blog.createdAt)}
-                          </div>
-
-                          <Link href={`/blog/${blog.slug || blog.id}`}>
-                            <h3 className="font-heading line-clamp-3 text-lg font-bold leading-tight tracking-tight text-[#29382F] transition-colors group-hover:text-[#506B59] sm:text-xl xl:text-2xl">
-                              {blog.title}
-                            </h3>
-                          </Link>
-
-                          <p className="mt-3 line-clamp-3 text-[10px] leading-5 text-[#667267] sm:text-xs">
-                            {blog.excerpt}
-                          </p>
-
-                          <Link
-                            href={`/blog/${blog.slug || blog.id}`}
-                            className="group/button mt-auto inline-flex items-center justify-center gap-2 pt-5 text-[9px] font-bold uppercase tracking-wider text-[#405C48]"
-                          >
-                            Read Article
-                            <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#D5E1CC] bg-[#D5E1CC]/50 transition-all duration-300 group-hover/button:bg-[#29382F] group-hover/button:text-white">
-                              <ArrowUpRight
-                                size={13}
-                                className="transition-transform group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-                              />
-                            </span>
-                          </Link>
+                            <input
+                                type="text"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Search articles..."
+                                className="w-full rounded-[10px] border border-black/10 bg-white py-2.5 pl-10 pr-4 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0039FF]"
+                            />
                         </div>
-                      </article>
-                    ))}
-                  </div>
-                )}
+                    </div>
+                </section>
 
-                {/* View More Button */}
-                {sortedLatestBlogs.length > visibleCount && (
-                  <div className="mt-16 flex justify-center">
-                    <button
-                      onClick={() => setVisibleCount((current) => current + 4)}
-                      className="group inline-flex items-center gap-4 rounded-full bg-[#29382F] px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#506B59]"
-                    >
-                      View More Articles
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">
-                        <ArrowRight size={15} />
-                      </span>
-                    </button>
-                  </div>
+                {/* ================= BLOG CONTENT ================= */}
+                {loading ? (
+                    <section className="bg-[#FCF5EB] px-6 py-28 text-center">
+                        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#BEEBFD] border-t-[#0039FF]" />
+                        <p className="mt-4 text-[14px] text-neutral-600">
+                            Loading articles...
+                        </p>
+                    </section>
+                ) : error ? (
+                    <section className="bg-[#FCF5EB] px-6 py-28 text-center">
+                        <p className="text-sm font-medium text-red-600">{error}</p>
+                    </section>
+                ) : filteredBlogs.length === 0 ? (
+                    <section className="bg-[#FCF5EB] px-6 py-28 text-center">
+                        <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-[#0039FF] sm:text-4xl">
+                            No articles found
+                        </h2>
+
+                        <p className="mt-3 text-[14px] text-neutral-600">
+                            Try another category or search term.
+                        </p>
+
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setSearch("");
+                                setActiveCategory("All");
+                            }}
+                            className="bl-magnify mt-6 cursor-pointer rounded-[10px] bg-[#CEFF00] px-6 py-3 text-[12px] font-bold text-[#0A0A0A] hover:bg-[#0039FF] hover:text-[#CEFF00]"
+                        >
+                            Clear Filters
+                        </button>
+                    </section>
+                ) : (
+                    <>
+                        {/* ================= TOP 2 FEATURED CARDS (Smooth Gradient Cream -> Sky Blue) ================= */}
+                        <section
+                            className="px-6 pb-14 pt-2 sm:px-10 lg:px-16"
+                            style={{
+                                background:
+                                    "linear-gradient(180deg, #FCF5EB 0%, #FCF5EB 45%, #E8F4F9 76%, #CBEBFB 100%)",
+                            }}
+                        >
+                            <div className="mx-auto max-w-[1440px]">
+                                <div className="grid grid-cols-1 gap-x-7 gap-y-10 lg:grid-cols-2">
+                                    {topFeaturedBlogs.map((blog, idx) => (
+                                        <article key={blog.id} className="group flex min-w-0 flex-col">
+                                            {/* Large Rounded 16:10 Image */}
+                                            <Link
+                                                href={`/blog/${blog.slug || blog.id}`}
+                                                className="relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#BEEBFD]"
+                                            >
+                                                {blog.coverImage ? (
+                                                    <img
+                                                        src={blog.coverImage}
+                                                        alt={blog.title || "Featured article"}
+                                                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full items-center justify-center bg-[#BEEBFD] text-sm font-bold text-[#0039FF]">
+                                                        {idx === 0 && leadBlog ? "Featured Article" : "GrowthEnzyme"}
+                                                    </div>
+                                                )}
+                                            </Link>
+
+                                            {/* Category Pill + Bold Title + 22px Description under image */}
+                                            <div className="mt-4 flex flex-col items-start">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <span className="inline-flex rounded-[6px] bg-[#CEFF00] px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A]">
+                                                        {blog.category || (idx === 0 && leadBlog ? "Featured Article" : "Insights")}
+                                                    </span>
+                                                    {idx === 0 && leadBlog && (
+                                                        <span className="inline-flex rounded-[6px] bg-[#BEEBFD] px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A]">
+                                                            Editor&apos;s Pick
+                                                        </span>
+                                                    )}
+                                                </div>
+
+                                                <Link href={`/blog/${blog.slug || blog.id}`}>
+                                                    <h2 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] transition-colors group-hover:text-[#0039FF] md:text-[22px]">
+                                                        {blog.title}
+                                                    </h2>
+                                                </Link>
+
+                                                <p className="mt-2 line-clamp-3 text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-[#222222]/85 md:text-[16px]">
+                                                    {blog.excerpt || "Discover our latest insights and ideas."}
+                                                </p>
+
+                                                <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-medium text-neutral-600">
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <CalendarDays size={13} className="text-[#0039FF]" />
+                                                        {formatDate(blog.publishedAt || blog.createdAt)}
+                                                    </span>
+
+                                                    {blog.authorName && (
+                                                        <span>By {blog.authorName}</span>
+                                                    )}
+
+                                                    <Link
+                                                        href={`/blog/${blog.slug || blog.id}`}
+                                                        className="bl-magnify ml-auto inline-flex items-center gap-2 rounded-[10px] bg-[#CEFF00] px-5 py-2.5 text-[13px] font-bold text-[#0A0A0A] hover:bg-[#0039FF] hover:text-[#CEFF00]"
+                                                    >
+                                                        Read Article
+                                                        <ArrowRight size={14} />
+                                                    </Link>
+                                                </div>
+                                            </div>
+                                        </article>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* ================= LATEST ARTICLES GRID (Seamless Sky Blue Continuation) ================= */}
+                        <section
+                            className="w-full px-6 py-14 sm:px-10 md:py-16 lg:px-16"
+                            style={{
+                                background:
+                                    "linear-gradient(180deg, #CBEBFB 0%, #C2E9FA 85%, #C0E8FA 100%)",
+                            }}
+                        >
+                            <div className="mx-auto max-w-[1440px]">
+                                {/* Section Heading */}
+                                <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                                    <div>
+                                        <p className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0039FF]">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-[#0039FF]" />
+                                            Explore Our Journal
+                                        </p>
+
+                                        <h2 className="text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0039FF] sm:text-[42px]">
+                                            Latest Articles.
+                                        </h2>
+                                    </div>
+
+                                    <span className="inline-flex w-fit rounded-[6px] bg-white/80 px-3 py-1 text-[12px] font-bold text-[#0A0A0A]">
+                                        {gridBlogs.length} Articles
+                                    </span>
+                                </div>
+
+                                {/* 4-Column Articles Grid matching Images 2 & 3 */}
+                                {gridBlogs.length === 0 ? (
+                                    <div className="rounded-[20px] bg-white/70 px-6 py-16 text-center">
+                                        <p className="text-xl font-bold text-[#0A0A0A]">
+                                            No more articles to display.
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+                                        {visibleBlogs.map((blog) => (
+                                            <article
+                                                key={blog.id}
+                                                className="group flex min-w-0 flex-col"
+                                            >
+                                                {/* Rounded Image with Top-Left Lime Category Pill */}
+                                                <Link
+                                                    href={`/blog/${blog.slug || blog.id}`}
+                                                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-white/60"
+                                                >
+                                                    {blog.coverImage ? (
+                                                        <img
+                                                            src={blog.coverImage}
+                                                            alt={blog.title || "Blog article"}
+                                                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                                        />
+                                                    ) : (
+                                                        <div className="flex h-full items-center justify-center bg-[#0039FF]/10 text-xs font-bold text-[#0039FF]">
+                                                            GrowthEnzyme
+                                                        </div>
+                                                    )}
+
+                                                    <span className="absolute left-3 top-3 rounded-[6px] bg-[#CEFF00] px-2.5 py-1 text-[11px] font-semibold leading-none text-[#0A0A0A]">
+                                                        {blog.category || "Insights"}
+                                                    </span>
+                                                </Link>
+
+                                                {/* Card Body directly below image */}
+                                                <div className="mt-3.5 flex flex-1 flex-col">
+                                                    <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[#0A0A0A]/65">
+                                                        <CalendarDays size={11} />
+                                                        {formatDate(blog.publishedAt || blog.createdAt)}
+                                                    </div>
+
+                                                    <Link href={`/blog/${blog.slug || blog.id}`}>
+                                                        <h3 className="line-clamp-2 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] md:text-[22px]">
+                                                            {blog.title}
+                                                        </h3>
+                                                    </Link>
+
+                                                    <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-[#0A0A0A]/80 md:text-[16px]">
+                                                        {blog.excerpt}
+                                                    </p>
+
+                                                    <Link
+                                                        href={`/blog/${blog.slug || blog.id}`}
+                                                        className="bl-magnify mt-4 inline-flex w-fit items-center gap-2 rounded-[8px] bg-white px-3.5 py-2 text-[12px] font-bold text-[#0A0A0A] shadow-xs hover:bg-[#CEFF00]"
+                                                    >
+                                                        Read Article
+                                                        <ArrowRight size={13} />
+                                                    </Link>
+                                                </div>
+                                            </article>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {/* Centered Lime Show More / View More Articles Button matching Image 3 */}
+                                {gridBlogs.length > visibleCount && (
+                                    <div className="mt-12 flex justify-center sm:mt-14">
+                                        <button
+                                            type="button"
+                                            onClick={() => setVisibleCount((current) => current + 4)}
+                                            className="bl-magnify inline-flex cursor-pointer items-center gap-2.5 rounded-[10px] bg-[#CEFF00] px-7 py-3.5 text-[13px] font-bold tracking-[-0.01em] text-[#0A0A0A] shadow-sm hover:bg-[#0039FF] hover:text-[#CEFF00]"
+                                        >
+                                            <span>
+                                                View More Articles [{remainingCount}]
+                                            </span>
+                                            <ArrowDown size={15} strokeWidth={2.4} />
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
+                        </section>
+                    </>
                 )}
-              </div>
-            </div>
-          </section>
-        )}
-      </main>
-      <Footer />
-    </>
-  );
+            </main>
+            <Footer />
+        </>
+    );
 }
