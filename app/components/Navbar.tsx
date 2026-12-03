@@ -52,6 +52,8 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isBlogPage = pathname.startsWith("/blog");
+  const isCaseStudyPage = pathname.startsWith("/case-studies");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pastHero, setPastHero] = useState(false);
@@ -85,9 +87,12 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const compactScrolled = isHome && scrolled;
-  const overlayHero = isHome && !scrolled && !menuOpen;
+  const compactScrolled = (isHome || isCaseStudyPage || isBlogPage) && scrolled;
+  const compactRoute = (isCaseStudyPage || isBlogPage) && compactScrolled;
+  const blogMenu = isBlogPage;
+  const overlayHero = (isHome || isCaseStudyPage) && !scrolled && !menuOpen;
   const darkLogoInk = isHome && pastHero;
+  const lightLogo = isHome ? darkLogoInk : !(isCaseStudyPage || compactRoute);
 
   useEffect(() => {
     let isMounted = true;
@@ -123,13 +128,18 @@ export default function Navbar() {
   return (
     <>
       <div
-        className={`fixed top-0 z-50 w-full transition-colors duration-300 ${isHome
+        className={`fixed top-0 z-50 w-full transition-colors duration-300 ${isHome || overlayHero || compactRoute
           ? "pointer-events-none bg-transparent"
-          : "bg-white"
+          : isBlogPage
+            ? "bg-[#FCF5EB]"
+            : "bg-white"
           }`}
       >
         {announcementEnabled && announcementText && (
-          <div className="pointer-events-auto flex min-h-9 items-center justify-center border-b border-[#29382F]/10 bg-white px-4 py-2 text-center text-xs sm:text-sm font-medium text-[#29382F]">
+          <div className={`pointer-events-auto flex min-h-9 items-center justify-center px-4 py-2 text-center text-xs font-medium text-[#29382F] sm:text-sm ${isBlogPage
+            ? "border-b-0 bg-[#FCF5EB]"
+            : "border-b border-[#29382F]/10 bg-white"
+            }`}>
             {announcementLink ? (
               <Link
                 href={announcementLink}
@@ -145,23 +155,31 @@ export default function Navbar() {
         )}
 
         <header
-          className={`w-full transition-all duration-300 ${isHome
+          className={`w-full transition-all duration-300 ${isBlogPage && compactRoute
+            ? "border-b-0 bg-transparent text-[#29382F] shadow-none"
+            : isHome || overlayHero || compactRoute
             ? "border-b border-transparent bg-transparent shadow-none"
-            : "border-b border-[#29382F]/10 bg-white text-[#29382F] shadow-[0_3px_15px_rgba(41,56,47,0.05)]"
+            : isBlogPage
+              ? "border-b-0 bg-[#FCF5EB] text-[#29382F] shadow-none"
+              : "border-b border-[#29382F]/10 bg-white text-[#29382F] shadow-[0_3px_15px_rgba(41,56,47,0.05)]"
             }`}
         >
           <nav className="mx-auto flex h-[96px] sm:h-[108px] pt-3 sm:pt-4 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
-            {/* Logo pill: white-bordered on hero/dark, dark-bordered on light #BEEBFE */}
+            {/* Match the dark-bordered light-blue logo pill on inner pages and below the home hero. */}
             <Link
               href="/"
               aria-label={`${websiteName} home`}
               className={`hero-ref-sans pointer-events-auto relative z-50 flex items-center gap-2.5 transition-transform duration-300 hover:scale-[1.03] ${isHome
-                ? darkLogoInk
+                ? lightLogo
                   ? "rounded-[10px] border-2 border-[#151010] bg-[#BEEBFE] px-4 py-2"
                   : compactScrolled
                     ? "rounded-[10px] border-2 border-white bg-[#0039FF]/85 px-4 py-2 backdrop-blur-sm"
                     : "rounded-[10px] border-2 border-white bg-transparent px-4 py-2"
-                : "py-1"
+                : overlayHero
+                  ? "rounded-[10px] border-2 border-white bg-transparent px-4 py-2"
+                  : compactRoute
+                    ? "rounded-[10px] border-2 border-white bg-[#0039FF]/85 px-4 py-2 backdrop-blur-sm"
+                  : "rounded-[10px] border-2 border-[#151010] bg-[#BEEBFE] px-4 py-2"
                 }`}
             >
               <Image
@@ -170,17 +188,15 @@ export default function Navbar() {
                 width={100}
                 height={100}
                 priority
-                className={`h-[30px] sm:h-[36px] w-auto object-contain brightness-125 contrast-125 saturate-110 drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)] ${isHome && !darkLogoInk
+                className={`h-[30px] sm:h-[36px] w-auto object-contain brightness-125 contrast-125 saturate-110 drop-shadow-[0_3px_10px_rgba(0,0,0,0.45)] ${(isHome && overlayHero) || compactRoute
                   ? "brightness-140 contrast-130 drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]"
                   : ""
                   }`}
               />
               <span
-                className={`text-[20px] sm:text-[24px] font-extrabold leading-none tracking-[-0.02em] ${isHome
-                  ? darkLogoInk
-                    ? "text-[#151010]"
-                    : "text-white"
-                  : "text-[#29382F]"
+                className={`text-[20px] sm:text-[24px] font-extrabold leading-none tracking-[-0.02em] ${lightLogo
+                  ? "text-[#151010]"
+                  : "text-white"
                   }`}
               >
                 {websiteName}
@@ -188,7 +204,7 @@ export default function Navbar() {
             </Link>
 
             {/* Full Desktop Navigation (hidden as soon as scroll starts on home) */}
-            {!compactScrolled && (
+            {!compactScrolled && !isBlogPage && (
               <div className="hero-ref-sans pointer-events-auto hidden items-center gap-5 lg:gap-7 md:flex">
                 {navLinks.map((link) => {
                   const active = isActiveLink(link.href);
@@ -227,13 +243,16 @@ export default function Navbar() {
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
-              className={`pointer-events-auto relative z-50 flex h-[48px] w-[52px] cursor-pointer items-center justify-center rounded-[12px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98] ${compactScrolled ? "" : "md:hidden"
+              className={`pointer-events-auto relative z-50 flex cursor-pointer items-center justify-center rounded-[12px] ${compactRoute || blogMenu
+                ? "h-[64px] w-[64px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)]"
+                : "h-[48px] w-[52px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)]"
+                } transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98] ${compactScrolled || isBlogPage ? "" : "md:hidden"
                 }`}
             >
-              <span className="flex w-7 flex-col justify-center gap-[5px]" aria-hidden="true">
-                <span className="h-[3px] w-4 self-end rounded-full bg-[#151010]" />
-                <span className="h-[3px] w-7 rounded-full bg-[#151010]" />
-                <span className="h-[3px] w-4 self-start rounded-full bg-[#151010]" />
+              <span className={`flex flex-col justify-center ${compactRoute || blogMenu ? "w-8 gap-[6px]" : "w-7 gap-[5px]"}`} aria-hidden="true">
+                <span className={`h-[3px] rounded-full bg-[#151010] ${compactRoute || blogMenu ? "w-5 self-end" : "w-4 self-end"}`} />
+                <span className={`h-[3px] rounded-full bg-[#151010] ${compactRoute || blogMenu ? "w-8" : "w-7"}`} />
+                <span className={`h-[3px] rounded-full bg-[#151010] ${compactRoute || blogMenu ? "w-5 self-start" : "w-4 self-start"}`} />
               </span>
             </button>
           </nav>
@@ -315,14 +334,13 @@ export default function Navbar() {
       </div>
 
       {/* Spacer for fixed announcement and navbar on non-home pages */}
-      {!isHome && (
+      {!isHome && !isCaseStudyPage && (
         <div
           aria-hidden="true"
-          className={
-            announcementEnabled && announcementText
-              ? "h-[118px] w-full bg-white sm:h-[124px]"
-              : "h-[82px] w-full bg-white sm:h-[88px]"
-          }
+          className={`w-full ${announcementEnabled && announcementText
+            ? "h-[118px] sm:h-[124px]"
+            : "h-[82px] sm:h-[88px]"
+            } ${isBlogPage ? "bg-[#FCF5EB]" : "bg-white"}`}
         />
       )}
     </>
