@@ -11,7 +11,7 @@ const LIME = "#CEFF00";
 const SKY = "#BEEBFD";
 const FIELD = "#ADE1F5";
 const INK = "#000000";
-const SECTION_ABOVE = "#FFFFFF"; // White background on top wave
+const SECTION_ABOVE = "#FCF5EB"; // White background on top wave
 const LINE = "#AED9E9";
 
 const services = [

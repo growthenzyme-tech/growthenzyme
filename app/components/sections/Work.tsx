@@ -37,15 +37,52 @@ export default function Work() {
             id="work"
             className="wk relative w-full overflow-hidden bg-[#FDF3E7] px-5 py-16 text-[#0A0A0A] sm:px-10 sm:py-20 lg:px-16 lg:py-24"
         >
-            <style>{`
-                @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
+<style>{`
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
 
-                .wk,
-                .wk * {
-                    font-family: 'Proxima Nova', 'proxima-nova', Arial, sans-serif !important;
-                }
-            `}</style>
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/Proxima-Nova-Medium.otf') format('opentype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
 
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Semibold.ttf') format('truetype');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-ExtraBold.ttf') format('truetype');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .wk,
+    .wk * {
+        font-family: 'Proxima Nova', sans-serif;
+    }
+`}</style>
             <div className="mx-auto max-w-[1536px]">
                 <header className="mb-8 sm:mb-10">
                     <h2 className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
