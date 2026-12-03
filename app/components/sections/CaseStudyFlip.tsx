@@ -47,36 +47,15 @@ export default function CaseStudyFlip() {
   }, []);
 
   if (loading) {
-    return (
-      <section className="relative w-full bg-[#BEEBFE] px-5 pt-20 pb-10 sm:px-8 sm:pt-28 sm:pb-14 lg:px-10 lg:pt-32">
-        <div className="mx-auto max-w-[1520px] text-center py-20">
-          <p className="hero-ref-sans text-xl font-extrabold text-[#151010]">Loading case studies…</p>
-        </div>
-      </section>
-    );
+    return null;
   }
 
   return (
     <section
       aria-label="Case Study Results"
-      className="relative w-full bg-[#BEEBFE] px-5 pt-20 pb-10 sm:px-8 sm:pt-28 sm:pb-14 lg:px-10 lg:pt-32"
+      className="relative w-full bg-[#BEEBFE] px-5 pt-10 pb-10 sm:px-8 sm:pt-12 sm:pb-14 lg:px-10 lg:pt-16"
     >
       <div className="mx-auto max-w-[1520px]">
-        <div className="mb-16 flex flex-col items-center text-center sm:mb-20">
-          <span className="font-heading inline-flex items-center rounded-full border border-[#506B59]/30 bg-[#FFFDF8]/60 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#506B59] backdrop-blur sm:text-xs">
-            Case Studies
-          </span>
-          <h2 className="font-heading mt-5 max-w-[520px] text-[clamp(2.5rem,10vw,3.5rem)] font-bold uppercase leading-[0.98] tracking-[-0.065em] text-[#29382F] sm:mt-6 sm:text-6xl lg:text-7xl">
-            Proven<br />
-            <span className="mt-2 inline-block rounded-full bg-[#29382F] px-4 py-2.5 text-white sm:mt-3 sm:px-7 sm:py-3">
-              Results.
-            </span>
-          </h2>
-          <p className="mt-4 max-w-[420px] text-sm leading-6 text-[#506B59] sm:text-base sm:leading-7">
-            Real numbers from brands we grew — views, engagement, and inquiries that moved the needle.
-          </p>
-        </div>
-
         {/* Horizontal carousel of white cards */}
         <div className="flex gap-6 overflow-x-auto scrollbar-hide pb-8 sm:gap-8 lg:gap-10">
           {studies.map((study) => {

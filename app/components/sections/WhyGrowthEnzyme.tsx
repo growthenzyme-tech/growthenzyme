@@ -62,7 +62,7 @@ export default function WhyGrowthEnzyme() {
               </svg>
 
               <div className="relative inline-block -rotate-[9deg] select-none">
-                <div className="relative min-w-[260px] rounded-[22px] border-[3px] border-[#151010] bg-[#CEFF00] px-8 py-5 text-center shadow-[0_10px_0_#0039FF] sm:min-w-[310px] sm:rounded-[26px] sm:px-10 sm:py-6 sm:shadow-[0_12px_0_#0039FF] lg:min-w-[340px] lg:px-12 lg:py-7">
+                <div className="relative min-w-[260px] rounded-[22px] border-[4px] border-[#151010] bg-[#CEFF00] px-8 py-5 text-center shadow-[6px_14px_0_#0039FF] sm:min-w-[310px] sm:rounded-[26px] sm:px-10 sm:py-6 sm:shadow-[8px_16px_0_#0039FF] lg:min-w-[340px] lg:px-12 lg:py-7 lg:shadow-[10px_18px_0_#0039FF]">
                   <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[24px] lg:text-[28px]">
                     Average ROAS
                   </span>
@@ -85,7 +85,7 @@ export default function WhyGrowthEnzyme() {
                       d="M8 2 L44 26 L26 2"
                       fill="#CEFF00"
                       stroke="#151010"
-                      strokeWidth="3"
+                      strokeWidth="4"
                       strokeLinejoin="round"
                     />
                     <rect x="6" y="-2" width="22" height="7" fill="#CEFF00" />

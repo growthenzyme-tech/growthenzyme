@@ -2,8 +2,6 @@
 import Hero from "./components/sections/Hero";
 import ReelShowcase from "./components/sections/ReelShowcase";
 import WhyGrowthEnzyme from "./components/sections/WhyGrowthEnzyme";
-import CaseStudyFlip from "./components/sections/CaseStudyFlip";
-import Services from "./components/sections/Services";
 import Work from "./components/sections/Work";
 import Process from "./components/sections/Process";
 import Stats from "./components/sections/Stats";
@@ -20,10 +18,6 @@ export default function Home() {
       <div className="w-full">
         <ReelShowcase />
         <WhyGrowthEnzyme />
-        <CaseStudyFlip />
-        <Services />
-        {/* Services component goes here */}
-
         {/* Works component goes here */}
         <Work />
         {/* Process component goes here */}
