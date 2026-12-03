@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import type { JSX } from "react";
 
 /* ── Palette sampled from darencurtis.sk/en/ ── */
@@ -144,7 +145,24 @@ export default function Footer() {
     };
 
     const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+const waveRef = useRef<SVGSVGElement>(null);
 
+useEffect(() => {
+    const wave = waveRef.current;
+    if (!wave) return;
+
+    const animation = gsap.to(wave, {
+        x: 18,
+        duration: 5,
+        ease: "sine.inOut",
+        repeat: -1,
+        yoyo: true,
+    });
+
+    return () => {
+        animation.kill();
+    };
+}, []);
     return (
         <footer
             id="contact"
@@ -177,6 +195,7 @@ export default function Footer() {
             >
                 {/* Top-right cresting ocean wave swoosh (matched to darencurtis.sk reference) */}
                 <svg
+                ref={waveRef}
                     aria-hidden="true"
                     viewBox="0 0 260 440"
                     preserveAspectRatio="none"

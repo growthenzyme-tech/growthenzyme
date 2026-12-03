@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
     Search,
     CalendarDays,
-    ArrowRight,
     ArrowDown,
 } from "lucide-react";
 
@@ -317,15 +316,18 @@ export default function BlogPage() {
                                                     )}
                                                 </div>
 
-                                                <Link href={`/blog/${blog.slug || blog.id}`}>
+                                                <Link
+                                                    href={`/blog/${blog.slug || blog.id}`}
+                                                    className="block"
+                                                >
                                                     <h2 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] transition-colors group-hover:text-[#0039FF] md:text-[22px]">
                                                         {blog.title}
                                                     </h2>
-                                                </Link>
 
-                                                <p className="mt-2 line-clamp-3 text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-[#222222]/85 md:text-[16px]">
-                                                    {blog.excerpt || "Discover our latest insights and ideas."}
-                                                </p>
+                                                    <p className="mt-2 line-clamp-3 text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-[#222222]/85 md:text-[16px]">
+                                                        {blog.excerpt || "Discover our latest insights and ideas."}
+                                                    </p>
+                                                </Link>
 
                                                 <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-medium text-neutral-600">
                                                     <span className="inline-flex items-center gap-1.5">
@@ -336,14 +338,6 @@ export default function BlogPage() {
                                                     {blog.authorName && (
                                                         <span>By {blog.authorName}</span>
                                                     )}
-
-                                                    <Link
-                                                        href={`/blog/${blog.slug || blog.id}`}
-                                                        className="bl-magnify ml-auto inline-flex items-center gap-2 rounded-[10px] bg-[#CEFF00] px-5 py-2.5 text-[13px] font-bold text-[#0A0A0A] hover:bg-[#0039FF] hover:text-[#CEFF00]"
-                                                    >
-                                                        Read Article
-                                                        <ArrowRight size={14} />
-                                                    </Link>
                                                 </div>
                                             </div>
                                         </article>
@@ -422,22 +416,17 @@ export default function BlogPage() {
                                                         {formatDate(blog.publishedAt || blog.createdAt)}
                                                     </div>
 
-                                                    <Link href={`/blog/${blog.slug || blog.id}`}>
+                                                    <Link
+                                                        href={`/blog/${blog.slug || blog.id}`}
+                                                        className="block"
+                                                    >
                                                         <h3 className="line-clamp-2 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] md:text-[22px]">
                                                             {blog.title}
                                                         </h3>
-                                                    </Link>
 
-                                                    <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-[#0A0A0A]/80 md:text-[16px]">
-                                                        {blog.excerpt}
-                                                    </p>
-
-                                                    <Link
-                                                        href={`/blog/${blog.slug || blog.id}`}
-                                                        className="bl-magnify mt-4 inline-flex w-fit items-center gap-2 rounded-[8px] bg-white px-3.5 py-2 text-[12px] font-bold text-[#0A0A0A] shadow-xs hover:bg-[#CEFF00]"
-                                                    >
-                                                        Read Article
-                                                        <ArrowRight size={13} />
+                                                        <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-[#0A0A0A]/80 md:text-[16px]">
+                                                            {blog.excerpt}
+                                                        </p>
                                                     </Link>
                                                 </div>
                                             </article>
