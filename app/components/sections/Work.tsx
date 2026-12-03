@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { getGeneralSettings } from "@/app/lib/settings";
 
@@ -114,33 +114,48 @@ export default function Work() {
     return (
         <section
             id="work"
-            className="wk relative w-full overflow-hidden bg-[#FCF5EB] px-5 py-16 text-[#0A0A0A] sm:px-10 sm:py-20 lg:px-16 lg:py-24"
+            className="wk font-proxima relative w-full overflow-hidden bg-[#FDF3E7] px-5 py-16 text-[#0A0A0A] sm:px-10 sm:py-20 lg:px-16 lg:py-24"
         >
             <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-                .wk, .wk * { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
-                @keyframes wkStarCycle {
-                    0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
-                    4% { opacity: 1; transform: scale(1) rotate(8deg); }
-                    34% { opacity: 1; transform: scale(1) rotate(54deg); }
-                    37.5%, 100% { opacity: 0; transform: scale(0.4) rotate(60deg); }
-                }
-                .wk-star { opacity: 0; animation: wkStarCycle 8s linear infinite; }
-                @media (prefers-reduced-motion: reduce) { .wk-star { opacity: 1; animation: none; } }
-            `}</style>
+    @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
+
+    .wk,
+    .wk * {
+        font-family: 'Proxima Nova', 'proxima-nova', Arial, sans-serif !important;
+    }
+
+    @keyframes wkStarCycle {
+        0% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+        4% { opacity: 1; transform: scale(1) rotate(8deg); }
+        34% { opacity: 1; transform: scale(1) rotate(54deg); }
+        37.5%, 100% { opacity: 0; transform: scale(0.4) rotate(60deg); }
+    }
+
+    .wk-star {
+        opacity: 0;
+        animation: wkStarCycle 8s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wk-star {
+            opacity: 1;
+            animation: none;
+        }
+    }
+`}</style>
 
             <div className="relative mx-auto max-w-[1440px]">
 
                 {/* SECTION HEADING — Left-aligned bright blue heading + floating lime 4-point star */}
                 <div className="mb-8 flex items-end justify-between gap-6 sm:mb-10">
                     <div>
-                        <span className="inline-flex items-center rounded-[6px] bg-[#BEEBFD] px-2.5 py-1 text-[11px] font-medium tracking-[-0.01em] text-[#0A0A0A]">
+                        <span className="inline-flex items-center rounded-[6px] bg-[#BEEBFD] px-2.5 py-1 text-[12px] font-medium tracking-[-0.01em] text-[#0A0A0A]">
                             Our Portfolio
                         </span>
-                        <h2 className="mt-2.5 text-[30px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] sm:text-[36px] lg:text-[40px]">
+                        <h2 className="mt-2.5 text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
                             Work we&apos;re proud of.
                         </h2>
-                        <p className="mt-2 max-w-[540px] text-[13.5px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80 sm:text-[14.5px]">
+                        <p className="mt-2 max-w-[540px] text-[16px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80">
                             A curated selection of projects across performance, design and web.
                         </p>
                     </div>
@@ -205,20 +220,8 @@ export default function Work() {
                                     </div>
 
                                     {/* Signature Lime Circle Arrow Button (bottom-right) */}
-                                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#CEFF00] text-black shadow-md transition-transform duration-300 group-hover:scale-110">
-                                        {project.link ? (
-                                            <ArrowUpRight
-                                                size={18}
-                                                strokeWidth={2.4}
-                                                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                            />
-                                        ) : (
-                                            <ArrowRight
-                                                size={18}
-                                                strokeWidth={2.4}
-                                                className="transition-transform duration-300 group-hover:translate-x-0.5"
-                                            />
-                                        )}
+                                    <span className="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#CEFF00] text-black shadow-md">
+                                        <ArrowRight size={18} strokeWidth={2.4} />
                                     </span>
                                 </div>
 
@@ -231,9 +234,9 @@ export default function Work() {
                                             return (
                                                 <span
                                                     key={category}
-                                                    className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-[11px] font-medium leading-none tracking-[0.01em] ${isInProgress
-                                                            ? "bg-[#CEFF00] text-[#0A0A0A]"
-                                                            : "bg-[#BEEBFD] text-[#0A0A0A]"
+                                                    className={`inline-flex items-center gap-1.5 rounded-[6px] px-2.5 py-1 text-[12px] font-medium leading-none tracking-[0.01em] ${isInProgress
+                                                        ? "bg-[#CEFF00] text-[#0A0A0A]"
+                                                        : "bg-[#BEEBFD] text-[#0A0A0A]"
                                                         }`}
                                                 >
                                                     {isInProgress && (
@@ -244,12 +247,12 @@ export default function Work() {
                                             );
                                         })}
 
-                                        <h3 className="ml-1 text-[17px] font-bold leading-[1.28] tracking-[-0.02em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] sm:text-[18.5px]">
+                                        <h3 className="ml-1 text-[20px] font-bold leading-[1.28] tracking-[-0.02em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] md:text-[22px]">
                                             {project.name}
                                         </h3>
                                     </div>
 
-                                    <p className="text-[13px] font-normal leading-[1.55] tracking-[-0.01em] text-[#333333] sm:text-[13.5px]">
+                                    <p className="text-[16px] font-normal leading-[1.55] tracking-[-0.01em] text-[#333333]">
                                         {project.description}
                                     </p>
                                 </div>
@@ -295,11 +298,7 @@ export default function Work() {
                         className="group inline-flex items-center gap-2.5 rounded-xl bg-[#CEFF00] px-7 py-3.5 text-[13px] font-bold tracking-[-0.015em] text-[#0A0A0A] transition-colors duration-200 hover:bg-[#0039FF] hover:text-[#CEFF00]"
                     >
                         View All Case Studies
-                        <ArrowRight
-                            size={15}
-                            strokeWidth={2.5}
-                            className="transition-transform duration-300 group-hover:translate-x-1"
-                        />
+                        <ArrowRight size={15} strokeWidth={2.5} />
                     </Link>
                 </div>
 

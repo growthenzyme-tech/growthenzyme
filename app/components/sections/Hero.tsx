@@ -609,32 +609,67 @@ export default function Hero() {
         }}
       />
 
-      {/* Bottom animated light-blue organic wave (#BEEBFE) with broad rolling wavelength */}
+      {/* Single seamless continuous light-blue organic wave (#BEEBFE) — zero SVG join seam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[45] h-[28px] overflow-hidden sm:h-[36px] md:h-[44px]"
+        className="pointer-events-none absolute inset-x-0 -bottom-[1px] z-[45] h-[56px] overflow-hidden sm:h-[72px] md:h-[88px]"
       >
-        <div className="hero-wave-track flex h-full w-[200%] will-change-transform">
-          {[0, 1].map((dup) => (
-            <svg
-              key={dup}
-              viewBox="0 0 1440 56"
-              preserveAspectRatio="none"
-              className="h-full w-1/2 shrink-0 block"
-            >
-              <path
-                d="M0,28 C120,8 240,8 360,28 C480,48 600,48 720,28 C840,8 960,8 1080,28 C1200,48 1320,48 1440,28 L1440,56 L0,56 Z"
-                fill="#BEEBFE"
-              />
-            </svg>
-          ))}
+        <div className="hero-wave-track h-full w-[200%] will-change-transform">
+          <svg
+            viewBox="0 0 2880 90"
+            preserveAspectRatio="none"
+            className="block h-full w-full"
+          >
+            <path
+              d="M0,44 C120,10 240,10 360,44 C480,78 600,78 720,44 C840,10 960,10 1080,44 C1200,78 1320,78 1440,44 C1560,10 1680,10 1800,44 C1920,78 2040,78 2160,44 C2280,10 2400,10 2520,44 C2640,78 2760,78 2880,44 L2880,92 L0,92 Z"
+              fill="#BEEBFE"
+            />
+          </svg>
         </div>
       </div>
 
       {/* Hero central content (kept cleanly beneath fixed Navbar z-50 on scroll) */}
       <div className="pointer-events-none absolute inset-0 z-[48] flex w-full flex-col items-center justify-center px-8 pt-6 sm:px-10 sm:pt-8 lg:px-14">
-        <h1 className="hero-headline hero-ref-display pointer-events-auto text-center text-[56px] font-semibold not-italic leading-none tracking-normal text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]">
-          We Catalyse
+        <h1
+          aria-label="We Catalyse"
+          className="hero-headline hero-ref-display pointer-events-auto flex flex-wrap items-baseline justify-center text-center text-[56px] font-black not-italic leading-none tracking-[-0.02em] text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
+        >
+          <span>W</span>
+          {/* Transforma-style cursive alternate 'e' matched to ExtraBold stem weight */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 74 78"
+            className="-mx-[0.01em] inline-block h-[0.60em] w-auto overflow-visible self-baseline translate-y-[0.02em]"
+            fill="none"
+          >
+            <path
+              d="M 12 45 C 32 45 58 37 58 22 C 58 11 47 6 34 8 C 20 10 12 24 12 41 C 12 58 25 66 43 64 C 52 63 60 58 65 50"
+              stroke="currentColor"
+              strokeWidth="17.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="inline-block w-[0.26em]" aria-hidden="true">
+            {" "}
+          </span>
+          <span>Cata</span>
+          {/* Transforma-style cursive looped ascender 'l' matched to ExtraBold stem weight */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 60 100"
+            className="-mx-[0.02em] inline-block h-[0.78em] w-auto overflow-visible self-baseline translate-y-[0.015em]"
+            fill="none"
+          >
+            <path
+              d="M 11 53 C 29 44 45 25 43 13 C 41 3 24 3 21 17 C 19 36 18 65 24 80 C 28 91 41 91 50 81"
+              stroke="currentColor"
+              strokeWidth="17.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>yse</span>
         </h1>
         <p className="hero-support hero-ref-sans pointer-events-auto mt-1.5 text-center text-[26px] font-extrabold leading-[1.13] tracking-[-0.015em] text-[#FFF7EC] [text-shadow:0_2px_16px_rgba(12,24,105,0.4)] sm:mt-2 sm:text-[36px] md:text-[42px] lg:text-[48px]">
           Digital Growth

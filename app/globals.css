@@ -229,3 +229,16 @@ button *,
   margin: 2rem 0;
   border-radius: 12px;
 }
+@font-face {
+  font-family: "Proxima Nova";
+  src: url("/fonts/proxima-nova-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Apply Proxima Nova only inside elements using this class */
+.font-proxima,
+.font-proxima * {
+  font-family: "Proxima Nova", sans-serif !important;
+}
