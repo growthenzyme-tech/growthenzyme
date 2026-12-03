@@ -286,33 +286,92 @@ export default function GrowthNumbers() {
       ref={sectionRef}
       className="st relative w-full overflow-hidden bg-[#FCF5EB] py-16 text-[#0A0A0A] sm:py-20 lg:py-24"
     >
-      <style>{`
-        @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        .st, .st * { font-family: 'Proxima Nova', 'proxima-nova', 'Plus Jakarta Sans', system-ui, sans-serif; }
-        @keyframes stFloat {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-8px); }
+    <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/Proxima-Nova-Medium.otf') format('opentype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Semibold.ttf') format('truetype');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Extrabld.ttf') format('truetype');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .st,
+    .st * {
+        font-family: 'Proxima Nova', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    }
+
+    @keyframes stFloat {
+        0%, 100% {
+            transform: translateY(0px);
         }
-        @keyframes stBlink {
-          0%, 49% { opacity: 1; }
-          50%, 100% { opacity: 0; }
+        50% {
+            transform: translateY(-8px);
         }
-        .st-flag { animation: stFloat 4.8s ease-in-out infinite; }
-        .st-cursor { animation: stBlink 1.4s step-end infinite; }
-        @media (prefers-reduced-motion: reduce) {
-          .st-flag, .st-cursor { animation: none; }
+    }
+
+    @keyframes stBlink {
+        0%, 49% {
+            opacity: 1;
         }
-      `}</style>
+        50%, 100% {
+            opacity: 0;
+        }
+    }
+
+    .st-flag {
+        animation: stFloat 4.8s ease-in-out infinite;
+    }
+
+    .st-cursor {
+        animation: stBlink 1.4s step-end infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .st-flag,
+        .st-cursor {
+            animation: none;
+        }
+    }
+`}</style>
 
       {/* TOP HEADER ROW */}
       <div className="relative z-20 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-[6px] bg-[#BEEBFD] px-3 py-1 text-[12px] font-semibold uppercase tracking-[0.12em] text-[#0A0A0A]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0039FF]" />
-              By The Numbers
-            </span>
             <h2 className="mt-3 text-[36px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
               Growth that speaks for itself.
             </h2>
@@ -470,7 +529,7 @@ export default function GrowthNumbers() {
         {/* BLUE SPEECH BUBBLE WITH TYPEWRITER + LIME SELECTION + BLINKING CURSOR */}
         <div className="relative z-20 mx-4 max-w-[92vw]">
           <div className="relative rounded-[18px] bg-[#0039FF] px-5 py-4 shadow-[0_14px_34px_rgba(0,57,255,0.22)] sm:px-9 sm:py-5">
-            <p className="flex flex-nowrap items-center justify-center whitespace-nowrap text-[16px] font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-[28px] lg:text-[34px]">
+            <p className="flex flex-nowrap items-center justify-center whitespace-nowrap text-[16px] font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[48px]">
               <span>We&apos;re ready to grow.&nbsp;</span>
               <span className="inline-flex items-center">
                 <span

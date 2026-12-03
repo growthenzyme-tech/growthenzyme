@@ -68,7 +68,7 @@ const infoCells: {
     icon: JSX.Element;
 }[] = [
         {
-            label: "Headquarters",
+            label: "Office",
             value: "Growth Enzyme",
             href: "",
             icon: (
@@ -169,24 +169,135 @@ useEffect(() => {
             className="ft relative z-30 w-full [overflow-x:clip]"
             style={{ background: SKY, color: INK }}
         >
-            <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
-        .ft, .ft * { font-family: 'Poppins', system-ui, sans-serif; }
-        @keyframes ftDrift { from { background-position-x: 0; } to { background-position-x: -300px; } }
-        @keyframes ftStarCycle {
-          0%, 72% { opacity: 0; transform: scale(0.3) rotate(0deg); }
-          76% { opacity: 1; transform: scale(1) rotate(35deg); }
-          96% { opacity: 1; transform: scale(1) rotate(325deg); }
-          100% { opacity: 0; transform: scale(0.3) rotate(360deg); }
+<style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/Proxima-Nova-Medium.otf') format('opentype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Semibold.ttf') format('truetype');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Extrabld.ttf') format('truetype');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Transformata Sans';
+        src: url('/fonts/TransformaSans-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Transforma Script';
+        src: url('/fonts/TransformaScript-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .ft,
+    .ft * {
+        font-family: 'Proxima Nova', 'Poppins', system-ui, sans-serif !important;
+    }
+
+    .ft .font-transformata-sans,
+    .ft .font-transformata-sans * {
+        font-family: 'Transformata Sans', sans-serif !important;
+    }
+
+    .ft .font-transforma-script,
+    .ft .font-transforma-script * {
+        font-family: 'Transforma Script', cursive !important;
+    }
+
+    @keyframes ftDrift {
+        from {
+            background-position-x: 0;
         }
-        @keyframes ftSpin { to { transform: rotate(360deg); } }
-        .ft-wave { animation: ftDrift 2.2s linear infinite; }
-        .ft-star { opacity: 0; animation: ftStarCycle 8s linear infinite; }
-        .ft-spin { animation: ftSpin 16s linear infinite; }
-        @media (prefers-reduced-motion: reduce) {
-          .ft-wave, .ft-spin, .ft-star { animation: none; }
+        to {
+            background-position-x: -300px;
         }
-      `}</style>
+    }
+
+    @keyframes ftStarCycle {
+        0%, 72% {
+            opacity: 0;
+            transform: scale(0.3) rotate(0deg);
+        }
+        76% {
+            opacity: 1;
+            transform: scale(1) rotate(35deg);
+        }
+        96% {
+            opacity: 1;
+            transform: scale(1) rotate(325deg);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(0.3) rotate(360deg);
+        }
+    }
+
+    @keyframes ftSpin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .ft-wave {
+        animation: ftDrift 2.2s linear infinite;
+    }
+
+    .ft-star {
+        opacity: 0;
+        animation: ftStarCycle 8s linear infinite;
+    }
+
+    .ft-spin {
+        animation: ftSpin 16s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ft-wave,
+        .ft-spin,
+        .ft-star {
+            animation: none;
+        }
+    }
+`}</style>
 
             {/* ───────── CTA BAND ───────── */}
             <div
@@ -224,24 +335,41 @@ useEffect(() => {
                     }}
                 />
 
-                <h2 className="text-[clamp(1.6rem,3.8vw,3.2rem)] font-normal leading-[1.1] tracking-tight text-white">
-                    Ready To Catalyze Your Growth?
-                </h2>
+<h2 className="font-transforma-script text-[44px] font-normal leading-[1.1] tracking-tight text-white">
+    Ready To Catalyze Your Growth?
+</h2>
 
-                <p
-                    className="text-[clamp(1.8rem,4.1vw,3.4rem)] font-extrabold leading-[1.1] tracking-tight"
-                    style={{ color: LIME }}
-                >
-                    We Got You!
-                </p>
+              <p
+    className="text-[48px] font-extrabold leading-[1.1] tracking-tight"
+    style={{ color: LIME }}
+>
+    We Got You!
+</p>
 
-                <Link
-                    href="/#contact"
-                    className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[15px] font-semibold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
-                >
-                    Get in Touch
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
+<Link
+    href="/#contact"
+    className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[16px] font-bold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
+    style={{
+    transition: "transform 80ms ease-out, background-color 300ms ease, color 300ms ease",
+}}
+onMouseMove={(e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left - rect.width / 2) * 0.65;
+    const y = (e.clientY - rect.top - rect.height / 2) * 0.65;
+
+    e.currentTarget.style.transform = `translate(
+        ${Math.max(-25, Math.min(25, x))}px,
+        ${Math.max(-25, Math.min(25, y))}px
+    )`;
+}}
+onMouseLeave={(e) => {
+    e.currentTarget.style.transform = "translate(0, 0)";
+}}
+>
+    Get in Touch
+    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+</Link>
 
                 {/* Bottom wave (blue -> sky) */}
                 <div
@@ -276,7 +404,7 @@ useEffect(() => {
                     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.75fr_1.05fr_0.8fr] lg:gap-8">
                         {/* Services */}
                         <div>
-                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[32px]">
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px]">
                                 Services
                             </h3>
                             <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-3">
@@ -284,7 +412,7 @@ useEffect(() => {
                                     <li key={service.id}>
                                         <Link
                                             href={service.href}
-                                            className="group flex items-center gap-2.5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[14px]"
+                                            className="group flex items-center gap-2.5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[16px]"
                                         >
                                             <Chevron />
                                             <span className="transition-colors duration-200 group-hover:text-[#0039FF]">
@@ -298,16 +426,16 @@ useEffect(() => {
 
                         {/* Newsletter */}
                         <div>
-                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[32px]">
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px]">
                                 Don&apos;t Miss Out!
                             </h3>
-                            <p className="mt-5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[14px]">
+                            <p className="mt-5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[16px]">
                                 Subscribe to our newsletter
                             </p>
 
                             {sent ? (
                                 <p
-                                    className="mt-3 rounded-xl px-5 py-3.5 text-[13.5px] font-semibold tracking-[-0.01em] sm:text-[14px]"
+                                    className="mt-3 rounded-xl px-5 py-3.5 text-[13.5px] font-semibold tracking-[-0.01em] sm:text-[16px]"
                                     style={{ background: LIME }}
                                 >
                                     Thank you — you&apos;re on the list.
@@ -321,19 +449,19 @@ useEffect(() => {
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
                                             placeholder="Your email address"
-                                            className="min-w-0 flex-1 px-5 py-3 text-[13.5px] font-normal tracking-[-0.01em] outline-none placeholder:text-[#0039FF]/45 sm:px-5 sm:py-3.5 sm:text-[14px]"
+                                            className="min-w-0 flex-1 px-5 py-3 text-[13.5px] font-normal tracking-[-0.01em] outline-none placeholder:text-[#0039FF]/45 sm:px-5 sm:py-3.5 sm:text-[16px]"
                                             style={{ background: FIELD }}
                                         />
                                         <button
                                             type="submit"
-                                            className="group inline-flex cursor-pointer items-center justify-center gap-3 px-6 py-3 text-[13.5px] font-bold tracking-[-0.01em] sm:px-6 sm:py-3.5 sm:text-[14px]"
+                                            className="group inline-flex cursor-pointer items-center justify-center gap-3 px-6 py-3 text-[13.5px] font-bold tracking-[-0.01em] sm:px-6 sm:py-3.5 sm:text-[16px]"
                                             style={{ background: LIME }}
                                         >
                                             Subscribe
                                             <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                                         </button>
                                     </div>
-                                    <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[12px] font-normal tracking-[-0.01em] sm:text-[13px]">
+                                    <label className="mt-3 flex cursor-pointer items-center gap-2.5 text-[12px] font-normal tracking-[-0.01em] sm:text-[16px]">
                                         <input
                                             type="checkbox"
                                             required
@@ -350,7 +478,7 @@ useEffect(() => {
 
                         {/* Connect */}
                         <div className="lg:justify-self-end">
-                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[32px] lg:whitespace-nowrap">
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px] lg:whitespace-nowrap">
                                 Connect With Us
                             </h3>
                             <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
@@ -442,7 +570,7 @@ useEffect(() => {
                                         {cell.icon}
                                     </svg>
                                 </span>
-                                <div className="min-w-0 text-[12.5px] leading-[1.35] tracking-[-0.01em] sm:text-[13px]">
+                                <div className="min-w-0 text-[12.5px] leading-[1.35] tracking-[-0.01em] sm:text-[16px]">
                                     <p className="font-normal text-black/70">{cell.label}</p>
                                     {cell.href ? (
                                         <a
