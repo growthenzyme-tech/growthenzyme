@@ -85,6 +85,43 @@ button *,
   font-family: 'Proxima Nova', var(--font-figtree), 'Figtree', var(--font-plus-jakarta), 'Plus Jakarta Sans', 'Instrument Sans', var(--font-instrument-sans), sans-serif !important;
 }
 
+.growth-enzyme-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.growth-enzyme-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: growth-enzyme-marquee 28s linear infinite;
+}
+
+.growth-enzyme-marquee-item {
+  flex: none;
+  padding-right: 0.55em;
+  font-size: 84px;
+  font-weight: 600;
+  line-height: 95.34px;
+}
+
+.ge-marquee-text {
+  font-family: "Transforma", sans-serif;
+  font-size: 84px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 95.34px;
+  letter-spacing: normal;
+  color: #000000;
+}
+
+@keyframes growth-enzyme-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .growth-enzyme-marquee-track { animation: none; }
+}
+
 
 /* GrowthEnzyme CMS Blog Editor */
 
