@@ -301,7 +301,7 @@ export default function Footer() {
                     className="pointer-events-none absolute right-0"
                     style={{
                         width: "clamp(150px, 16vw, 270px)",
-                        height: "auto",
+                         height: "480px",
                         bottom: "calc(100% - 42px)",
                         zIndex: 2,
                     }}
