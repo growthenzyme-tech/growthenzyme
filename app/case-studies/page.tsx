@@ -124,6 +124,10 @@ const [visibleCount, setVisibleCount] = useState(6);
         });
     }, [caseStudies, activeIndustry, search]);
 const visibleStudies = filteredStudies.slice(0, visibleCount);
+    const heroStudies = useMemo(() => {
+        return caseStudies.filter((study) => Boolean(study?.coverImage)).slice(0, 2);
+    }, [caseStudies]);
+
     return (
         <div className="cs min-h-screen bg-[#FCF5EB] text-[#0A0A0A] antialiased">
             <style>{`
@@ -153,16 +157,16 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 
             {/* HERO SECTION — Dark/Blue visual banner with #CEFF00 headline & wavy bottom edge */}
             <section className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#08122E] pb-20 pt-28 text-white sm:min-h-[440px] sm:pb-24 sm:pt-32">
-                <video
-                    src="/videos/case%20heri.mp4"
-                    aria-hidden="true"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    preload="auto"
-                    className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
-                />
+                {heroStudies[0]?.coverImage && (
+                    <Image
+                        src={heroStudies[0].coverImage}
+                        alt={heroStudies[0].coverImageAlt || heroStudies[0].title}
+                        fill
+                        unoptimized
+                        priority
+                        className="object-cover object-center opacity-35"
+                    />
+                )}
 
                 {/* Deep royal-blue to dark editorial vignette matching screenshot */}
                 <div
