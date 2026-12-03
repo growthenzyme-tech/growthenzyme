@@ -325,11 +325,6 @@ const CLIP_CUES: readonly ClipCue[] = [
   },
 ];
 
-const WASH_CUES = [
-  { inAt: 2.26, holdAt: 2.38, outAt: 2.48 },
-  { inAt: 7.28, holdAt: 7.4, outAt: 7.5 },
-] as const;
-
 function VideoSlot({
   slotId,
   initialVideo,
@@ -393,7 +388,6 @@ export default function Hero() {
         const fullLayer = q(".layout-full");
         const split2Layer = q(".layout-split2");
         const split3Layer = q(".layout-split3");
-        const washLayer = q(".hero-wash");
         const waveTrack = q(".hero-wave-track");
         const handLayer = q(".hero-hand");
 
@@ -467,7 +461,6 @@ export default function Hero() {
         // Initialize strict exclusive state: ONLY full + girl.mp4 visible at t=0
         activateLayout("full");
         activateClip("full", "girl");
-        gsap.set(washLayer, { autoAlpha: 0 });
         gsap.set(q(".hero-layer"), { force3D: true });
 
         // Master 9.90s timeline with clean hard cuts and zero underlying video playback
@@ -493,23 +486,6 @@ export default function Hero() {
               immediateRender: false,
             },
             cue.at
-          );
-        }
-
-        // 100% opaque lavender bloom transitions at 2.40s & 7.42s so cuts hide cleanly
-        for (const wash of WASH_CUES) {
-          tl.to(
-            washLayer,
-            {
-              autoAlpha: 1,
-              duration: wash.holdAt - wash.inAt,
-              ease: "sine.in",
-            },
-            wash.inAt
-          ).to(
-            washLayer,
-            { autoAlpha: 0, duration: 0.16, ease: "sine.out" },
-            wash.outAt
           );
         }
 
@@ -640,7 +616,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Whisper-light #0039FF drop over video + reference top #0039FF blue header fade */}
+      {/* Blue video tint and top fade from the committed hero treatment */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-35 bg-[#0039FF]/12 mix-blend-color"
@@ -655,16 +631,6 @@ export default function Hero() {
         style={{
           background:
             "linear-gradient(180deg, #0039FF 0%, rgba(0, 57, 255, 0.84) 9%, rgba(0, 57, 255, 0.28) 18%, rgba(0, 57, 255, 0) 28%)",
-        }}
-      />
-
-      {/* Opaque lavender bloom transition layer (zero bleed-through underneath) */}
-      <div
-        aria-hidden="true"
-        className="hero-wash pointer-events-none absolute inset-0 z-40 opacity-0"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 45%, rgb(226, 182, 224) 0%, rgb(166, 146, 224) 50%, rgb(114, 108, 204) 100%)",
         }}
       />
 
