@@ -63,13 +63,13 @@ export default function WhyGrowthEnzyme() {
 
               <div className="relative inline-block -rotate-[9deg] select-none">
                 <div className="relative min-w-[260px] rounded-[22px] border-[3px] border-[#151010] bg-[#CEFF00] px-8 py-5 text-center shadow-[0_10px_0_#0039FF] sm:min-w-[310px] sm:rounded-[26px] sm:px-10 sm:py-6 sm:shadow-[0_12px_0_#0039FF] lg:min-w-[340px] lg:px-12 lg:py-7">
-                  <span className="hero-ref-sans block text-[18px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[20px] lg:text-[24px]">
+                  <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[24px] lg:text-[28px]">
                     Average ROAS
                   </span>
-                  <span className="hero-ref-sans block text-[18px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[20px] lg:text-[24px]">
+                  <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[24px] lg:text-[28px]">
                     Across Clients
                   </span>
-                  <span className="hero-ref-sans mt-2 block text-[40px] font-extrabold leading-none tracking-tight text-[#0039FF] sm:text-[48px] lg:text-[56px]">
+                  <span className="hero-ref-sans mt-2 block text-[48px] font-extrabold leading-none tracking-tight text-[#0039FF] sm:text-[58px] lg:text-[68px]">
                     3.2×
                   </span>
 
@@ -106,7 +106,7 @@ export default function WhyGrowthEnzyme() {
       </div>
 
       {/* Running full-width Growth Enzyme marquee band */}
-      <div className="relative z-10 -mt-4 w-full overflow-hidden bg-[#D4F2FF] py-6 sm:py-7 lg:py-8">
+      <div className="relative z-10 -mt-6 w-full overflow-hidden bg-[#D4F2FF] py-6 sm:py-7 lg:py-8">
         <div className="ge-marquee-track">
           <MarqueeSequence />
           <MarqueeSequence ariaHidden />
