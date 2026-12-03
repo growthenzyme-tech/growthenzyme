@@ -1,160 +1,190 @@
 
 import {
-  Search,
-  Lightbulb,
-  TrendingUp,
-  ChartNoAxesCombined,
+    Search,
+    Lightbulb,
+    TrendingUp,
+    ChartNoAxesCombined,
+    ArrowRight,
 } from "lucide-react";
 
 const steps = [
-  {
-    number: "01",
-    title: "Diagnose",
-    description:
-      "We audit your digital presence, channels, and competitors to find real growth gaps.",
-    detail: "Audit & Growth Gaps",
-    icon: Search,
-  },
-  {
-    number: "02",
-    title: "Strategise",
-    description:
-      "We build a custom, data-informed growth plan aligned to your business goals and timelines.",
-    detail: "Planning & Strategy",
-    icon: Lightbulb,
-  },
-  {
-    number: "03",
-    title: "Execute",
-    description:
-      "We build, launch, and manage every channel — no handoffs, no confusion.",
-    detail: "Execution & Management",
-    icon: TrendingUp,
-  },
-  {
-    number: "04",
-    title: "Optimise",
-    description:
-      "We track, test, and continuously improve based on real performance data.",
-    detail: "Tracking & Improvement",
-    icon: ChartNoAxesCombined,
-  },
+    {
+        number: "01",
+        title: "Diagnose",
+        description:
+            "We audit your digital presence, channels, and competitors to find real growth gaps.",
+        detail: "Audit & Growth Gaps",
+        icon: Search,
+    },
+    {
+        number: "02",
+        title: "Strategise",
+        description:
+            "We build a custom, data-informed growth plan aligned to your business goals and timelines.",
+        detail: "Planning & Strategy",
+        icon: Lightbulb,
+    },
+    {
+        number: "03",
+        title: "Execute",
+        description:
+            "We build, launch, and manage every channel — no handoffs, no confusion.",
+        detail: "Execution & Management",
+        icon: TrendingUp,
+    },
+    {
+        number: "04",
+        title: "Optimise",
+        description:
+            "We track, test, and continuously improve based on real performance data.",
+        detail: "Tracking & Improvement",
+        icon: ChartNoAxesCombined,
+    },
 ];
 
 export default function Process() {
-  return (
-    <section
-      id="process"
-      className="mt-10 w-full overflow-hidden bg-transparent"
-    >
-      <div className="grid min-h-0 grid-cols-1 lg:min-h-[650px] lg:grid-cols-[0.85fr_1.15fr]">
+    const marqueePhrase = "Social-first digital agency";
 
-        {/* LEFT — HEADING AREA */}
-        <div className="flex flex-col justify-center bg-white px-6 py-12 sm:px-10 sm:py-14 lg:px-14 xl:px-20">
+    return (
+        <section
+            id="process"
+            className="pr relative w-full overflow-hidden text-white"
+        >
+            <style>{`
+                @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
+                @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,400;9..144,100,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+                .pr, .pr * { font-family: 'Proxima Nova', 'proxima-nova', 'Plus Jakarta Sans', system-ui, sans-serif; }
+                .pr .pr-num { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100; }
+                @keyframes prMarquee {
+                    from { transform: translate3d(0, 0, 0); }
+                    to { transform: translate3d(-50%, 0, 0); }
+                }
+                .pr-marquee-track {
+                    display: flex;
+                    width: max-content;
+                    animation: prMarquee 22s linear infinite;
+                    will-change: transform;
+                }
+                .pr-outline-text {
+                    color: transparent;
+                    -webkit-text-stroke: 1.35px #000000;
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .pr-marquee-track { animation: none; }
+                }
+            `}</style>
 
-          <div className="ml-2 flex items-center gap-3">
-  <span className="font-heading inline-flex items-center gap-3 text-[9px] font-bold uppercase tracking-[0.18em] text-[#2F4A39] sm:text-xs sm:tracking-[0.22em]">
-    <span className="h-1.5 w-1.5 rounded-full bg-[#D78359]" />
-    How We Work
-  </span>
-</div>
+            {/* BLUE PROCESS BAND */}
+            <div className="w-full bg-[#0039FF] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
+                <div className="mx-auto max-w-[1440px]">
 
-          <h2 className="font-heading mt-6 max-w-[520px] text-[clamp(2.5rem,10vw,3.5rem)] font-bold uppercase leading-[0.98] tracking-[-0.065em] text-[#29382F] sm:text-6xl lg:text-7xl">
-            Our process,
-            <br />
-            <span className="mt-2 -ml-2 inline-block rounded-full bg-[#29382F] px-4 py-2.5 text-white sm:mt-3 sm:px-7 sm:py-3">
-              simplified.
-            </span>
-          </h2>
-
-          <p className="mt-6 max-w-[390px] text-sm leading-7 text-[#657365] sm:text-base">
-            We don&apos;t do guesswork. Every project follows a structured
-            growth methodology designed to turn ideas into meaningful
-            results.
-          </p>
-
-          <div className="mt-9 flex items-center gap-3">
-            <span className="text-[9px] font-semibold uppercase tracking-[0.17em] text-[#506B59]">
-              Simple steps. Meaningful growth.
-            </span>
-          </div>
-        </div>
-
-        {/* RIGHT — GREEN BACKGROUND + RESPONSIVE CARD GRID */}
-        <div className="relative isolate my-6 flex items-center overflow-hidden bg-[#B6CBA9] px-4 py-10 sm:my-8 sm:px-10 sm:py-12 lg:my-14 lg:px-12 lg:py-16 [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]">
-
-          {/* CURVED WHITE EDGE */}
-          <div className="absolute -left-[110px] top-1/2 hidden h-[125%] w-[220px] -translate-y-1/2 rounded-[50%] bg-white lg:block" />
-
-          {/* DECORATIVE CIRCLE */}
-          {/* <div className="pointer-events-none absolute -right-24 -top-32 h-[330px] w-[330px] rounded-full border border-[#506B59]/15 sm:-right-28 sm:-top-40 sm:h-[420px] sm:w-[420px]" /> */}
-
-          {/* PROCESS CARDS */}
-          <div className="relative z-10 mx-auto grid w-full max-w-[570px] grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5">
-
-            {steps.map((step) => {
-              const Icon = step.icon;
-
-              return (
-                <article
-                  key={step.number}
-                  className="group relative flex h-full min-w-0 px-2 py-2"
-                >
-                  {/* DARK GREEN ROTATED BACKGROUND */}
-<div
-  aria-hidden="true"
-  className="absolute inset-[5px] rotate-[-4deg] rounded-[1.5rem] bg-[#29382F]"
-/>
-
-                  {/* SAGE ACCENT LAYER */}
-<div
-  aria-hidden="true"
-  className="absolute inset-2 rotate-[4deg] rounded-[1.5rem] bg-[#B6CBA9]"
-/>
-
-                  {/* MAIN WHITE CARD */}
-                  <div className="relative z-10 flex min-h-[245px] flex-col items-center overflow-hidden rounded-[1.5rem] border border-[#29382F]/10 bg-[#FAFBF8] px-5 py-6 text-center shadow-[0_10px_25px_rgba(41,56,47,0.12)] transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_18px_35px_rgba(41,56,47,0.18)] sm:min-h-[285px] sm:px-6 sm:py-7">
-
-                    {/* TOP LABEL */}
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#657365] sm:text-[10px]">
-                      Our Process
-                    </span>
-
-                    {/* STEP NUMBER */}
-                    <span className="mt-1 text-[32px] font-bold leading-none tracking-[-0.06em] text-[#29382F] sm:text-[40px]">
-                      {step.number}
-                    </span>
-
-                    {/* ICON */}
-                    <div className="mt-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#E58A32]/50 text-[#29382F] transition-all duration-300 group-hover:bg-[#29382F] group-hover:text-[#F5F0E5] sm:h-11 sm:w-11">
-  <Icon size={21} strokeWidth={1.6} />
-</div>
-
-                    {/* TITLE */}
-                    <h3 className="font-heading mt-3 text-base font-bold uppercase leading-tight tracking-[-0.035em] text-[#29382F] sm:text-lg">
-                      {step.title}
-                    </h3>
-
-                    {/* DESCRIPTION */}
-                    <p className="mt-2 max-w-[260px] text-[11px] leading-[1.6] text-[#657365] sm:text-xs sm:leading-5">
-                      {step.description}
-                    </p>
-
-                    {/* BOTTOM DETAIL */}
-                    <div className="mt-auto pt-4">
-                      <span className="inline-block border-t border-[#29382F]/15 pt-2 text-[8px] font-bold uppercase tracking-[0.12em] text-[#506B59] sm:text-[9px]">
-                        {step.detail}
-                      </span>
+                {/* TOP HEADER ROW — Left bold 48px heading, right-aligned 26px subheading */}
+                <div className="grid grid-cols-1 items-baseline gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
+                    <div>
+                        <span className="inline-flex items-center gap-2 text-[16px] font-semibold uppercase tracking-[0.12em] text-[#CEFF00]">
+                            <span className="h-2 w-2 rounded-full bg-[#CEFF00]" />
+                            How We Work
+                        </span>
+                        <h2 className="mt-2 text-[36px] font-extrabold leading-[1.08] tracking-[-0.025em] text-white md:text-[48px]">
+                            Our process, simplified.
+                        </h2>
                     </div>
 
-                  </div>
-                </article>
-              );
-            })}
+                    <p className="text-[20px] font-normal leading-[1.4] tracking-[-0.01em] text-white/95 md:text-[26px] lg:justify-self-end lg:text-right">
+                        We don&apos;t do guesswork. Every project follows a structured
+                        growth methodology designed to turn ideas into meaningful
+                        results.
+                    </p>
+                </div>
 
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+                {/* NUMBERED HORIZONTAL ROWS (01–04) */}
+                <div className="mt-10 sm:mt-12">
+                    {steps.map((step) => {
+                        const Icon = step.icon;
+
+                        return (
+                            <article
+                                key={step.number}
+                                className="group -mx-4 grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-2 rounded-[14px] border-b border-white/25 px-4 py-6 transition-all duration-200 hover:border-transparent hover:bg-white/[0.14] sm:-mx-5 sm:gap-x-7 sm:px-5 sm:py-7 lg:grid-cols-[68px_245px_1fr_auto_auto]"
+                            >
+                                {/* STEP NUMBER (30px) */}
+                                <span className="pr-num text-[26px] font-normal leading-none tracking-[-0.02em] text-white transition-opacity duration-200 group-hover:opacity-65 md:text-[30px]">
+                                    {step.number}
+                                </span>
+
+                                {/* ICON + LIME PROCESS NAME (32px) */}
+                                <div className="flex items-center gap-3 transition-opacity duration-200 group-hover:opacity-65">
+                                    <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-[#CEFF00] sm:inline-flex">
+                                        <Icon size={16} strokeWidth={2} />
+                                    </span>
+                                    <h3 className="text-[26px] font-bold leading-none tracking-[-0.02em] text-[#CEFF00] md:text-[32px]">
+                                        {step.title}
+                                    </h3>
+                                </div>
+
+                                {/* DESCRIPTION (16px) */}
+                                <p className="col-span-2 text-[16px] font-normal leading-[1.5] tracking-[-0.01em] text-white/85 transition-opacity duration-200 group-hover:opacity-75 lg:col-span-1 lg:max-w-[540px]">
+                                    {step.description}
+                                </p>
+
+                                {/* DETAIL LABEL (16px) */}
+                                <span className="hidden rounded-[6px] bg-white/10 px-3 py-1.5 text-[16px] font-medium tracking-[-0.01em] text-white/90 xl:inline-flex">
+                                    {step.detail}
+                                </span>
+
+                                {/* LIME RIGHT ARROW */}
+                                <span className="col-start-3 row-start-1 flex items-center justify-end text-[#CEFF00] transition-opacity duration-200 group-hover:opacity-65 lg:col-start-auto lg:row-start-auto">
+                                    <ArrowRight
+                                        size={18}
+                                        strokeWidth={2.2}
+                                        className="transition-transform duration-200 group-hover:translate-x-1"
+                                    />
+                                </span>
+                            </article>
+                        );
+                    })}
+                </div>
+
+                {/* BOTTOM-LEFT LIME CTA BUTTON (16px) */}
+                <div className="mt-10 sm:mt-11">
+                    <a
+                        href="#work"
+                        className="group inline-flex items-center gap-2.5 rounded-[8px] bg-[#CEFF00] px-6 py-3.5 text-[16px] font-bold tracking-[-0.01em] text-[#0A0A0A] transition-colors duration-200 hover:bg-white hover:text-[#0039FF]"
+                    >
+                        Simple steps. Meaningful growth.
+                        <ArrowRight
+                            size={16}
+                            strokeWidth={2.4}
+                            className="transition-transform duration-200 group-hover:translate-x-1"
+                        />
+                    </a>
+                </div>
+
+                </div>
+            </div>
+
+            {/* LIME ANIMATED MARQUEE BAND BELOW PROCESS */}
+            <div className="w-full overflow-hidden bg-[#CEFF00] py-10 sm:py-12">
+                <div className="pr-marquee-track">
+                    {[0, 1].map((dup) => (
+                        <div
+                            key={dup}
+                            aria-hidden={dup === 1}
+                            className="flex shrink-0 items-center"
+                        >
+                            {Array.from({ length: 4 }).map((_, idx) => (
+                                <span
+                                    key={idx}
+                                    className="pr-outline-text inline-flex items-center whitespace-nowrap text-[34px] font-semibold leading-none tracking-[-0.01em] sm:text-[44px] lg:text-[52px]"
+                                >
+                                    <span>{marqueePhrase}</span>
+                                    <span className="mx-5 sm:mx-7">~</span>
+                                </span>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
 }
