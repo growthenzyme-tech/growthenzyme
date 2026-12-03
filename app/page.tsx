@@ -1,7 +1,7 @@
 
 import Hero from "./components/sections/Hero";
 import ReelShowcase from "./components/sections/ReelShowcase";
-import Services from "./components/sections/Services";
+import WhyGrowthEnzyme from "./components/sections/WhyGrowthEnzyme";
 import Work from "./components/sections/Work";
 import Process from "./components/sections/Process";
 import Stats from "./components/sections/Stats";
@@ -17,9 +17,7 @@ export default function Home() {
       {/* Main Website Content */}
       <div className="w-full">
         <ReelShowcase />
-        <Services />
-        {/* Services component goes here */}
-
+        <WhyGrowthEnzyme />
         {/* Works component goes here */}
         <Work />
         {/* Process component goes here */}
