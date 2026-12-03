@@ -330,30 +330,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                                         {study.shortDescription}
                                     </p>
 
-                                    {/* Minimal Key Impact Metrics (Z3Connect-style outcomes) */}
-                                    {/* {study.metrics && study.metrics.length > 0 ? (
-                                        <div className="mt-4 flex flex-wrap gap-2.5">
-                                            {study.metrics.slice(0, 3).map((metric, i) => (
-                                                <div
-                                                    key={i}
-                                                    className="inline-flex items-baseline gap-1.5 rounded-[8px] border border-black/10 bg-white px-3 py-1.5"
-                                                >
-                                                    <span className="text-[14px] font-extrabold text-[#0039FF]">
-                                                        {metric.value}
-                                                    </span>
-                                                    <span className="text-[12px] font-medium text-neutral-600">
-                                                        {metric.label}
-                                                    </span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    ) : study.theResults ? (
-                                        <div className="mt-4">
-                                            <span className="inline-flex rounded-[8px] border border-black/10 bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0039FF]">
-                                                {study.theResults}
-                                            </span>
-                                        </div>
-                                    ) : null} */}
+                                 
                                 </div>
                                 
                             </article>
@@ -388,36 +365,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                 )}
             </section>
 
-            {/* BOTTOM CTA */}
-            {/* <section className="relative w-full bg-[#FCF5EB] pb-16 pt-6 text-[#0A0A0A] sm:pb-20">
-                <div className="mx-auto max-w-5xl px-5 text-center sm:px-8">
-                    <div className="inline-flex items-center gap-2 rounded-[6px] bg-[#BEEBFD] px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-[#0A0A0A]">
-                        <TrendingUp size={14} className="text-[#0039FF]" />
-                        Next Success Story
-                    </div>
-                    <h2 className="mt-4 text-[30px] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0039FF] sm:text-[40px] lg:text-[46px]">
-                        Ready to scale your business with measurable results?
-                    </h2>
-                    <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#333333] md:text-[16px]">
-                        Whether you need to dominate local search, launch high-ROI performance ads, or build custom business management systems, we are ready to partner with you.
-                    </p>
-                    <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                        <Link
-                            href="/#contact"
-                            className="cs-magnify inline-flex items-center gap-2.5 rounded-[10px] bg-[#CEFF00] px-7 py-3.5 text-[14px] font-bold text-[#0A0A0A] hover:bg-[#0039FF] hover:text-[#CEFF00]"
-                        >
-                            Start a Project
-                            <ArrowRight size={16} />
-                        </Link>
-                        <Link
-                            href="/#services"
-                            className="cs-magnify inline-flex items-center gap-2 rounded-[10px] border border-black/15 bg-white px-7 py-3.5 text-[14px] font-semibold text-[#0A0A0A] hover:border-[#0039FF] hover:text-[#0039FF]"
-                        >
-                            Explore Our Services
-                        </Link>
-                    </div>
-                </div>
-            </section> */}
+  
             <style>{`
     @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,400;9..144,100,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');

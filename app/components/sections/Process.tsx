@@ -92,7 +92,7 @@ const clientRows = [
 ];
 
 export default function Process() {
-    const marqueePhrase = "Social-first digital agency";
+    const marqueePhrase = "Growth Enzyme ";
 
     return (
         <section
