@@ -40,6 +40,38 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: 'Instrument Sans', var(--font-instrument-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  cursor: url("/images/arrow-pointer.svg") 2 2, auto;
+}
+
+a[href],
+button:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+[role="button"],
+[role="link"],
+[role="option"],
+[role="menuitem"],
+[role="tab"],
+[role="checkbox"],
+[role="radio"],
+[role="switch"],
+select:not(:disabled),
+option:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+label[for],
+label:has(input:not(:disabled)) {
+  cursor: url("/images/pointing-hand.svg") 8 3, pointer;
+}
+
+.cursor-pointer:not(:disabled):not([aria-disabled="true"]) {
+  cursor: url("/images/pointing-hand.svg") 8 3, pointer;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 /* All headings, subheadings, and section badges use Bricolage Grotesque */
