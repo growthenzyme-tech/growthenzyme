@@ -15,10 +15,10 @@ function MarqueeSequence({ ariaHidden }: { ariaHidden?: boolean }) {
       aria-hidden={ariaHidden}
       className="flex shrink-0 items-center whitespace-nowrap"
     >
-      {marqueeItems.map((label, idx) => (
+          {marqueeItems.map((label, idx) => (
         <span
           key={`${label}-${idx}`}
-          className="ge-marquee-outline inline-flex items-center text-[44px] font-semibold not-italic leading-[1.135] tracking-normal sm:text-[64px] lg:text-[84px] lg:leading-[95.34px]"
+          className="hero-ref-display ge-marquee-outline inline-flex items-center text-[44px] font-extrabold not-italic leading-[1.135] tracking-normal sm:text-[64px] lg:text-[84px] lg:leading-[95.34px]"
         >
           <span>{label}</span>
           <span className="mx-6 select-none sm:mx-8 lg:mx-10" aria-hidden="true">
@@ -34,7 +34,7 @@ export default function WhyGrowthEnzyme() {
   return (
     <section
       aria-label="Why Growth Enzyme"
-      className="relative w-full overflow-hidden bg-[#BEEBFE] pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4"
+      className="relative w-full overflow-hidden bg-[#9DD8FE] pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
@@ -106,7 +106,7 @@ export default function WhyGrowthEnzyme() {
       </div>
 
       {/* Running full-width Growth Enzyme marquee band */}
-      <div className="relative z-10 -mt-6 w-full overflow-hidden bg-[#D4F2FF] py-6 sm:py-7 lg:py-8">
+       <div className="relative z-10 -mt-6 w-full overflow-hidden bg-[#BEEBFE] py-6 sm:py-7 lg:py-8">
         <div className="ge-marquee-track">
           <MarqueeSequence />
           <MarqueeSequence ariaHidden />

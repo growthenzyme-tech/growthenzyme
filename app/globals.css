@@ -77,7 +77,8 @@ button *,
 
 /* Scoped hero reference display & UI font classes matching requested typography */
 .hero-ref-display {
-  font-family: 'Transforma', var(--font-fredoka), 'Fredoka', 'Bricolage Grotesque', var(--font-bricolage), sans-serif !important;
+  font-family: 'Transforma', var(--font-plus-jakarta), 'Plus Jakarta Sans', 'Bricolage Grotesque', var(--font-bricolage), sans-serif !important;
+  font-weight: 800;
 }
 
 .hero-ref-sans,

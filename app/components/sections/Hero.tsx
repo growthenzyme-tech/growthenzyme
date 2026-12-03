@@ -508,7 +508,7 @@ export default function Hero() {
           tl.play(0);
         });
 
-        // Continuous seamless light-blue bottom wave scroll matching reference
+        // Seamless continuous light-blue wave drift
         gsap.set(waveTrack, { xPercent: 0, force3D: true });
         gsap.to(waveTrack, {
           xPercent: -50,
@@ -609,10 +609,10 @@ export default function Hero() {
         }}
       />
 
-      {/* Single seamless continuous light-blue organic wave (#BEEBFE) — zero SVG join seam */}
+      {/* Seamless light-blue wave layered in front of the hand */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -bottom-[1px] z-[45] h-[56px] overflow-hidden sm:h-[72px] md:h-[88px]"
+        className="pointer-events-none absolute inset-x-0 -bottom-[1px] z-[47] h-[56px] overflow-hidden sm:h-[72px] md:h-[88px]"
       >
         <div className="hero-wave-track h-full w-[200%] will-change-transform">
           <svg
@@ -622,7 +622,7 @@ export default function Hero() {
           >
             <path
               d="M0,44 C120,10 240,10 360,44 C480,78 600,78 720,44 C840,10 960,10 1080,44 C1200,78 1320,78 1440,44 C1560,10 1680,10 1800,44 C1920,78 2040,78 2160,44 C2280,10 2400,10 2520,44 C2640,78 2760,78 2880,44 L2880,92 L0,92 Z"
-              fill="#BEEBFE"
+              fill="#9DD8FE"
             />
           </svg>
         </div>
@@ -632,7 +632,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 z-[48] flex w-full flex-col items-center justify-center px-8 pt-6 sm:px-10 sm:pt-8 lg:px-14">
         <h1
           aria-label="We Catalyse"
-          className="hero-headline hero-ref-display pointer-events-auto flex flex-wrap items-baseline justify-center text-center text-[56px] font-black not-italic leading-none tracking-[-0.02em] text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
+          className="hero-headline hero-ref-display pointer-events-auto flex flex-wrap items-baseline justify-center text-center text-[56px] font-extrabold not-italic leading-none tracking-[-0.02em] text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
         >
           <span>W</span>
           {/* Transforma-style cursive alternate 'e' matched to ExtraBold stem weight */}
@@ -645,7 +645,7 @@ export default function Hero() {
             <path
               d="M 12 45 C 32 45 58 37 58 22 C 58 11 47 6 34 8 C 20 10 12 24 12 41 C 12 58 25 66 43 64 C 52 63 60 58 65 50"
               stroke="currentColor"
-              strokeWidth="17.6"
+              strokeWidth="17.4"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
@@ -688,10 +688,10 @@ export default function Hero() {
       {/* Bottom-left moving neon-lime shaka hand sticker (#CCF904) scaled to reference */}
       <div
         aria-hidden="true"
-        className="hero-hand pointer-events-none absolute -bottom-3 -left-2 z-[46] h-[160px] w-[155px] will-change-transform sm:h-[225px] sm:w-[218px] md:h-[275px] md:w-[265px] lg:h-[305px] lg:w-[295px]"
+        className="hero-hand pointer-events-none absolute -bottom-4 -left-12 z-[46] h-[160px] w-[184px] will-change-transform sm:h-[225px] sm:w-[258px] md:h-[275px] md:w-[314px] lg:h-[305px] lg:w-[350px]"
       >
         <svg
-          viewBox="0 0 260 270"
+          viewBox="-32 25 308 270"
           className="h-full w-full overflow-visible"
           fill="none"
         >

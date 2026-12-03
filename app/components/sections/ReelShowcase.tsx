@@ -116,7 +116,7 @@ export default function ReelShowcase() {
     <section
       id="services"
       aria-label="Featured Social Reels"
-      className="relative w-full bg-[#BEEBFE] pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-4"
+      className="relative w-full bg-[#9DD8FE] pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-4"
     >
       <div className="w-full">
         <div
