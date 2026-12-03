@@ -99,9 +99,34 @@ export default function ReelShowcase() {
     syncScrollState();
     const el = trackRef.current;
     if (!el) return;
-    const observer = new ResizeObserver(syncScrollState);
-    observer.observe(el);
-    return () => observer.disconnect();
+    const resizeObserver = new ResizeObserver(syncScrollState);
+    resizeObserver.observe(el);
+
+    const videos = el.querySelectorAll("video");
+    const playbackObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (!entry.isIntersecting) {
+            video.pause();
+            return;
+          }
+
+          void video.play().catch((error: unknown) => {
+            if (error instanceof DOMException && error.name === "AbortError") return;
+            console.error("Reel video playback failed", error);
+          });
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0.25 }
+    );
+    videos.forEach((video) => playbackObserver.observe(video));
+
+    return () => {
+      resizeObserver.disconnect();
+      playbackObserver.disconnect();
+      videos.forEach((video) => video.pause());
+    };
   }, [syncScrollState]);
 
   const scrollByCard = (direction: -1 | 1) => {
@@ -172,11 +197,10 @@ export default function ReelShowcase() {
                       <video
                         src={item.videoSrc}
                         aria-label={item.title}
-                        autoPlay
                         muted
                         loop
                         playsInline
-                        preload="auto"
+                        preload="none"
                         disableRemotePlayback
                         className="h-full w-full object-cover object-center"
                       />

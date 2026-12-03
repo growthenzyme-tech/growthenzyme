@@ -361,8 +361,8 @@ function VideoSlot({
               muted
               loop
               playsInline
-              autoPlay={isInitial}
-              preload="auto"
+              autoPlay={slotId === "full" && isInitial}
+              preload="none"
               disableRemotePlayback
               className={`h-full w-full object-cover ${clip.objectPos}`}
             />
@@ -403,6 +403,20 @@ export default function Hero() {
           split3: split3Layer as HTMLElement[],
         };
 
+        const playVideo = (video: HTMLVideoElement) => {
+          try {
+            const playback = video.play();
+            if (playback !== undefined) {
+              void playback.catch((error: unknown) => {
+                if (error instanceof DOMException && error.name === "AbortError") return;
+                console.error("Hero video playback failed", error);
+              });
+            }
+          } catch (error) {
+            console.error("Hero video playback failed", error);
+          }
+        };
+
         const activateLayout = (activeMode: LayoutMode) => {
           (Object.keys(layoutEls) as LayoutMode[]).forEach((mode) => {
             const isActive = mode === activeMode;
@@ -440,15 +454,14 @@ export default function Hero() {
 
           const vid = target.querySelector("video");
           if (!vid) return;
-          try {
-            if (vid.readyState >= 2) {
+          if (vid.readyState >= 2) {
+            try {
               vid.currentTime = 0;
+            } catch (error) {
+              console.error("Hero video seek failed", error);
             }
-            const p = vid.play();
-            if (p !== undefined) p.catch(() => { });
-          } catch {
-            // Ignore synchronous playback errors
           }
+          playVideo(vid);
         };
 
         // Initialize strict exclusive state: ONLY full + girl.mp4 visible at t=0
@@ -502,15 +515,23 @@ export default function Hero() {
 
         tl.to({}, { duration: 0.001 }, TOTAL_DURATION);
 
-        gsap.delayedCall(1.4, () => {
+        let heroIsVisible = true;
+        let timelineStarted = false;
+        let startDelayElapsed = false;
+        const startTimeline = () => {
+          startDelayElapsed = true;
+          if (!heroIsVisible || timelineStarted) return;
+
+          timelineStarted = true;
           activateLayout("full");
           activateClip("full", "girl");
           tl.play(0);
-        });
+        };
+        const startDelay = gsap.delayedCall(1.4, startTimeline);
 
         // Seamless continuous light-blue wave drift
         gsap.set(waveTrack, { xPercent: 0, force3D: true });
-        gsap.to(waveTrack, {
+        const waveTween = gsap.to(waveTrack, {
           xPercent: -50,
           duration: 6,
           repeat: -1,
@@ -524,7 +545,7 @@ export default function Hero() {
           y: 2,
           force3D: true,
         });
-        gsap.to(handLayer, {
+        const handTween = gsap.to(handLayer, {
           rotation: 6,
           y: -4,
           duration: 0.95,
@@ -532,6 +553,37 @@ export default function Hero() {
           yoyo: true,
           ease: "sine.inOut",
         });
+
+        const visibilityObserver = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry) return;
+            heroIsVisible = entry.isIntersecting;
+
+            if (!heroIsVisible) {
+              tl.pause();
+              waveTween.pause();
+              handTween.pause();
+              root.querySelectorAll("video").forEach((video) => video.pause());
+              return;
+            }
+
+            waveTween.play();
+            handTween.play();
+            if (timelineStarted) {
+              tl.play();
+              root.querySelectorAll<HTMLElement>(".hero-layer").forEach((layer) => {
+                if (layer.getClientRects().length === 0) return;
+                const video = layer.querySelector("video");
+                if (!video?.paused) return;
+                playVideo(video);
+              });
+            } else if (startDelayElapsed) {
+              startTimeline();
+            }
+          },
+          { threshold: 0.05 }
+        );
+        visibilityObserver.observe(root);
 
         // Subtle Hero content entrance aligned with SplashScreen exit
         gsap.from(q(".hero-headline, .hero-support, .hero-cta-wrap"), {
@@ -543,7 +595,14 @@ export default function Hero() {
           delay: 1.35,
           clearProps: "transform,opacity",
         });
+
+        return () => {
+          visibilityObserver.disconnect();
+          startDelay.kill();
+        };
       });
+
+      return () => mm.revert();
     },
     { scope: heroRef }
   );
