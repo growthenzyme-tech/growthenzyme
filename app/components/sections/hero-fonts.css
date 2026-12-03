@@ -9,3 +9,30 @@
 .hero-ref-sans * {
   font-family: "Proxima Nova", var(--font-figtree), "Figtree", var(--font-plus-jakarta), "Plus Jakarta Sans", "Instrument Sans", var(--font-instrument-sans), sans-serif !important;
 }
+
+.ge-marquee-outline {
+  font-family: "Transforma", var(--font-bricolage), "Bricolage Grotesque", var(--font-figtree), "Figtree", sans-serif;
+  font-size: 84px;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 95.34px;
+  letter-spacing: normal;
+  color: #D4F2FF;
+  -webkit-text-fill-color: #D4F2FF;
+  -webkit-text-stroke: 3px #0039FF;
+  paint-order: stroke fill;
+}
+
+.ge-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ge-marquee-scroll 32s linear infinite;
+}
+
+@keyframes ge-marquee-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ge-marquee-track { animation: none; }
+}

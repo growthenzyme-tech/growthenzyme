@@ -1,57 +1,118 @@
-const marqueeItems = ["Growth Enzyme", "Growth Enzyme", "Growth Enzyme", "Growth Enzyme"];
+import "./hero-fonts.css";
+
+const marqueeItems = [
+  "Growth Enzyme",
+  "Growth Enzyme",
+  "Growth Enzyme",
+  "Growth Enzyme",
+  "Growth Enzyme",
+  "Growth Enzyme",
+];
+
+function MarqueeSequence({ ariaHidden }: { ariaHidden?: boolean }) {
+  return (
+    <div
+      aria-hidden={ariaHidden}
+      className="flex shrink-0 items-center whitespace-nowrap"
+    >
+      {marqueeItems.map((label, idx) => (
+        <span
+          key={`${label}-${idx}`}
+          className="ge-marquee-outline inline-flex items-center text-[44px] font-semibold not-italic leading-[1.135] tracking-normal sm:text-[64px] lg:text-[84px] lg:leading-[95.34px]"
+        >
+          <span>{label}</span>
+          <span className="mx-6 select-none sm:mx-8 lg:mx-10" aria-hidden="true">
+            ~
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export default function WhyGrowthEnzyme() {
   return (
-    <section aria-labelledby="why-growth-enzyme-title" className="overflow-hidden bg-[#BEEBFE]">
-      <div className="relative mx-auto min-h-[456px] max-w-[1920px] px-6 pt-14 sm:px-10 sm:pt-16 lg:px-[4.3%] lg:pt-[76px]">
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-2 lg:gap-12">
-          <h2
-            id="why-growth-enzyme-title"
-            className="hero-ref-sans m-0 text-[3rem] font-extrabold leading-[1.135] text-[#0039FF]"
-          >
-            Why Growth Enzyme
-          </h2>
-          <p className="hero-ref-sans m-0 max-w-[820px] text-[clamp(1.25rem,1.36vw,1.625rem)] font-normal leading-[1.654] text-[rgba(21,16,16,0.8)]">
-            From traffic to conversions, brand to automation — we cover every
-            growth lever.
-          </p>
+    <section
+      aria-label="Why Growth Enzyme"
+      className="relative w-full overflow-hidden bg-[#BEEBFE] pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4"
+    >
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
+          {/* Left column: Heading + playful comic callout overlapping marquee boundary */}
+          <div className="relative flex flex-col items-start">
+            <h2 className="hero-ref-sans text-[34px] font-extrabold leading-[1.135] tracking-tight text-[#0039FF] sm:text-[42px] lg:text-[48px] lg:leading-[54.48px]">
+              Why Growth Enzyme?
+            </h2>
+
+            {/* Comic callout speech bubble matching reference scale with clear separation from surrounding text */}
+            <div className="relative z-20 mt-10 mb-2 ml-4 sm:ml-14 sm:mt-12 sm:mb-3 lg:ml-24 lg:mt-14 lg:mb-4">
+              {/* Top-right starburst spark lines */}
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 76 68"
+                fill="none"
+                className="pointer-events-none absolute -right-12 -top-10 h-12 w-14 text-[#0039FF] sm:-right-14 sm:-top-11 sm:h-14 sm:w-16"
+              >
+                <path
+                  d="M16 54 L8 6 M32 56 L48 20 M38 62 L72 56"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+              </svg>
+
+              <div className="relative inline-block -rotate-[9deg] select-none">
+                <div className="relative min-w-[260px] rounded-[22px] border-[3px] border-[#151010] bg-[#CEFF00] px-8 py-5 text-center shadow-[0_10px_0_#0039FF] sm:min-w-[310px] sm:rounded-[26px] sm:px-10 sm:py-6 sm:shadow-[0_12px_0_#0039FF] lg:min-w-[340px] lg:px-12 lg:py-7">
+                  <span className="hero-ref-sans block text-[18px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[20px] lg:text-[24px]">
+                    Average ROAS
+                  </span>
+                  <span className="hero-ref-sans block text-[18px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[20px] lg:text-[24px]">
+                    Across Clients
+                  </span>
+                  <span className="hero-ref-sans mt-2 block text-[40px] font-extrabold leading-none tracking-tight text-[#0039FF] sm:text-[48px] lg:text-[56px]">
+                    3.2×
+                  </span>
+
+                  {/* Clean seamless comic speech tail */}
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 56 38"
+                    fill="none"
+                    className="pointer-events-none absolute -bottom-[40px] right-5 h-12 w-20 overflow-visible"
+                  >
+                    <path d="M14 9 L50 32 L27 7 Z" fill="#0039FF" />
+                    <path
+                      d="M8 2 L44 26 L26 2"
+                      fill="#CEFF00"
+                      stroke="#151010"
+                      strokeWidth="3"
+                      strokeLinejoin="round"
+                    />
+                    <rect x="6" y="-2" width="22" height="7" fill="#CEFF00" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right column: Core growth positioning statement */}
+          <div className="pb-10 sm:pb-14 lg:pb-16 lg:pt-1">
+            <p className="hero-ref-sans max-w-[560px] text-[20px] font-normal leading-[1.55] text-[#151010]/80 sm:text-[23px] lg:text-[26px] lg:leading-[43px]">
+              From traffic to conversions, brand to automation — we cover every
+              growth lever.
+            </p>
+          </div>
         </div>
-
-        <svg
-          className="pointer-events-none absolute left-[18%] top-[270px] hidden h-[190px] w-[390px] -rotate-[11deg] lg:block"
-          viewBox="0 0 390 190"
-          role="img"
-          aria-label="Average ROAS across clients: 3.2 times"
-        >
-          <path d="M34 25 Q34 8 53 8 H339 Q358 8 358 27 V126 Q358 143 340 143 H324 L348 181 L255 143 H54 Q34 143 34 124 Z" fill="#0039FF" stroke="#151010" strokeWidth="7" strokeLinejoin="round" />
-          <path d="M25 16 Q25 1 44 1 H330 Q349 1 349 20 V119 Q349 136 331 136 H315 L339 174 L246 136 H45 Q25 136 25 117 Z" fill="#CEFF00" stroke="#151010" strokeWidth="7" strokeLinejoin="round" />
-          <text x="48" y="68" fill="#0039FF" fontFamily="Proxima Nova, sans-serif" fontSize="24" fontWeight="700">Average ROAS</text>
-          <text x="48" y="99" fill="#0039FF" fontFamily="Proxima Nova, sans-serif" fontSize="24" fontWeight="700">Across Clients</text>
-          <text x="48" y="133" fill="#0039FF" fontFamily="Proxima Nova, sans-serif" fontSize="38" fontWeight="800">3.2×</text>
-        </svg>
-
-        <svg className="pointer-events-none absolute left-[37%] top-[155px] hidden h-[115px] w-[110px] lg:block" viewBox="0 0 110 115" aria-hidden="true">
-          <path d="M34 7 L37 51 M96 25 L65 61 M105 78 L70 79" fill="none" stroke="#0039FF" strokeWidth="4" strokeLinecap="round" />
-        </svg>
-
-        <aside
-          className="absolute right-0 top-[76px] hidden h-[240px] w-[74px] flex-col items-center justify-between bg-white py-5 text-[#080808] lg:flex"
-          aria-label="Honors"
-        >
-          <span className="font-heading text-[30px] font-black leading-none">W.</span>
-          <span className="hero-ref-sans [writing-mode:vertical-rl] rotate-180 text-[16px] font-bold tracking-[0.06em]">Honors</span>
-        </aside>
       </div>
 
-      <div className="growth-enzyme-marquee bg-[#D4F2FF] py-5 sm:py-6" aria-label="Growth Enzyme">
-        <div className="growth-enzyme-marquee-track" aria-hidden="true">
-          {marqueeItems.map((item, index) => (
-            <span className="ge-marquee-text growth-enzyme-marquee-item" key={`${item}-${index}`}>
-              {item}
-            </span>
-          ))}
+      {/* Running full-width Growth Enzyme marquee band */}
+      <div className="relative z-10 -mt-4 w-full overflow-hidden bg-[#D4F2FF] py-6 sm:py-7 lg:py-8">
+        <div className="ge-marquee-track">
+          <MarqueeSequence />
+          <MarqueeSequence ariaHidden />
         </div>
       </div>
     </section>
   );
 }
+
