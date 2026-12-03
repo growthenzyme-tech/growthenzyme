@@ -99,38 +99,98 @@ export default function Process() {
             id="process"
             className="pr relative w-full overflow-hidden text-white"
         >
-            <style>{`
-                @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
-                @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,400;9..144,100,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-                .pr, .pr * { font-family: 'Proxima Nova', 'proxima-nova', 'Plus Jakarta Sans', system-ui, sans-serif; }
-                .pr .pr-num { font-family: 'Fraunces', Georgia, serif; font-variation-settings: 'SOFT' 100; }
-                @keyframes prMarquee {
-                    from { transform: translate3d(0, 0, 0); }
-                    to { transform: translate3d(-50%, 0, 0); }
-                }
-                .pr-marquee-track {
-                    display: flex;
-                    width: max-content;
-                    animation: prMarquee 22s linear infinite;
-                    will-change: transform;
-                }
-                .pr-logo-track {
-                    display: flex;
-                    width: max-content;
-                    animation: prMarquee 32s linear infinite;
-                    will-change: transform;
-                }
-                .pr-logo-track-reverse {
-                    animation-direction: reverse;
-                }
-                .pr-outline-text {
-                    color: transparent;
-                    -webkit-text-stroke: 1.35px #000000;
-                }
-                @media (prefers-reduced-motion: reduce) {
-                    .pr-marquee-track, .pr-logo-track { animation: none; }
-                }
-            `}</style>
+      <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,400;9..144,100,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Regular.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/Proxima-Nova-Medium.otf') format('opentype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Semibold.ttf') format('truetype');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Bold.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    @font-face {
+        font-family: 'Proxima Nova';
+        src: url('/fonts/ProximaNova-Extrabld.ttf') format('truetype');
+        font-weight: 800;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    .pr,
+    .pr * {
+        font-family: 'Proxima Nova', 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    }
+
+    .pr .pr-num {
+        font-family: 'Fraunces', Georgia, serif !important;
+        font-variation-settings: 'SOFT' 100;
+    }
+
+    @keyframes prMarquee {
+        from {
+            transform: translate3d(0, 0, 0);
+        }
+        to {
+            transform: translate3d(-50%, 0, 0);
+        }
+    }
+
+    .pr-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: prMarquee 22s linear infinite;
+        will-change: transform;
+    }
+
+    .pr-logo-track {
+        display: flex;
+        width: max-content;
+        animation: prMarquee 32s linear infinite;
+        will-change: transform;
+    }
+
+    .pr-logo-track-reverse {
+        animation-direction: reverse;
+    }
+
+    .pr-outline-text {
+        color: transparent;
+        -webkit-text-stroke: 1.35px #000000;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .pr-marquee-track,
+        .pr-logo-track {
+            animation: none;
+        }
+    }
+`}</style>
 
             {/* Client-logo marquee above the process section */}
             <div
@@ -177,11 +237,8 @@ export default function Process() {
                 {/* TOP HEADER ROW — Left bold 48px heading, right-aligned 26px subheading */}
                 <div className="grid grid-cols-1 items-baseline gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
                     <div>
-                        <span className="inline-flex items-center gap-2 text-[16px] font-semibold uppercase tracking-[0.12em] text-[#CEFF00]">
-                            <span className="h-2 w-2 rounded-full bg-[#CEFF00]" />
-                            How We Work
-                        </span>
-                        <h2 className="mt-2 text-[36px] font-extrabold leading-[1.08] tracking-[-0.025em] text-white md:text-[48px]">
+                   
+                        <h2 className="mt-2 translate -y-3 text-[36px] font-extrabold leading-[1.08] tracking-[-0.025em] text-white md:text-[48px]">
                             Our process, simplified.
                         </h2>
                     </div>
@@ -213,7 +270,7 @@ export default function Process() {
                                     <span className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md bg-white/10 text-[#CEFF00] sm:inline-flex">
                                         <Icon size={16} strokeWidth={2} />
                                     </span>
-                                    <h3 className="text-[26px] font-bold leading-none tracking-[-0.02em] text-[#CEFF00] md:text-[32px]">
+                                    <h3 className="text-[26px] font-extrabold leading-none tracking-[-0.02em] text-[#CEFF00] md:text-[32px]">
                                         {step.title}
                                     </h3>
                                 </div>
@@ -242,7 +299,7 @@ export default function Process() {
                 </div>
 
                 {/* BOTTOM-LEFT LIME CTA BUTTON (16px) */}
-                <div className="mt-10 sm:mt-11">
+                {/* <div className="mt-10 sm:mt-11">
                     <a
                         href="#work"
                         className="group inline-flex items-center gap-2.5 rounded-[8px] bg-[#CEFF00] px-6 py-3.5 text-[16px] font-bold tracking-[-0.01em] text-[#0A0A0A] transition-colors duration-200 hover:bg-white hover:text-[#0039FF]"
@@ -254,7 +311,7 @@ export default function Process() {
                             className="transition-transform duration-200 group-hover:translate-x-1"
                         />
                     </a>
-                </div>
+                </div> */}
 
                 </div>
             </div>

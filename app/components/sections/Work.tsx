@@ -72,25 +72,30 @@ export default function Work() {
 
     @font-face {
         font-family: 'Proxima Nova';
-        src: url('/fonts/ProximaNova-ExtraBold.ttf') format('truetype');
+        src: url('/fonts/ProximaNova-Extrabld.ttf') format('truetype');
         font-weight: 800;
         font-style: normal;
         font-display: swap;
     }
 
-    .wk,
-    .wk * {
-        font-family: 'Proxima Nova', sans-serif;
-    }
+   .wk,
+.wk * {
+    font-family: 'Proxima Nova', sans-serif;
+}
+
+.wk h2 {
+    font-family: 'Proxima Nova', sans-serif !important;
+    font-weight: 800;
+}
 `}</style>
             <div className="mx-auto max-w-[1536px]">
                 <header className="mb-8 sm:mb-10">
-                    <h2 className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
-                        Work we&apos;re proud of.
-                    </h2>
-                    <p className="mt-2 max-w-[540px] text-[16px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80">
+              <h2 className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
+    Work we&apos;re proud of.
+</h2>
+                    {/* <p className="mt-2 max-w-[540px] text-[16px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80">
                         A curated selection of projects across performance, design and web.
-                    </p>
+                    </p> */}
                 </header>
 
                 <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-7 lg:gap-y-12">
@@ -129,9 +134,9 @@ export default function Work() {
                                     );
                                 })}
 
-                                <h3 className="ml-1 text-[22px] font-bold leading-[1.28] tracking-[-0.02em] text-[#0A0A0A] md:text-[24px]">
-                                    {project.name}
-                                </h3>
+                            <h3 className="font-proxima ml-1 text-[22px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#0A0A0A] md:text-[24px]">
+    {project.name}
+</h3>
                             </div>
                         </article>
                     ))}
