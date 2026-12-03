@@ -124,11 +124,6 @@ const [visibleCount, setVisibleCount] = useState(6);
         });
     }, [caseStudies, activeIndustry, search]);
 const visibleStudies = filteredStudies.slice(0, visibleCount);
-    // hero image cards: only studies that actually have a cover image
-    const heroStudies = useMemo(() => {
-        return caseStudies.filter((s) => Boolean(s?.coverImage)).slice(0, 2);
-    }, [caseStudies]);
-
     return (
         <div className="cs min-h-screen bg-[#FCF5EB] text-[#0A0A0A] antialiased">
             <style>{`
@@ -158,17 +153,16 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 
             {/* HERO SECTION — Dark/Blue visual banner with #CEFF00 headline & wavy bottom edge */}
             <section className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#08122E] pb-20 pt-28 text-white sm:min-h-[440px] sm:pb-24 sm:pt-32">
-                {/* Ambient cover backdrop if available */}
-                {heroStudies[0]?.coverImage && (
-                    <Image
-                        src={heroStudies[0].coverImage}
-                        alt={heroStudies[0].coverImageAlt || heroStudies[0].title}
-                        fill
-                        unoptimized
-                        priority
-                        className="object-cover object-center opacity-35"
-                    />
-                )}
+                <video
+                    src="/videos/case%20heri.mp4"
+                    aria-hidden="true"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    className="absolute inset-0 h-full w-full object-cover object-center opacity-35"
+                />
 
                 {/* Deep royal-blue to dark editorial vignette matching screenshot */}
                 <div
@@ -181,22 +175,9 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                 />
 
                 <div className="relative z-10 mx-auto max-w-[1140px] px-5 text-center sm:px-8">
-                    <div className="mb-4 inline-flex items-center gap-2 rounded-[6px] bg-white/10 px-3 py-1 backdrop-blur-sm">
-                        <Sparkles size={13} className="text-[#CEFF00]" />
-                        <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-white">
-                            Client Success Stories
-                        </span>
-                    </div>
-
                     <h1 className="mx-auto max-w-4xl text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#CEFF00] sm:text-[48px] lg:text-[60px]">
                         Real Growth. Real Stories. Verified Impact.
                     </h1>
-
-                    <p className="mx-auto mt-5 max-w-2xl text-[15px] font-normal leading-relaxed text-white/90 md:text-[16px]">
-                        Explore how Growth Enzyme helps ambitious founders, legacy
-                        enterprises, and healthcare institutions turn brand presence into
-                        sustainable lead pipelines and digital authority.
-                    </p>
                 </div>
 
                 {/* Bottom animated cream wave transitioning into #FCF5EB */}
