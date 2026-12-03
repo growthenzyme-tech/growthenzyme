@@ -6,6 +6,7 @@ import {
     ChartNoAxesCombined,
     ArrowRight,
 } from "lucide-react";
+import Image from "next/image";
 
 const steps = [
     {
@@ -42,6 +43,54 @@ const steps = [
     },
 ];
 
+const clientRows = [
+    [
+        { name: "Tatos Pre-Mix Concrete", logo: "tatos-pre-mix-concrete" },
+        { name: "Beauty and Beautiful", logo: "beauty-and-beautiful" },
+        { name: "Malik Biryani", logo: "malik-biryani" },
+        { name: "Big Toyz", logo: "big-toyz" },
+        { name: "Dream Decor", logo: "dream-decor" },
+        { name: "Decor Land", logo: "decor-land" },
+        { name: "Abdul Khadir Hospital", logo: "abdul-khadir-hospital" },
+        { name: "Client emblem", logo: "client-emblem-blue" },
+        { name: "Madha Travels", logo: "madha-travels" },
+        { name: "Green Trends", logo: "green-trends" },
+        { name: "Podiyan Group", logo: "podiyan-group" },
+        { name: "Rojes Comfortworks", logo: "rojes-comfortworks" },
+        { name: "JClick Solutions", logo: "jclick-solutions" },
+        { name: "AS Construction", logo: "as-construction" },
+        { name: "SH Jewellers", logo: "sh-jewellers" },
+        { name: "Client emblem", logo: "client-emblem-colorful" },
+        { name: "RAK Fashion", logo: "rak-fashion" },
+        { name: "Valli Enterprises", logo: "valli-enterprises" },
+        { name: "JPR Traders", logo: "jpr-traders" },
+        { name: "Juice World", logo: "juice-world" },
+    ],
+    [
+        { name: "Sri Jothi", logo: "sri-jothi" },
+        { name: "M Square", logo: "m-square" },
+        { name: "Construction client", logo: "construction-client" },
+        { name: "Hurry Berries", logo: "hurry-berries" },
+        { name: "Luxelife Interior Studio", logo: "luxelife-interior-studio" },
+        { name: "Hameed Marine", logo: "hameed-marine" },
+        { name: "Pattanam Vaithiyar", logo: "pattanam-vaithiyar" },
+        { name: "Modern Construction", logo: "modern-construction" },
+        { name: "ULF Restaurant", logo: "ulf-restaurant" },
+        { name: "Sun International Tours and Travels", logo: "sun-international-travels" },
+        { name: "Indian Forward Company", logo: "indian-forward-company" },
+        { name: "Old Tea", logo: "old-tea" },
+        { name: "Shantha Realty", logo: "shantha-realty" },
+        { name: "Arkitech Interior", logo: "arkitech-interior" },
+        { name: "New Janatha Footwear", logo: "new-janatha-footwear" },
+        { name: "Tahal India", logo: "tahal-india" },
+        { name: "KRS Bag Works", logo: "krs-bag-works" },
+        { name: "AKS Solutions", logo: "aks-solutions" },
+        { name: "Seven Star Education", logo: "seven-star-education" },
+        { name: "Khan Children Hospital", logo: "khan-children-hospital" },
+        { name: "Client emblem", logo: "client-emblem-black" },
+    ],
+];
+
 export default function Process() {
     const marqueePhrase = "Social-first digital agency";
 
@@ -65,14 +114,61 @@ export default function Process() {
                     animation: prMarquee 22s linear infinite;
                     will-change: transform;
                 }
+                .pr-logo-track {
+                    display: flex;
+                    width: max-content;
+                    animation: prMarquee 32s linear infinite;
+                    will-change: transform;
+                }
+                .pr-logo-track-reverse {
+                    animation-direction: reverse;
+                }
                 .pr-outline-text {
                     color: transparent;
                     -webkit-text-stroke: 1.35px #000000;
                 }
                 @media (prefers-reduced-motion: reduce) {
-                    .pr-marquee-track { animation: none; }
+                    .pr-marquee-track, .pr-logo-track { animation: none; }
                 }
             `}</style>
+
+            {/* Client-logo marquee above the process section */}
+            <div
+                role="region"
+                aria-label="Selected clients"
+                className="w-full overflow-hidden bg-[#0033E6] py-8 sm:py-10"
+            >
+                {clientRows.map((row, rowIndex) => (
+                    <div
+                        key={rowIndex}
+                        className={`pr-logo-track ${rowIndex === 1 ? "pr-logo-track-reverse mt-7 sm:mt-9" : ""}`}
+                    >
+                        {[0, 1].map((duplicate) => (
+                            <div
+                                key={duplicate}
+                                aria-hidden={duplicate === 1}
+                                className="flex shrink-0 items-center gap-5 px-2.5 sm:gap-6 sm:px-3 lg:gap-8 lg:px-4"
+                            >
+                                {row.map((client) => (
+                                    <div
+                                        key={client.logo}
+                                        className="flex h-[92px] w-[128px] shrink-0 items-center justify-center rounded-xl bg-white p-3 sm:h-[102px] sm:w-[144px]"
+                                    >
+                                        <Image
+                                            src={`/images/client-logos/${client.logo}.png`}
+                                            alt={client.name}
+                                            width={144}
+                                            height={102}
+                                            unoptimized
+                                            className="h-full w-full object-contain"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                ))}
+            </div>
 
             {/* BLUE PROCESS BAND */}
             <div className="w-full bg-[#0039FF] px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24">
