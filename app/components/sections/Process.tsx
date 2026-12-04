@@ -99,9 +99,10 @@ export default function Process() {
             id="process"
             className="pr relative w-full overflow-hidden text-white"
         >
-      <style>{`
+<style>{`
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,400;9..144,100,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+    /* Proxima Nova */
     @font-face {
         font-family: 'Proxima Nova';
         src: url('/fonts/ProximaNova-Regular.ttf') format('truetype');
@@ -142,16 +143,48 @@ export default function Process() {
         font-display: swap;
     }
 
+    /* Transformata Sans */
+    @font-face {
+        font-family: 'Transformata Sans';
+        src: url('/fonts/TransformataSans-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    /* Transforma Script */
+    @font-face {
+        font-family: 'Transforma Script';
+        src: url('/fonts/TransformaScript-Medium.ttf') format('truetype');
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+    }
+
+    /* Default font for the Process section */
     .pr,
     .pr * {
         font-family: 'Proxima Nova', 'Plus Jakarta Sans', system-ui, sans-serif !important;
     }
 
+    /* Font utility classes */
+    .pr .font-transformata-sans,
+    .pr .font-transformata-sans * {
+        font-family: 'Transformata Sans', sans-serif !important;
+    }
+
+    .pr .font-transforma-script,
+    .pr .font-transforma-script * {
+        font-family: 'Transforma Script', cursive !important;
+    }
+
+    /* Process step numbers */
     .pr .pr-num {
         font-family: 'Fraunces', Georgia, serif !important;
         font-variation-settings: 'SOFT' 100;
     }
 
+    /* Marquee animation */
     @keyframes prMarquee {
         from {
             transform: translate3d(0, 0, 0);
@@ -179,6 +212,7 @@ export default function Process() {
         animation-direction: reverse;
     }
 
+    /* Outlined marquee text */
     .pr-outline-text {
         color: transparent;
         -webkit-text-stroke: 1.35px #000000;
@@ -298,46 +332,37 @@ export default function Process() {
                     })}
                 </div>
 
-                {/* BOTTOM-LEFT LIME CTA BUTTON (16px) */}
-                {/* <div className="mt-10 sm:mt-11">
-                    <a
-                        href="#work"
-                        className="group inline-flex items-center gap-2.5 rounded-[8px] bg-[#CEFF00] px-6 py-3.5 text-[16px] font-bold tracking-[-0.01em] text-[#0A0A0A] transition-colors duration-200 hover:bg-white hover:text-[#0039FF]"
-                    >
-                        Simple steps. Meaningful growth.
-                        <ArrowRight
-                            size={16}
-                            strokeWidth={2.4}
-                            className="transition-transform duration-200 group-hover:translate-x-1"
-                        />
-                    </a>
-                </div> */}
 
                 </div>
             </div>
 
             {/* LIME ANIMATED MARQUEE BAND BELOW PROCESS */}
-            <div className="w-full overflow-hidden bg-[#CEFF00] py-10 sm:py-12">
-                <div className="pr-marquee-track">
-                    {[0, 1].map((dup) => (
-                        <div
-                            key={dup}
-                            aria-hidden={dup === 1}
-                            className="flex shrink-0 items-center"
-                        >
-                            {Array.from({ length: 4 }).map((_, idx) => (
-                                <span
-                                    key={idx}
-                                    className="pr-outline-text inline-flex items-center whitespace-nowrap text-[34px] font-semibold leading-none tracking-[-0.01em] sm:text-[44px] lg:text-[52px]"
-                                >
-                                    <span>{marqueePhrase}</span>
-                                    <span className="mx-5 sm:mx-7">~</span>
-                                </span>
-                            ))}
-                        </div>
-                    ))}
-                </div>
+      <div className="w-full overflow-hidden bg-[#CEFF00] py-8 sm:py-10">
+    <div className="pr-marquee-track">
+        {[0, 1].map((dup) => (
+            <div
+                key={dup}
+                aria-hidden={dup === 1}
+                className="flex shrink-0 items-center"
+            >
+                {Array.from({ length: 4 }).map((_, idx) => (
+                    <span
+                        key={idx}
+                        className="pr-outline-text inline-flex items-center whitespace-nowrap text-[34px] font-medium leading-none tracking-[-0.01em] sm:text-[44px] lg:text-[84px]"
+                    >
+                        <span className="font-transformata-sans">
+                            {marqueePhrase}
+                        </span>
+
+                        <span className="font-transforma-script mx-5 sm:mx-7">
+                            ~
+                        </span>
+                    </span>
+                ))}
             </div>
+        ))}
+    </div>
+</div>
         </section>
     );
 }

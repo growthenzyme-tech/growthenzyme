@@ -323,7 +323,7 @@ export default function Footer() {
                     }}
                 />
 
-                <h2 className="font-transforma-script text-[44px] font-normal leading-[1.1] tracking-tight text-white">
+                <h2 className="font-transformata-sans text-[44px] font-semibold leading-[1.1] tracking-tight text-white">
                     Ready To Catalyze Your Growth?
                 </h2>
 
