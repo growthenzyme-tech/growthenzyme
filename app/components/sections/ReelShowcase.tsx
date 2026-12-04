@@ -16,6 +16,7 @@ import "./hero-fonts.css";
 const reelSlots = [
   {
     id: "01",
+    slug: "performance-marketing",
     line1: "Performance",
     line2: "Marketing",
     videoSrc: "/videos/meta.mp4",
@@ -26,6 +27,7 @@ const reelSlots = [
   },
   {
     id: "02",
+    slug: "business-automation",
     line1: "Business",
     line2: "Automation",
     videoSrc: "/videos/business.mp4",
@@ -36,6 +38,7 @@ const reelSlots = [
   },
   {
     id: "03",
+    slug: "design-creatives",
     line1: "Design",
     line2: "Creatives",
     videoSrc: "/videos/design.mp4",
@@ -46,6 +49,7 @@ const reelSlots = [
   },
   {
     id: "04",
+    slug: "search-engine-optimisation",
     line1: "Search Engine",
     line2: "Optimisation",
     videoSrc: "/videos/seo.mp4",
@@ -56,6 +60,7 @@ const reelSlots = [
   },
   {
     id: "05",
+    slug: "web-design-development",
     line1: "Web Design &",
     line2: "Development",
     videoSrc: "/videos/web.mp4",
@@ -66,6 +71,7 @@ const reelSlots = [
   },
   {
     id: "06",
+    slug: "video-production-editing",
     line1: "Video Production",
     line2: "& Editing",
     videoSrc: "/videos/edit.mp4",
@@ -129,6 +135,32 @@ export default function ReelShowcase() {
     };
   }, [syncScrollState]);
 
+  useEffect(() => {
+    const syncFlippedCardToHash = () => {
+      const prefix = "#service-";
+      const slug = window.location.hash.startsWith(prefix)
+        ? window.location.hash.slice(prefix.length)
+        : "";
+      const selectedSlot = reelSlots.find((item) => item.slug === slug);
+      setTappedId(selectedSlot?.id ?? null);
+    };
+
+    const handleServiceReelSelect = (event: Event) => {
+      if (!(event instanceof CustomEvent) || typeof event.detail !== "string") return;
+      const selectedSlot = reelSlots.find((item) => item.slug === event.detail);
+      if (selectedSlot) setTappedId(selectedSlot.id);
+    };
+
+    syncFlippedCardToHash();
+    window.addEventListener("hashchange", syncFlippedCardToHash);
+    window.addEventListener("service-reel-select", handleServiceReelSelect);
+
+    return () => {
+      window.removeEventListener("hashchange", syncFlippedCardToHash);
+      window.removeEventListener("service-reel-select", handleServiceReelSelect);
+    };
+  }, []);
+
   const scrollByCard = (direction: -1 | 1) => {
     const el = trackRef.current;
     if (!el) return;
@@ -156,6 +188,7 @@ export default function ReelShowcase() {
             return (
               <article
                 key={item.id}
+                id={`service-${item.slug}`}
                 tabIndex={0}
                 aria-label={`${item.line1} ${item.line2} — flip card for details`}
                 onPointerDown={(e) => {
@@ -183,7 +216,7 @@ export default function ReelShowcase() {
                     setTappedId((prev) => (prev === item.id ? null : item.id));
                   }
                 }}
-                className="group h-[452px] w-[245px] shrink-0 snap-start cursor-pointer select-none outline-none [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
+                className="group h-[452px] w-[245px] shrink-0 snap-start scroll-mt-[108px] cursor-pointer select-none outline-none [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
               >
                 <div
                   className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isFlipped
@@ -237,10 +270,10 @@ export default function ReelShowcase() {
         </div>
 
         {/* Bottom bar matching reference: Our Work pill + progress bar + circular prev/next arrows */}
-        <div className="mt-5 flex items-center gap-5 px-5 sm:mt-6 sm:gap-8 sm:px-8 lg:px-12">
+        <div className="mt-5 flex items-center gap-2 px-5 sm:mt-6 sm:gap-8 sm:px-8 lg:px-12">
           <a
             href="#work"
-            className="hero-ref-sans inline-flex h-[52px] shrink-0 items-center gap-3 rounded-[10px] bg-[#CEFF00] px-6 text-[16px] font-extrabold tracking-tight text-[#151010] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#d8ff33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151010] sm:h-[58px] sm:px-7 sm:text-[18px]"
+            className="hero-ref-sans inline-flex h-11 shrink-0 items-center gap-2 rounded-[10px] bg-[#CEFF00] px-4 text-[14px] font-extrabold tracking-tight text-[#151010] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#d8ff33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151010] sm:h-[58px] sm:gap-3 sm:px-7 sm:text-[18px]"
           >
             <span>Our Work</span>
             <ArrowRight className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
@@ -259,13 +292,13 @@ export default function ReelShowcase() {
             />
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => scrollByCard(-1)}
               disabled={!canPrev}
               aria-label="Previous service reels"
-              className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
             >
               <ArrowLeft className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -274,7 +307,7 @@ export default function ReelShowcase() {
               onClick={() => scrollByCard(1)}
               disabled={!canNext}
               aria-label="Next service reels"
-              className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
             >
               <ArrowRight className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
             </button>

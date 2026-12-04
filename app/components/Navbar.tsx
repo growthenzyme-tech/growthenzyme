@@ -164,7 +164,7 @@ export default function Navbar() {
               : "border-b border-[#29382F]/10 bg-white text-[#29382F] shadow-[0_3px_15px_rgba(41,56,47,0.05)]"
             }`}
         >
-          <nav className="mx-auto flex h-[96px] sm:h-[108px] pt-3 sm:pt-4 max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
+          <nav className="mx-auto flex h-[96px] sm:h-[108px] pt-3 sm:pt-4 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-14">
             {/* Match the dark-bordered light-blue logo pill on inner pages and below the home hero. */}
             <Link
               href="/"

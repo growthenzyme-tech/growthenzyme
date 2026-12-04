@@ -45,7 +45,7 @@ export default function WhyGrowthEnzyme() {
             </h2>
 
             {/* Comic callout speech bubble matching reference scale with clear separation from surrounding text */}
-            <div className="relative z-20 mt-10 mb-2 ml-4 sm:ml-14 sm:mt-12 sm:mb-3 lg:ml-24 lg:mt-14 lg:mb-4">
+            <div className="relative z-20 mt-10 mb-2 ml-2 sm:ml-14 sm:mt-12 sm:mb-3 lg:ml-24 lg:mt-14 lg:mb-4">
               {/* Top-right starburst spark lines */}
               <svg
                 aria-hidden="true"

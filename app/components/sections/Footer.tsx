@@ -14,12 +14,12 @@ const SECTION_ABOVE = "#FCF5EB"; // White background on top wave
 const LINE = "#AED9E9";
 
 const services = [
-    { id: "01", name: "Performance Marketing", href: "/#services" },
-    { id: "02", name: "SEO", href: "/#services" },
-    { id: "03", name: "Web Design", href: "/#services" },
-    { id: "04", name: "Automation", href: "/#services" },
-    { id: "05", name: "Creatives", href: "/#services" },
-    { id: "06", name: "Video", href: "/#services" },
+    { id: "01", name: "Performance Marketing", slug: "performance-marketing" },
+    { id: "02", name: "SEO", slug: "search-engine-optimisation" },
+    { id: "03", name: "Web Design", slug: "web-design-development" },
+    { id: "04", name: "Automation", slug: "business-automation" },
+    { id: "05", name: "Creatives", slug: "design-creatives" },
+    { id: "06", name: "Video", slug: "video-production-editing" },
 ];
 
 const socials = [
@@ -323,12 +323,12 @@ export default function Footer() {
                     }}
                 />
 
-                <h2 className="font-transformata-sans text-[44px] font-semibold leading-[1.1] tracking-tight text-white">
+                <h2 className="font-transformata-sans text-[clamp(2rem,8.5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight text-white">
                     Ready To Catalyze Your Growth?
                 </h2>
 
                 <p
-                    className="text-[48px] font-extrabold leading-[1.1] tracking-tight"
+                    className="text-[clamp(2rem,9.5vw,3rem)] font-extrabold leading-[1.1] tracking-tight"
                     style={{ color: LIME }}
                 >
                     We Got You!
@@ -399,7 +399,14 @@ export default function Footer() {
                                 {services.map((service) => (
                                     <li key={service.id}>
                                         <Link
-                                            href={service.href}
+                                            href={`/#service-${service.slug}`}
+                                            onClick={() => {
+                                                window.dispatchEvent(
+                                                    new CustomEvent("service-reel-select", {
+                                                        detail: service.slug,
+                                                    })
+                                                );
+                                            }}
                                             className="group flex items-center gap-2.5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[16px]"
                                         >
                                             <Chevron />
