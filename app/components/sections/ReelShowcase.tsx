@@ -173,7 +173,7 @@ export default function ReelShowcase() {
     <section
       id="services"
       aria-label="Featured Social Reels"
-      className="relative w-full bg-[#9DD8FE] pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-4"
+      className="relative w-full bg-surface-cyan pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-4"
     >
       <style>{`
         @keyframes serviceDiamondBlink {
@@ -244,7 +244,7 @@ export default function ReelShowcase() {
                     setTappedId((prev) => (prev === item.id ? null : item.id));
                   }
                 }}
-                className="group relative h-[452px] w-[245px] shrink-0 snap-start scroll-mt-[108px] cursor-pointer select-none outline-none [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
+                className="group relative h-[452px] w-[245px] shrink-0 snap-start scroll-mt-[108px] cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-cyan [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
               >
                 {item.slug === "web-design-development" && (
                   <svg
@@ -254,8 +254,8 @@ export default function ReelShowcase() {
                   >
                     <path
                       d="M50 4 C57 30 68 39 96 50 C68 61 57 70 50 96 C43 70 32 61 4 50 C32 39 43 30 50 4 Z"
-                      fill="#CEFF00"
-                      stroke="#151010"
+                      fill="var(--brand-lime)"
+                      stroke="var(--text)"
                       strokeWidth="4"
                       strokeLinejoin="round"
                     />
@@ -268,8 +268,8 @@ export default function ReelShowcase() {
                     }`}
                 >
                   {/* FRONT FACE — Video + Bold 2-line white label bar */}
-                  <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[16px] bg-white shadow-[0_14px_34px_rgba(12,24,105,0.08)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)]">
-                    <div className="relative h-[374px] w-full overflow-hidden bg-[#0E1E4A] sm:h-[396px] lg:h-[422px]">
+                  <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[16px] bg-surface-white shadow-[0_14px_34px_rgba(12,24,105,0.08)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)]">
+                    <div className="relative h-[374px] w-full overflow-hidden bg-surface-dark sm:h-[396px] lg:h-[422px]">
                       <video
                         src={item.videoSrc}
                         aria-label={item.title}
@@ -282,8 +282,8 @@ export default function ReelShowcase() {
                       />
                     </div>
 
-                    <div className="flex min-h-[74px] flex-1 items-center justify-center bg-white px-4 py-3 text-center">
-                      <span className="hero-ref-sans block text-[17px] font-extrabold leading-[1.2] tracking-tight text-[#151010] sm:text-[19px]">
+                    <div className="flex min-h-[74px] flex-1 items-center justify-center bg-surface-white px-4 py-3 text-center">
+                      <span className="hero-ref-sans block text-[17px] font-extrabold leading-[1.2] tracking-tight text-text sm:text-[19px]">
                         <span className="block">{item.line1}</span>
                         <span className="block">{item.line2}</span>
                       </span>
@@ -291,18 +291,18 @@ export default function ReelShowcase() {
                   </div>
 
                   {/* BACK FACE — Clean white detail card without arrow button */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 overflow-hidden rounded-[16px] bg-white px-6 py-8 text-center shadow-[0_18px_40px_rgba(12,24,105,0.14)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] sm:px-7 sm:py-9">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 overflow-hidden rounded-[16px] bg-surface-white px-6 py-8 text-center shadow-[0_18px_40px_rgba(12,24,105,0.14)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(180deg)] sm:px-7 sm:py-9">
                     <div className="flex flex-col items-center">
-                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0039FF]/10 text-[#0039FF]">
+                      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-brand-indigo/10 text-brand-indigo">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <h3 className="hero-ref-sans text-[19px] font-extrabold leading-[1.15] tracking-tight text-[#0039FF] sm:text-[21px]">
+                      <h3 className="hero-ref-sans text-[19px] font-extrabold leading-[1.15] tracking-tight text-brand-indigo sm:text-[21px]">
                         <span className="block">{item.line1}</span>
                         <span className="block">{item.line2}</span>
                       </h3>
                     </div>
 
-                    <p className="hero-ref-sans max-w-[23ch] text-[15px] font-semibold leading-[1.55] text-[#151010] sm:text-[15.5px]">
+                    <p className="hero-ref-sans max-w-[23ch] text-[15px] font-semibold leading-[1.55] text-text sm:text-[15.5px]">
                       {item.description}
                     </p>
                   </div>
@@ -316,7 +316,7 @@ export default function ReelShowcase() {
         <div className="mt-5 flex items-center gap-2 px-5 sm:mt-6 sm:gap-8 sm:px-8 lg:px-12">
           <a
             href="#work"
-            className="hero-ref-sans inline-flex h-11 shrink-0 items-center gap-2 rounded-[10px] bg-[#CEFF00] px-4 text-[14px] font-extrabold tracking-tight text-[#151010] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#d8ff33] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#151010] sm:h-[58px] sm:gap-3 sm:px-7 sm:text-[18px]"
+            className="hero-ref-sans inline-flex h-11 shrink-0 items-center gap-2 rounded-[10px] bg-brand-lime px-4 text-[14px] font-extrabold tracking-tight text-text shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:h-[58px] sm:gap-3 sm:px-7 sm:text-[18px]"
           >
             <span>Our Work</span>
             <ArrowRight className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2.4} aria-hidden="true" />
@@ -324,10 +324,10 @@ export default function ReelShowcase() {
 
           <div
             aria-hidden="true"
-            className="relative h-[1.5px] flex-1 rounded-full bg-[#151010]/15"
+            className="relative h-[1.5px] flex-1 rounded-full bg-progress-track"
           >
             <div
-              className="absolute -top-[1px] h-[3.5px] rounded-full bg-[#0039FF] transition-[left] duration-200 ease-out"
+              className="absolute -top-[1px] h-[3.5px] rounded-full bg-brand-blue transition-[left] duration-200 ease-out"
               style={{
                 width: "26%",
                 left: `${scrollProgress * 74}%`,
@@ -341,7 +341,7 @@ export default function ReelShowcase() {
               onClick={() => scrollByCard(-1)}
               disabled={!canPrev}
               aria-label="Previous service reels"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-brand-indigo bg-surface-cyan-light text-brand-indigo transition-all duration-200 hover:bg-brand-indigo hover:text-on-blue focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-cyan disabled:pointer-events-none disabled:border-disabled disabled:bg-disabled disabled:text-text-muted disabled:opacity-100 sm:h-[58px] sm:w-[58px]"
             >
               <ArrowLeft className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
             </button>
@@ -350,7 +350,7 @@ export default function ReelShowcase() {
               onClick={() => scrollByCard(1)}
               disabled={!canNext}
               aria-label="Next service reels"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#0039FF]/80 bg-[#9FD9FB]/40 text-[#0039FF] transition-all duration-200 hover:bg-[#0039FF] hover:text-white disabled:pointer-events-none disabled:opacity-45 sm:h-[58px] sm:w-[58px]"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-brand-indigo bg-surface-cyan-light text-brand-indigo transition-all duration-200 hover:bg-brand-indigo hover:text-on-blue focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-surface-cyan disabled:pointer-events-none disabled:border-disabled disabled:bg-disabled disabled:text-text-muted disabled:opacity-100 sm:h-[58px] sm:w-[58px]"
             >
               <ArrowRight className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} aria-hidden="true" />
             </button>

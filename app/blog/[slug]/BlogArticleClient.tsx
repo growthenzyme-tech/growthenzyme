@@ -264,10 +264,10 @@ const [commentsLoading, setCommentsLoading] = useState(false);
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-white pt-24">
+      <main className="flex min-h-screen items-center justify-center bg-surface-neutral pt-24">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#173D32] border-t-transparent" />
-          <p className="text-sm text-gray-500 font-medium">Loading article...</p>
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-surface-cyan border-t-brand-blue" />
+          <p className="text-sm font-medium text-text-muted">Loading article...</p>
         </div>
       </main>
     );
@@ -275,16 +275,16 @@ const [commentsLoading, setCommentsLoading] = useState(false);
 
   if (error || !blog) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 pt-24 text-center">
-        <h1 className="font-serif text-4xl font-bold text-[#171717]">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-surface-neutral px-6 pt-24 text-center">
+        <h1 className="font-serif text-4xl font-bold text-brand-indigo">
           Article not found
         </h1>
-        <p className="mt-4 max-w-md text-sm text-gray-500">
+        <p className="mt-4 max-w-md text-sm text-text-muted">
           {error || "This article may have been removed or is currently being edited."}
         </p>
         <Link
           href="/blog"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#173D32] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#D78359]"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-brand-blue px-6 py-2.5 text-sm font-semibold text-on-blue transition hover:bg-brand-indigo active:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           <ArrowLeft size={16} />
           Explore More Articles
@@ -337,34 +337,34 @@ const sanitizedContent = DOMPurify.sanitize(
   }
 );
   return (
-    <div className="min-h-screen bg-white text-[#171717] flex flex-col justify-between">
+    <div className="min-h-screen bg-surface-neutral text-text flex flex-col justify-between">
       <div>
 
         {/* ========================================================= */}
-        {/* DARK NAVY/FOREST HERO SECTION (Top Half)                  */}
+        {/* ROYAL BLUE HERO SECTION (Top Half)                        */}
         {/* ========================================================= */}
-        <header className="relative bg-[#173D32] pt-32 pb-36 sm:pt-36 sm:pb-44 lg:pt-40 lg:pb-52 px-5 sm:px-8 text-white">
+        <header className="relative bg-brand-blue pt-32 pb-36 sm:pt-36 sm:pb-44 lg:pt-40 lg:pb-52 px-5 sm:px-8 text-on-blue">
           {/* Subtle soft gradient light */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent opacity-40"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface-white/10 via-transparent to-transparent opacity-40"
           />
 
           <div className="relative mx-auto max-w-4xl text-center">
             {/* Small centered category & date */}
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#D78359]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-surface-cyan-light">
               <span>{categoryName}</span>
-              <span className="text-white/40">•</span>
+              <span className="text-on-blue/60">•</span>
               <span>{publishedDateDisplay}</span>
             </div>
 
             {/* Big Centered Headline (White) */}
-            <h1 className="mt-4 font-heading text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-white leading-[1.14]">
+            <h1 className="mt-4 font-heading text-3xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-on-blue leading-[1.14]">
               {blog.title}
             </h1>
 
             {/* Author Byline */}
-            <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-white/70">
+            <p className="mt-4 text-xs sm:text-sm font-medium tracking-wide text-on-blue/80">
               By {authorDisplay}
             </p>
           </div>
@@ -378,7 +378,7 @@ const sanitizedContent = DOMPurify.sanitize(
               href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-all hover:bg-[#1877F2] hover:text-white hover:scale-110 shadow-sm backdrop-blur-sm"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-white/10 text-on-blue/80 transition-all hover:bg-brand-lime hover:text-text hover:scale-110 shadow-sm backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
               aria-label="Share on Facebook"
             >
               <FacebookIcon size={14} />
@@ -388,7 +388,7 @@ const sanitizedContent = DOMPurify.sanitize(
               href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blog.title || "")}&url=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-all hover:bg-black hover:text-white hover:scale-110 shadow-sm backdrop-blur-sm"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-white/10 text-on-blue/80 transition-all hover:bg-brand-lime hover:text-text hover:scale-110 shadow-sm backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
               aria-label="Share on X (Twitter)"
             >
               <TwitterIcon size={14} />
@@ -398,7 +398,7 @@ const sanitizedContent = DOMPurify.sanitize(
               href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(typeof window !== "undefined" ? window.location.href : "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-all hover:bg-[#0A66C2] hover:text-white hover:scale-110 shadow-sm backdrop-blur-sm"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-white/10 text-on-blue/80 transition-all hover:bg-brand-lime hover:text-text hover:scale-110 shadow-sm backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
               aria-label="Share on LinkedIn"
             >
               <LinkedinIcon size={14} />
@@ -406,10 +406,10 @@ const sanitizedContent = DOMPurify.sanitize(
 
             <button
               onClick={handleCopyLink}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-all hover:bg-[#D78359] hover:text-white hover:scale-110 shadow-sm backdrop-blur-sm"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-white/10 text-on-blue/80 transition-all hover:bg-brand-green hover:text-on-blue hover:scale-110 shadow-sm backdrop-blur-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
               aria-label="Copy Link"
             >
-              {copied ? <Check size={14} className="text-[#D78359]" /> : <Link2 size={14} />}
+              {copied ? <Check size={14} className="text-surface-cyan-light" /> : <Link2 size={14} />}
             </button>
           </aside>
         </header>
@@ -418,7 +418,7 @@ const sanitizedContent = DOMPurify.sanitize(
         {/* OVERLAPPING HERO IMAGE (Straddles Dark Top & White Bottom) */}
         {/* ========================================================= */}
         <section aria-label="Featured Image" className="relative -mt-24 sm:-mt-32 lg:-mt-40 mx-auto max-w-5xl px-5 sm:px-8 z-10">
-          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-xl shadow-[0_25px_60px_rgba(23,61,50,0.22)] bg-[#E8EEE5] border border-white/20">
+          <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-xl shadow-brand bg-surface-cyan-light border border-surface-white/20">
             {coverImage ? (
               <img
                 src={coverImage}
@@ -438,7 +438,7 @@ const sanitizedContent = DOMPurify.sanitize(
         {/* ========================================================= */}
         {/* ARTICLE CONTENT ON CLEAN WHITE BACKGROUND                 */}
         {/* ========================================================= */}
-        <main className="bg-white pt-10 sm:pt-14 pb-20">
+        <main className="bg-surface-white pt-10 sm:pt-14 pb-20">
           <div className="mx-auto max-w-5xl px-5 sm:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14">
 
@@ -447,7 +447,7 @@ const sanitizedContent = DOMPurify.sanitize(
 
                 {/* Lead Excerpt Paragraph */}
                 {blog.excerpt && (
-                  <p className="text-lg sm:text-xl font-serif italic text-gray-700 leading-relaxed pb-6 border-b border-gray-100">
+                  <p className="text-lg sm:text-xl font-serif italic text-text-muted leading-relaxed pb-6 border-b border-border">
                     {blog.excerpt}
                   </p>
                 )}
@@ -462,15 +462,15 @@ const sanitizedContent = DOMPurify.sanitize(
 />
 
                 {/* LIKE & ACTION BAR */}
-                <div className="mt-10 pt-6 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-10 pt-6 border-t border-border flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleLike}
                       className={`inline-flex items-center gap-2 rounded px-3.5 py-1.5 text-xs font-bold transition ${
                         hasLiked
-                          ? "bg-[#173D32] text-white"
-                          : "bg-blue-600 text-white hover:bg-blue-700"
-                      }`}
+                          ? "bg-brand-indigo text-on-blue"
+                          : "bg-brand-blue text-on-blue hover:bg-brand-indigo"
+                      } active:bg-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus`}
                     >
                       <ThumbsUp size={13} />
                       <span>{hasLiked ? "Liked" : "Like"}</span>
@@ -478,7 +478,7 @@ const sanitizedContent = DOMPurify.sanitize(
 
                    <button
   onClick={handleCopyLink}
-  className="inline-flex items-center gap-1.5 rounded border border-gray-300 bg-white px-3 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition"
+  className="inline-flex items-center gap-1.5 rounded border border-control-border bg-surface-white px-3 py-1.5 text-xs font-semibold text-text hover:bg-surface-cyan-light transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 >
   <span>Share</span>
 </button>
@@ -487,7 +487,7 @@ const sanitizedContent = DOMPurify.sanitize(
                   <div className="flex items-center gap-2">
                     <button
                       onClick={handleCopyLink}
-                      className="inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-[#C26233] transition"
+                      className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-brand-indigo transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     >
                       <span>{copied ? "Link Copied!" : "Share Link"}</span>
                     </button>
@@ -497,39 +497,39 @@ const sanitizedContent = DOMPurify.sanitize(
 
 
 {/* COMMENTS SECTION */}
-<section className="mt-16 border-t border-[#E8EEE5] pt-12">
+<section className="mt-16 border-t border-border pt-12">
 
   {/* SECTION HEADING */}
   <div className="mb-8">
-    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#829181]">
+    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-indigo">
       Community Discussion
     </p>
 
     <h3
-      className="mt-2 text-3xl sm:text-4xl text-[#29382F]"
+      className="mt-2 text-3xl sm:text-4xl text-brand-indigo"
       style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
     >
       Join the conversation.
     </h3>
 
-    <p className="mt-2 text-sm text-[#747D73]">
+    <p className="mt-2 text-sm text-text-muted">
       Share your thoughts and connect with our community.
     </p>
   </div>
 
   {/* COMMENT FORM */}
-  <div className="rounded-2xl border border-[#E4E9E0] bg-[#F7F8F4] p-5 sm:p-7">
+  <div className="rounded-2xl border border-border bg-surface-neutral p-5 sm:p-7">
 
     <div className="flex items-center gap-3 mb-5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#29382F] text-white">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-blue text-on-blue">
         <User size={18} />
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-[#29382F]">
+        <h4 className="text-sm font-semibold text-text">
           Write a Comment
         </h4>
-        <p className="text-xs text-[#829181]">
+        <p className="text-xs text-text-muted">
           Your feedback matters to us.
         </p>
       </div>
@@ -539,12 +539,12 @@ const sanitizedContent = DOMPurify.sanitize(
       <button
         type="button"
         onClick={() => setCommentOpen(true)}
-        className="w-full rounded-xl border border-[#DDE4D9] bg-white px-5 py-5 text-left text-sm text-[#92998F] transition hover:border-[#829181]"
+        className="w-full rounded-xl border border-control-border bg-surface-white px-5 py-5 text-left text-sm text-text-muted transition hover:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
       >
         Share your thoughts about this article...
       </button>
     ) : commentSubmitted ? (
-      <div className="rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+      <div className="rounded-xl border border-success bg-surface-green p-4 text-sm text-success">
         <div className="flex items-center gap-2">
           <Check size={17} />
           Thank you! Your comment has been submitted for review.
@@ -562,7 +562,7 @@ const sanitizedContent = DOMPurify.sanitize(
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           placeholder="Write your comment here..."
-          className="w-full resize-y rounded-xl border border-[#E1E6DD] bg-white p-4 text-sm text-[#29382F] placeholder:text-[#A1A99F] outline-none transition focus:border-[#829181] focus:ring-2 focus:ring-[#829181]/10"
+          className="w-full resize-y rounded-xl border border-control-border bg-surface-white p-4 text-sm text-text placeholder:text-text-muted outline-none transition focus:border-focus focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-surface-neutral"
         />
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -572,7 +572,7 @@ const sanitizedContent = DOMPurify.sanitize(
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
             placeholder="Your name"
-            className="rounded-xl border border-[#E1E6DD] bg-white px-4 py-3 text-sm text-[#29382F] placeholder:text-[#A1A99F] outline-none focus:border-[#829181]"
+            className="rounded-xl border border-control-border bg-surface-white px-4 py-3 text-sm text-text placeholder:text-text-muted outline-none transition focus:border-focus focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-surface-neutral"
           />
 
           <input
@@ -581,18 +581,18 @@ const sanitizedContent = DOMPurify.sanitize(
             value={authorEmail}
             onChange={(e) => setAuthorEmail(e.target.value)}
             placeholder="Your email address"
-            className="rounded-xl border border-[#E1E6DD] bg-white px-4 py-3 text-sm text-[#29382F] placeholder:text-[#A1A99F] outline-none focus:border-[#829181]"
+            className="rounded-xl border border-control-border bg-surface-white px-4 py-3 text-sm text-text placeholder:text-text-muted outline-none transition focus:border-focus focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-surface-neutral"
           />
         </div>
 
         {commentError && (
-          <p className="text-xs text-red-600">
+          <p className="text-xs text-error">
             {commentError}
           </p>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-xs text-[#92998F]">
+          <p className="text-xs text-text-muted">
             Your comment will appear after approval.
           </p>
 
@@ -603,7 +603,7 @@ const sanitizedContent = DOMPurify.sanitize(
                 setCommentOpen(false);
                 setCommentError("");
               }}
-              className="text-xs font-medium text-[#747D73] hover:text-[#29382F]"
+              className="text-xs font-medium text-text-muted hover:text-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               Cancel
             </button>
@@ -611,7 +611,7 @@ const sanitizedContent = DOMPurify.sanitize(
             <button
               type="submit"
               disabled={commentSubmitting}
-              className="inline-flex items-center gap-2 rounded-full bg-[#29382F] px-6 py-3 text-xs font-semibold text-white transition hover:bg-[#405C48] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-lime px-6 py-3 text-xs font-semibold text-text transition hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-disabled disabled:text-text-muted disabled:opacity-100"
             >
               {commentSubmitting ? "Submitting..." : "Post Comment"}
               <ArrowRight size={14} />
@@ -625,40 +625,40 @@ const sanitizedContent = DOMPurify.sanitize(
   {/* APPROVED COMMENTS */}
   <div className="mt-12">
 
-    <div className="mb-6 flex items-center justify-between border-b border-[#E8EEE5] pb-4">
+    <div className="mb-6 flex items-center justify-between border-b border-border pb-4">
       <div>
         <h4
-          className="text-2xl text-[#29382F]"
+          className="text-2xl text-brand-indigo"
           style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
         >
           Comments & Discussion
         </h4>
 
-        <p className="mt-1 text-xs text-[#92998F]">
+        <p className="mt-1 text-xs text-text-muted">
           Thoughts shared by our readers
         </p>
       </div>
 
-      <span className="rounded-full bg-[#EEF3EA] px-3 py-1.5 text-xs font-semibold text-[#405C48]">
+      <span className="rounded-full bg-surface-cyan-light px-3 py-1.5 text-xs font-semibold text-brand-indigo">
         {approvedComments.length} Comments
       </span>
     </div>
 
     {commentsLoading ? (
-      <p className="py-8 text-center text-sm text-[#829181]">
+      <p className="py-8 text-center text-sm text-text-muted">
         Loading comments...
       </p>
     ) : approvedComments.length === 0 ? (
-      <div className="rounded-xl border border-dashed border-[#DDE4D9] bg-[#FAFBF9] px-5 py-12 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EEF3EA]">
-          <User size={20} className="text-[#657365]" />
+      <div className="rounded-xl border border-dashed border-border bg-surface-neutral px-5 py-12 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-cyan-light">
+          <User size={20} className="text-brand-indigo" />
         </div>
 
-        <p className="mt-4 text-base font-semibold text-[#29382F]">
+        <p className="mt-4 text-base font-semibold text-text">
           No comments yet
         </p>
 
-        <p className="mt-2 text-sm text-[#92998F]">
+        <p className="mt-2 text-sm text-text-muted">
           Be the first to share your thoughts!
         </p>
       </div>
@@ -667,22 +667,22 @@ const sanitizedContent = DOMPurify.sanitize(
         {approvedComments.map((item) => (
           <div
             key={item.id}
-            className="group rounded-xl border border-[#E8EEE5] bg-white p-5 transition hover:border-[#C8D5C3] hover:bg-[#FAFBF9]"
+            className="group rounded-xl border border-border bg-surface-white p-5 transition hover:border-brand-blue hover:bg-surface-neutral"
           >
             <div className="flex items-start gap-4">
 
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E8EEE5] text-sm font-semibold text-[#405C48]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-cyan-light text-sm font-semibold text-brand-indigo">
                 {item.authorName.charAt(0).toUpperCase()}
               </div>
 
               <div className="min-w-0 flex-1">
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-sm font-semibold text-[#29382F]">
+                  <p className="text-sm font-semibold text-text">
                     {item.authorName}
                   </p>
 
-                  <span className="text-[11px] text-[#92998F]">
+                  <span className="text-[11px] text-text-muted">
                     {item.createdAt?.toDate
                       ? item.createdAt.toDate().toLocaleDateString("en-IN", {
                           day: "numeric",
@@ -693,7 +693,7 @@ const sanitizedContent = DOMPurify.sanitize(
                   </span>
                 </div>
 
-                <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-[#657365]">
+                <p className="mt-3 whitespace-pre-wrap text-sm leading-7 text-text-muted">
                   {item.comment}
                 </p>
 
@@ -709,10 +709,10 @@ const sanitizedContent = DOMPurify.sanitize(
 
 
                 {/* POST NAVIGATION & EXPLORE MORE */}
-                <div className="mt-12 pt-8 border-t border-gray-200 flex flex-wrap items-center justify-between gap-4">
+                <div className="mt-12 pt-8 border-t border-border flex flex-wrap items-center justify-between gap-4">
                   <Link
                     href="/blog"
-                    className="group inline-flex items-center gap-2 text-sm font-semibold text-[#173D32] hover:text-[#C26233] transition-colors"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-brand-indigo hover:text-brand-blue transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
                     Explore More Articles
@@ -722,7 +722,7 @@ const sanitizedContent = DOMPurify.sanitize(
                     {prevBlog && (
                       <Link
                         href={`/blog/${prevBlog.slug}`}
-                        className="rounded border border-gray-200 px-3.5 py-1.5 text-xs font-medium text-gray-700 hover:border-[#173D32] hover:text-[#173D32] transition"
+                        className="rounded border border-control-border px-3.5 py-1.5 text-xs font-medium text-text-muted hover:border-brand-indigo hover:text-brand-indigo transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
                         ← Previous Article
                       </Link>
@@ -730,7 +730,7 @@ const sanitizedContent = DOMPurify.sanitize(
                     {nextBlog && (
                       <Link
                         href={`/blog/${nextBlog.slug}`}
-                        className="rounded border border-gray-200 px-3.5 py-1.5 text-xs font-medium text-gray-700 hover:border-[#173D32] hover:text-[#173D32] transition"
+                        className="rounded border border-control-border px-3.5 py-1.5 text-xs font-medium text-text-muted hover:border-brand-indigo hover:text-brand-indigo transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
                         Next Article →
                       </Link>
@@ -744,8 +744,8 @@ const sanitizedContent = DOMPurify.sanitize(
               <aside className="lg:col-span-4 flex flex-col gap-8">
 
                 {/* PROMO CARD */}
-                <div className="rounded-xl bg-gradient-to-br from-[#D78359] via-[#C26233] to-[#B55224] p-6 text-white shadow-md">
-                  <span className="inline-block rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-sm">
+                <div className="rounded-xl p-6 text-on-blue shadow-md" style={{ background: "var(--gradient-blue)" }}>
+                  <span className="inline-block rounded-full bg-surface-white/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-on-blue backdrop-blur-sm">
                     Engineered for Growth
                   </span>
 
@@ -753,13 +753,13 @@ const sanitizedContent = DOMPurify.sanitize(
                     Experience measurable scale with GrowthEnzyme.
                   </h4>
 
-                  <p className="mt-2.5 text-xs leading-relaxed text-white/90">
+                  <p className="mt-2.5 text-xs leading-relaxed text-on-blue/90">
                     Full-service performance marketing, web development, SEO, and business automation built to turn attention into revenue.
                   </p>
 
                   <Link
                     href="/#contact"
-                    className="mt-5 inline-flex items-center gap-2 rounded bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#C26233] transition hover:bg-[#173D32] hover:text-white"
+                    className="mt-5 inline-flex items-center gap-2 rounded bg-brand-lime px-4 py-2 text-xs font-bold uppercase tracking-wider text-text transition hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                   >
                     <span>Start a project</span>
                     <ArrowRight size={14} />
@@ -767,12 +767,12 @@ const sanitizedContent = DOMPurify.sanitize(
                 </div>
 
                 {/* TOP STORIES WIDGET */}
-                <div className="rounded-xl border border-gray-100 bg-[#FAFBF9] p-6 shadow-sm">
-                  <h4 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#171717] pb-2.5 border-b-2 border-[#171717]">
+                <div className="rounded-xl border border-border bg-surface-neutral p-6 shadow-sm">
+                  <h4 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-brand-indigo pb-2.5 border-b-2 border-brand-blue">
                     TOP STORIES
                   </h4>
 
-                  <div className="mt-4 flex flex-col divide-y divide-gray-100">
+                  <div className="mt-4 flex flex-col divide-y divide-border">
                     {topPostsList.map((item: any, index) => {
                       const postImage =
                         item.coverImage ||
@@ -794,10 +794,10 @@ const sanitizedContent = DOMPurify.sanitize(
                         <Link
                           key={item.id}
                           href={`/blog/${item.slug || "article"}`}
-                          className="group flex items-start gap-3.5 py-3.5 transition"
+                          className="group flex items-start gap-3.5 py-3.5 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                         >
                           {/* Thumbnail Image */}
-                          <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-lg bg-gray-100 shadow-sm">
+                          <div className="relative h-16 w-16 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-lg bg-surface-cyan-light shadow-sm">
                             <img
                               src={postImage}
                               alt={item.title}
@@ -808,17 +808,17 @@ const sanitizedContent = DOMPurify.sanitize(
                           {/* Details */}
                           <div className="flex-1 min-w-0">
                             {/* Category Badge */}
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#C26233]">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-brand-indigo">
                               {postCategory}
                             </span>
 
                             {/* Headline */}
-                            <p className="mt-1 text-xs sm:text-sm font-bold leading-snug text-[#171717] group-hover:text-[#C26233] transition-colors line-clamp-2">
+                            <p className="mt-1 text-xs sm:text-sm font-bold leading-snug text-text group-hover:text-brand-indigo transition-colors line-clamp-2">
                               {item.title}
                             </p>
 
                             {/* Meta info: Date */}
-                            <div className="mt-1.5 text-[11px] font-medium text-gray-400">
+                            <div className="mt-1.5 text-[11px] font-medium text-text-muted">
                               <span>{postDate}</span>
                             </div>
                           </div>
@@ -829,20 +829,20 @@ const sanitizedContent = DOMPurify.sanitize(
                 </div>
 
                 {/* CATEGORIES WIDGET */}
-                <div className="rounded-xl border border-gray-100 bg-[#FAFBF9] p-6 shadow-sm">
-                  <h4 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#171717] pb-2.5 border-b-2 border-[#171717]">
+                <div className="rounded-xl border border-border bg-surface-neutral p-6 shadow-sm">
+                  <h4 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-brand-indigo pb-2.5 border-b-2 border-brand-blue">
                     CATEGORIES
                   </h4>
 
-                  <div className="mt-3 flex flex-col divide-y divide-gray-100">
+                  <div className="mt-3 flex flex-col divide-y divide-border">
                     {sidebarCategories.map((cat) => (
                       <Link
                         key={cat}
                         href={`/blog?category=${encodeURIComponent(cat)}`}
-                        className="group flex items-center justify-between py-2 text-xs sm:text-sm text-[#4E6255] transition hover:text-[#D78359]"
+                        className="group flex items-center justify-between py-2 text-xs sm:text-sm text-text-muted transition hover:text-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
                         <span>{cat}</span>
-                        <span className="text-xs text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-[#D78359]">
+                        <span className="text-xs text-text-muted transition group-hover:translate-x-0.5 group-hover:text-brand-indigo">
                           →
                         </span>
                       </Link>

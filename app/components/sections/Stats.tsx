@@ -284,7 +284,7 @@ export default function GrowthNumbers() {
     <section
       id="stats"
       ref={sectionRef}
-      className="st relative w-full overflow-hidden bg-[#FCF5EB] py-16 text-[#0A0A0A] sm:py-20 lg:py-24"
+      className="st relative w-full overflow-hidden bg-surface-neutral py-16 text-text sm:py-20 lg:py-24"
     >
     <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -372,7 +372,7 @@ export default function GrowthNumbers() {
       <div className="relative z-20 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <h2 className="mt-3 text-[36px] font-extrabold leading-[1.06] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
+            <h2 className="mt-3 text-[36px] font-extrabold leading-[1.06] tracking-[-0.03em] text-brand-blue md:text-[48px]">
               Growth that speaks for itself.
             </h2>
           </div>
@@ -399,36 +399,36 @@ export default function GrowthNumbers() {
           </defs>
           <g clipPath="url(#st-left-globe-clip)">
             {/* Ocean */}
-            <circle cx="160" cy="160" r="148" fill="#B9E8FA" />
+            <circle cx="160" cy="160" r="148" fill="var(--surface-cyan)" />
             {/* North America */}
             <path
               d="M30 42 C68 20 140 16 200 32 C222 38 242 52 252 68 C240 76 226 74 222 86 C218 98 232 104 224 118 C215 130 198 124 192 138 C186 150 202 158 214 162 C205 170 192 164 184 170 C176 176 184 188 176 194 C168 198 156 184 144 174 C132 164 128 148 118 142 C104 134 86 138 76 126 C64 112 72 94 56 80 C40 66 20 62 30 42 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="3.2"
               strokeLinejoin="round"
             />
             {/* Caribbean islands */}
             <path
               d="M212 138 C222 135 234 140 238 148 C230 152 216 148 212 138 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="2.8"
               strokeLinejoin="round"
             />
             {/* South America */}
             <path
               d="M174 192 C194 186 222 192 246 210 C268 228 282 252 268 274 C252 296 222 306 198 302 C180 298 182 276 176 254 C170 232 156 218 160 204 C162 196 168 194 174 192 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="3.2"
               strokeLinejoin="round"
             />
             {/* Subtle horizontal lower-hemisphere shading band matching reference */}
-            <rect x="0" y="212" width="320" height="110" fill="#000000" fillOpacity="0.08" />
+            <rect x="0" y="212" width="320" height="110" fill="var(--text)" fillOpacity="0.08" />
           </g>
           {/* Crisp outer ring */}
-          <circle cx="160" cy="160" r="146" fill="none" stroke="#000000" strokeWidth="3.2" />
+          <circle cx="160" cy="160" r="146" fill="none" stroke="var(--text)" strokeWidth="3.2" />
         </svg>
 
         {/* Right edge illustrated globe (Europe, Africa, Madagascar — rotates with scroll) */}
@@ -449,69 +449,69 @@ export default function GrowthNumbers() {
           </defs>
           <g clipPath="url(#st-right-globe-clip)">
             {/* Ocean */}
-            <circle cx="160" cy="160" r="148" fill="#B9E8FA" />
+            <circle cx="160" cy="160" r="148" fill="var(--surface-cyan)" />
             {/* UK & Ireland */}
             <path
               d="M92 58 C98 48 106 52 104 64 C102 72 92 72 90 66 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="2.8"
               strokeLinejoin="round"
             />
             <path
               d="M78 62 C82 58 86 62 84 68 C80 72 76 68 78 62 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="2.6"
               strokeLinejoin="round"
             />
             {/* Europe + Eurasia landmass */}
             <path
               d="M116 42 C126 32 146 28 158 36 C164 42 152 52 158 58 C166 64 186 42 204 34 C242 30 284 56 300 94 L298 130 C272 134 252 122 238 114 C224 106 202 114 186 112 C172 110 174 96 164 94 C154 92 152 106 144 104 C136 102 126 88 118 92 C110 96 122 108 116 112 C110 116 100 100 94 96 C84 90 78 108 66 106 C56 104 54 92 64 84 C74 76 88 80 98 72 C106 66 108 50 116 42 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="3"
               strokeLinejoin="round"
             />
             {/* Black Sea cutout */}
             <path
               d="M166 88 C178 82 198 84 202 94 C204 102 186 106 172 102 C164 100 162 92 166 88 Z"
-              fill="#B9E8FA"
-              stroke="#000000"
+              fill="var(--surface-cyan)"
+              stroke="var(--text)"
               strokeWidth="2.6"
               strokeLinejoin="round"
             />
             {/* Africa + Arabian edge */}
             <path
               d="M72 118 C92 114 114 124 134 122 C154 120 174 114 192 122 C200 126 184 134 192 148 C200 162 218 182 224 196 C236 196 250 172 246 154 C242 138 220 130 218 120 C236 116 266 126 286 154 C300 176 292 228 264 260 C236 292 196 300 172 296 C158 294 146 274 140 248 C134 222 118 202 94 198 C66 194 42 184 36 164 C30 144 48 122 72 118 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="3.2"
               strokeLinejoin="round"
             />
             {/* Red Sea diagonal slit */}
             <path
               d="M192 136 L220 184 C224 190 218 194 214 188 L186 142 C182 136 188 132 192 136 Z"
-              fill="#B9E8FA"
-              stroke="#000000"
+              fill="var(--surface-cyan)"
+              stroke="var(--text)"
               strokeWidth="2.6"
               strokeLinejoin="round"
             />
             {/* Small inland lake circle */}
-            <circle cx="176" cy="238" r="6" fill="#B9E8FA" stroke="#000000" strokeWidth="2.6" />
+            <circle cx="176" cy="238" r="6" fill="var(--surface-cyan)" stroke="var(--text)" strokeWidth="2.6" />
             {/* Madagascar */}
             <path
               d="M214 252 C222 246 230 254 224 268 C218 280 208 282 206 272 C204 264 208 256 214 252 Z"
-              fill="#CEFF00"
-              stroke="#000000"
+              fill="var(--brand-lime)"
+              stroke="var(--text)"
               strokeWidth="2.8"
               strokeLinejoin="round"
             />
             {/* Subtle horizontal lower-hemisphere shading band matching reference */}
-            <rect x="0" y="212" width="320" height="110" fill="#000000" fillOpacity="0.08" />
+            <rect x="0" y="212" width="320" height="110" fill="var(--text)" fillOpacity="0.08" />
           </g>
           {/* Crisp outer ring */}
-          <circle cx="160" cy="160" r="146" fill="none" stroke="#000000" strokeWidth="3.2" />
+          <circle cx="160" cy="160" r="146" fill="none" stroke="var(--text)" strokeWidth="3.2" />
         </svg>
 
         {/* Floating circular flag badges */}
@@ -520,7 +520,7 @@ export default function GrowthNumbers() {
             key={flag.id}
             aria-label={flag.label}
             style={{ animationDelay: flag.delay }}
-            className={`st-flag pointer-events-none absolute z-10 flex items-center justify-center rounded-full bg-white/85 shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-xs ${flag.posClass} ${flag.sizeClass}`}
+            className={`st-flag pointer-events-none absolute z-10 flex items-center justify-center rounded-full bg-surface-white/85 shadow-[0_8px_24px_rgba(0,0,0,0.04)] backdrop-blur-xs ${flag.posClass} ${flag.sizeClass}`}
           >
             {flag.renderFlag()}
           </div>
@@ -528,22 +528,22 @@ export default function GrowthNumbers() {
 
         {/* BLUE SPEECH BUBBLE WITH TYPEWRITER + LIME SELECTION + BLINKING CURSOR */}
         <div className="relative z-20 mx-4 max-w-[92vw]">
-          <div className="relative rounded-[18px] bg-[#0039FF] px-5 py-4 shadow-[0_14px_34px_rgba(0,57,255,0.22)] sm:px-9 sm:py-5">
-            <p className="flex flex-nowrap items-center justify-center whitespace-nowrap text-[16px] font-extrabold leading-[1.2] tracking-[-0.02em] text-white sm:text-[34px] lg:text-[48px]">
+          <div className="relative rounded-[18px] bg-brand-blue px-5 py-4 shadow-brand sm:px-9 sm:py-5">
+            <p className="flex flex-nowrap items-center justify-center whitespace-nowrap text-[16px] font-extrabold leading-[1.2] tracking-[-0.02em] text-on-blue sm:text-[34px] lg:text-[48px]">
               <span>We&apos;re ready to grow.&nbsp;</span>
               <span className="inline-flex items-center">
                 <span
                   className={
                     isSelected
-                      ? "rounded-[4px] bg-[#CEFF00] px-1.5 text-[#0A0A0A]"
-                      : "text-white"
+                      ? "rounded-[4px] bg-brand-lime px-1.5 text-text"
+                      : "text-on-blue"
                   }
                 >
                   {typedWord}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="st-cursor ml-[2px] inline-block h-[1.05em] w-[3px] bg-[#CEFF00] align-middle"
+                  className="st-cursor ml-[2px] inline-block h-[1.05em] w-[3px] bg-surface-white align-middle"
                 />
               </span>
             </p>
@@ -554,7 +554,7 @@ export default function GrowthNumbers() {
               viewBox="0 0 28 22"
               className="absolute -bottom-[17px] left-7 h-[18px] w-[24px]"
             >
-              <path d="M0 0 L28 0 L0 22 Z" fill="#0039FF" />
+              <path d="M0 0 L28 0 L0 22 Z" fill="var(--brand-blue)" />
             </svg>
           </div>
         </div>
@@ -568,13 +568,13 @@ export default function GrowthNumbers() {
               key={card.eyebrow}
               className={`group flex flex-col justify-between rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1.5 sm:p-7 ${
                 card.featured
-                  ? "min-h-[260px] bg-[#0039FF] text-white shadow-[0_8px_0_#0025A8,0_18px_36px_rgba(0,57,255,0.2)] lg:min-h-[295px]"
-                  : "min-h-[230px] border border-[#0039FF]/15 bg-white text-[#0A0A0A] shadow-[0_8px_0_#BEEBFD,0_14px_30px_rgba(0,0,0,0.06)] lg:min-h-[250px]"
+                  ? "min-h-[260px] bg-brand-blue text-on-blue shadow-[0_8px_0_var(--brand-indigo),0_18px_36px_rgba(65,100,228,0.2)] lg:min-h-[295px]"
+                  : "min-h-[230px] border border-brand-indigo/15 bg-surface-white text-text shadow-[0_8px_0_var(--brand-indigo),0_14px_30px_rgba(21,35,71,0.06)] lg:min-h-[250px]"
               }`}
             >
               <p
                 className={`text-[12px] font-bold uppercase tracking-[0.14em] ${
-                  card.featured ? "text-[#CEFF00]" : "text-[#0039FF]"
+                  card.featured ? "text-on-blue" : "text-brand-indigo"
                 }`}
               >
                 {card.eyebrow}
@@ -583,14 +583,14 @@ export default function GrowthNumbers() {
               <div className="my-5">
                 <h3
                   className={`text-[44px] font-extrabold leading-none tracking-[-0.04em] sm:text-[52px] ${
-                    card.featured ? "text-white" : "text-[#0039FF]"
+                    card.featured ? "text-on-blue" : "text-brand-blue"
                   }`}
                 >
                   {card.value}
                 </h3>
                 <p
                   className={`mt-3 text-[16px] font-normal leading-[1.45] tracking-[-0.01em] ${
-                    card.featured ? "text-white/90" : "text-[#333333]"
+                    card.featured ? "text-on-blue" : "text-text-muted"
                   }`}
                 >
                   {card.description}
@@ -600,8 +600,8 @@ export default function GrowthNumbers() {
               <span
                 className={`inline-flex w-fit items-center rounded-[6px] px-2.5 py-1 text-[12px] font-semibold tracking-[0.04em] ${
                   card.featured
-                    ? "bg-[#CEFF00] text-[#0A0A0A]"
-                    : "bg-[#BEEBFD] text-[#0A0A0A]"
+                    ? "bg-brand-lime text-text"
+                    : "bg-surface-cyan-light text-brand-indigo"
                 }`}
               >
                 {card.footer}

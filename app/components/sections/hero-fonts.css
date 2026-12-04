@@ -18,9 +18,9 @@
   font-style: normal;
   line-height: 95.34px;
   letter-spacing: normal;
- color: #BEEBFE;
-  -webkit-text-fill-color: #BEEBFE;
-  -webkit-text-stroke: 3px #0039FF;
+ color: var(--surface-cyan-light);
+  -webkit-text-fill-color: var(--surface-cyan-light);
+  -webkit-text-stroke: 3px var(--brand-blue);
   paint-order: stroke fill;
 }
 

@@ -15,8 +15,8 @@ import Footer from "@/app/components/sections/Footer";
 
 /* Smooth continuous sinusoidal wave tile: 300 x 28 matching reference hero bottom */
 const HERO_WAVE_CURVE = "M0 22 C55 22 95 6 150 6 C205 6 245 22 300 22";
-const HERO_WAVE_CREAM = `url("data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='28' viewBox='0 0 300 28'><path d='${HERO_WAVE_CURVE} V28 H0 Z' fill='#FCF5EB'/></svg>`
+const HERO_WAVE_MASK = `url("data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='28' viewBox='0 0 300 28'><path d='${HERO_WAVE_CURVE} V28 H0 Z' fill='white'/></svg>`
 )}")`;
 
 export default function CaseStudiesPage() {
@@ -129,14 +129,14 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
     }, [caseStudies]);
 
     return (
-        <div className="cs min-h-screen bg-[#FCF5EB] text-[#0A0A0A] antialiased">
+        <div className="cs min-h-screen bg-surface-neutral text-text antialiased">
             <style>{`
                 @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
                 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
                 .cs, .cs * { font-family: 'Proxima Nova', 'proxima-nova', 'Plus Jakarta Sans', system-ui, sans-serif; }
                 @keyframes csWaveDrift {
-                    from { background-position-x: 0; }
-                    to { background-position-x: -300px; }
+                    from { mask-position: 0 0; -webkit-mask-position: 0 0; }
+                    to { mask-position: -300px 0; -webkit-mask-position: -300px 0; }
                 }
                 .cs-wave { animation: csWaveDrift 2.4s linear infinite; }
       .cs-magnify {
@@ -155,9 +155,9 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                 @media (prefers-reduced-motion: reduce) { .cs-wave { animation: none; } }
             `}</style>
 
-            {/* HERO SECTION — Dark/Blue visual banner with #CEFF00 headline & wavy bottom edge */}
-     {/* HERO SECTION — Gilded Fracture + blue gradient + lime headline */}
-<section className="relative isolate flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#08122E] pb-20 pt-28 text-white sm:min-h-[440px] sm:pb-24 sm:pt-32">
+            {/* HERO SECTION — Blue visual banner with a matching wave */}
+     {/* HERO SECTION — Gilded Fracture + blue gradient */}
+<section className="relative isolate flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-brand-deep pb-20 pt-28 text-on-blue sm:min-h-[440px] sm:pb-24 sm:pt-32">
 
     {/* Optional case-study cover image, behind the shader */}
     {heroStudies[0]?.coverImage && (
@@ -184,14 +184,13 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-[2]"
         style={{
-           background:
-    "linear-gradient(180deg, rgba(0,57,255,0.88) 0%, rgba(10,16,38,0.84) 55%, rgba(10,14,26,0.92) 100%)",
+           background: "var(--hero-overlay)",
         }}
     />
 
     {/* Headline */}
     <div className="relative z-10 mx-auto max-w-[1140px] px-5 text-center sm:px-8">
-        <h1 className="mx-auto max-w-4xl text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#CEFF00] sm:text-[48px] lg:text-[60px]">
+        <h1 className="mx-auto max-w-4xl text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-blue sm:text-[48px] lg:text-[60px]">
             Real Growth. Real Stories. Verified Impact.
         </h1>
     </div>
@@ -201,14 +200,18 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
         aria-hidden="true"
         className="cs-wave pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[28px]"
         style={{
-            backgroundImage: HERO_WAVE_CREAM,
-            backgroundRepeat: "repeat-x",
-            backgroundSize: "300px 28px",
+            backgroundColor: "var(--surface-neutral)",
+            maskImage: HERO_WAVE_MASK,
+            WebkitMaskImage: HERO_WAVE_MASK,
+            maskRepeat: "repeat-x",
+            WebkitMaskRepeat: "repeat-x",
+            maskSize: "300px 28px",
+            WebkitMaskSize: "300px 28px",
         }}
     />
 </section>
 
-            {/* FILTER PILLS + SEARCH ROW on #FCF5EB (matching Image 1 & Image 2) */}
+            {/* FILTER PILLS + SEARCH ROW */}
             <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-8 sm:px-10 lg:px-16">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     {/* Industry Filter Pills matching reference */}
@@ -222,9 +225,9 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                                     onClick={() => setActiveIndustry(industry)}
                                     className={`cs-magnify cursor-pointer rounded-[8px] px-4 py-2 text-[16px] font-medium tracking-[-0.01em] ${
                                         active
-                                            ? "bg-[#0039FF] font-semibold text-white shadow-sm"
-                                            : "border border-black/10 bg-white text-[#0A0A0A] hover:border-[#0039FF]/40 hover:text-[#0039FF]"
-                                    }`}
+                                            ? "bg-brand-blue font-semibold text-on-blue shadow-sm"
+                                            : "border border-control-border bg-surface-white text-text hover:border-brand-indigo hover:text-brand-indigo"
+                                    } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus`}
                                 >
                                     {industry}
                                 </button>
@@ -237,19 +240,19 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                         <div className="relative w-full sm:w-[270px]">
                             <Search
                                 size={16}
-                                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0039FF]"
+                                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-indigo"
                             />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search by client, industry, or service..."
-                                className="w-full rounded-[10px] border border-black/10 bg-white py-2.5 pl-10 pr-4 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0039FF]"
+                                className="w-full rounded-[10px] border border-control-border bg-surface-white py-2.5 pl-10 pr-4 text-[16px] text-text outline-none transition-colors placeholder:text-text-muted focus:border-focus focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-surface-neutral"
                             />
                         </div>
 
-                        <p className="flex shrink-0 items-center gap-2 text-[12px] font-semibold text-[#0039FF]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#CEFF00] ring-1 ring-black/30" />
+                        <p className="flex shrink-0 items-center gap-2 text-[12px] font-semibold text-brand-indigo">
+                            <span className="h-1.5 w-1.5 rounded-full bg-brand-lime ring-1 ring-text/30" />
                             Showing {filteredStudies.length} of {caseStudies.length} Client Stories
                         </p>
                     </div> */}
@@ -263,18 +266,18 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
             <section className="mx-auto max-w-[1440px] px-5 pb-14 sm:px-10 lg:px-16">
                 {loading ? (
                     <div className="py-20 text-center">
-                        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#BEEBFD] border-t-[#0039FF]" />
-                        <p className="mt-4 text-[14px] font-semibold text-neutral-600">
+                        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-surface-cyan border-t-brand-blue" />
+                        <p className="mt-4 text-[14px] font-semibold text-text-muted">
                             Loading client success stories...
                         </p>
                     </div>
                 ) : filteredStudies.length === 0 ? (
-                    <div className="rounded-[24px] border border-black/10 bg-white p-12 text-center">
-                        <Building2 size={36} className="mx-auto text-[#0039FF]/50" />
-                        <h3 className="mt-3 text-[20px] font-bold text-[#0A0A0A]">
+                    <div className="rounded-[24px] border border-border bg-surface-white p-12 text-center">
+                        <Building2 size={36} className="mx-auto text-brand-indigo" />
+                        <h3 className="mt-3 text-[20px] font-bold text-text">
                             No case studies found
                         </h3>
-                        <p className="mt-1 text-[14px] text-neutral-600">
+                        <p className="mt-1 text-[14px] text-text-muted">
                             Try adjusting your search query or selecting a different industry.
                         </p>
                         <button
@@ -283,7 +286,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                                 setSearch("");
                                 setActiveIndustry("All");
                             }}
-                            className="cs-magnify mt-5 cursor-pointer rounded-[10px] bg-[#CEFF00] px-6 py-3 text-[13px] font-bold text-[#0A0A0A] hover:bg-[#0039FF] hover:text-[#CEFF00]"
+                            className="cs-magnify mt-5 cursor-pointer rounded-[10px] bg-brand-lime px-6 py-3 text-[13px] font-bold text-text hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                         >
                             Reset Filters
                         </button>
@@ -293,7 +296,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                        {visibleStudies.map((study) => (
                             <article key={study.id} className="group flex flex-col">
                                 {/* Large Rounded Image Card (single-page display, no redirect link) */}
-                                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#BEEBFD]">
+                                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-surface-cyan-light">
                                     <Image
                                         src={study.coverImage}
                                         alt={study.coverImageAlt || study.title}
@@ -307,23 +310,23 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                                 {/* Minimal Meta, Definition & Impact Metrics directly below image */}
                                 <div className="mt-4 flex flex-1 flex-col">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <span className="rounded-[6px] bg-[#BEEBFD] px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A]">
+                                        <span className="rounded-[6px] bg-surface-cyan-light px-2.5 py-1 text-[12px] font-semibold text-brand-indigo">
                                             {study.industry}
                                         </span>
-                                        <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0039FF]">
+                                        <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-brand-indigo">
                                             {study.client}
                                         </span>
                                         {study.featured && (
-                                            <span className="inline-flex items-center gap-1 rounded-[6px] bg-[#CEFF00] px-2 py-0.5 text-[11px] font-bold text-[#0A0A0A]">
+                                            <span className="inline-flex items-center gap-1 rounded-[6px] bg-brand-lime px-2 py-0.5 text-[11px] font-bold text-text">
                                                 <Sparkles size={10} /> Featured
                                             </span>
                                         )}
                                     </div>
-<h3 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] md:text-[22px]">
+<h3 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-text md:text-[22px]">
   {study.title}
 </h3>
 
-                                    <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-[#333333] md:text-[16px]">
+                                    <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-text-muted md:text-[16px]">
                                         {study.shortDescription}
                                     </p>
 
@@ -353,7 +356,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
         event.currentTarget.style.setProperty("--mag-x", "0px");
         event.currentTarget.style.setProperty("--mag-y", "0px");
     }}
-    className="cs-magnify inline-flex cursor-pointer items-center gap-2.5 rounded-[10px] bg-[#CEFF00] px-7 py-3.5 text-[15px] font-bold text-[#0A0A0A] "
+    className="cs-magnify inline-flex cursor-pointer items-center gap-2.5 rounded-[10px] bg-brand-lime px-7 py-3.5 text-[15px] font-bold text-text hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
 >
     Read More
     <ArrowRight size={17} />
@@ -402,7 +405,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 
     .pr-outline-text {
         color: transparent;
-        -webkit-text-stroke: 1.35px #000000;
+        -webkit-text-stroke: 1.35px var(--text);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -415,7 +418,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 
 {/* Client-logo marquee above the process section */}
 <section
-    className="pr w-full overflow-hidden bg-white py-8 sm:py-10"
+    className="pr w-full overflow-hidden bg-brand-blue py-8 sm:py-10"
     aria-label="Selected clients"
 >
     {clientRows.map((row, rowIndex) => (
@@ -436,7 +439,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                     {row.map((client) => (
                         <div
                             key={client.logo}
-                            className="flex h-[92px] w-[128px] shrink-0 items-center justify-center rounded-xl border border-gray-100 bg-white p-3 shadow-sm sm:h-[102px] sm:w-[144px]"
+                            className="flex h-[92px] w-[128px] shrink-0 items-center justify-center rounded-xl border border-border bg-surface-white p-3 shadow-sm sm:h-[102px] sm:w-[144px]"
                         >
                             <Image
                                 src={`/images/client-logos/${client.logo}.png`}

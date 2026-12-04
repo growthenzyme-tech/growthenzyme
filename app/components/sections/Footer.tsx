@@ -5,13 +5,12 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import type { JSX } from "react";
 
-/* ── Palette sampled from darencurtis.sk/en/ ── */
-const BLUE = "#0039FF";
-const LIME = "#CEFF00";
-const SKY = "#BEEBFD";
-const INK = "#000000";
-const SECTION_ABOVE = "#FCF5EB"; // White background on top wave
-const LINE = "#AED9E9";
+const BLUE = "var(--brand-blue)";
+const LIME = "var(--brand-lime)";
+const SKY = "var(--surface-cyan-light)";
+const INK = "var(--text)";
+const INDIGO = "var(--brand-indigo)";
+const LINE = "var(--surface-cyan-light)";
 
 const services = [
     { id: "01", name: "Performance Marketing", slug: "performance-marketing" },
@@ -112,7 +111,7 @@ function Chevron() {
             viewBox="0 0 24 24"
             className="h-[18px] w-[18px] shrink-0"
             fill="none"
-            stroke={BLUE}
+            stroke={INDIGO}
             strokeWidth="3.2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -124,12 +123,11 @@ function Chevron() {
 
 /* Smooth continuous sinusoidal wave tile: 300 x 28 */
 const CURVE = "M0 22 C55 22 95 6 150 6 C205 6 245 22 300 22";
-const tile = (fill: string, below: boolean) =>
+const tile = (below: boolean) =>
     `url("data:image/svg+xml;utf8,${encodeURIComponent(
-        `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='28' viewBox='0 0 300 28'><path d='${CURVE} V${below ? 28 : 0} H0 Z' fill='${fill}'/></svg>`
+        `<svg xmlns='http://www.w3.org/2000/svg' width='300' height='28' viewBox='0 0 300 28'><path d='${CURVE} V${below ? 28 : 0} H0 Z' fill='white'/></svg>`
     )}")`;
-const WAVE_BOTTOM = tile(SKY, true);
-const WAVE_TOP = tile(SECTION_ABOVE, false);
+const WAVE_BOTTOM = tile(true);
 
 export default function Footer() {
     const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -312,33 +310,21 @@ export default function Footer() {
                     />
                 </svg>
 
-                {/* Top wave (section above -> blue) */}
-                <div
-                    aria-hidden="true"
-                    className="ft-wave pointer-events-none absolute inset-x-0 top-[-1px] h-[28px]"
-                    style={{
-                        backgroundImage: WAVE_TOP,
-                        backgroundRepeat: "repeat-x",
-                        backgroundSize: "300px 28px",
-                    }}
-                />
-
-                <h2 className="font-transformata-sans text-[clamp(2rem,8.5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight text-white">
+                <h2 className="font-transformata-sans text-[clamp(2rem,8.5vw,2.75rem)] font-semibold leading-[1.1] tracking-tight text-on-blue">
                     Ready To Catalyze Your Growth?
                 </h2>
 
                 <p
-                    className="text-[clamp(2rem,9.5vw,3rem)] font-extrabold leading-[1.1] tracking-tight"
-                    style={{ color: LIME }}
+                    className="inline-block rounded-full bg-brand-lime px-5 py-1 text-[clamp(2rem,9.5vw,3rem)] font-extrabold leading-[1.1] tracking-tight text-text sm:px-7"
                 >
                     We Got You!
                 </p>
 
                 <Link
                     href="mailto:contact@growthenzyme.com"
-                    className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[16px] font-bold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
+                    className="group mx-auto mt-6 flex w-fit items-center gap-2 rounded-xl border border-surface-white bg-brand-lime px-6 py-3 text-[16px] font-bold text-text transition-colors duration-300 hover:border-surface-white hover:bg-brand-indigo hover:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                     style={{
-                        transition: "transform 80ms ease-out, background-color 300ms ease, color 300ms ease",
+                        transition: "transform 80ms ease-out, background-color 300ms ease, color 300ms ease, border-color 300ms ease",
                     }}
                     onMouseMove={(e) => {
                         const rect = e.currentTarget.getBoundingClientRect();
@@ -364,9 +350,13 @@ export default function Footer() {
                     aria-hidden="true"
                     className="ft-wave pointer-events-none absolute inset-x-0 bottom-[-1px] h-[28px]"
                     style={{
-                        backgroundImage: WAVE_BOTTOM,
-                        backgroundRepeat: "repeat-x",
-                        backgroundSize: "300px 28px",
+                        backgroundColor: SKY,
+                        maskImage: WAVE_BOTTOM,
+                        WebkitMaskImage: WAVE_BOTTOM,
+                        maskRepeat: "repeat-x",
+                        WebkitMaskRepeat: "repeat-x",
+                        maskSize: "300px 28px",
+                        WebkitMaskSize: "300px 28px",
                     }}
                 />
 
@@ -392,7 +382,7 @@ export default function Footer() {
                     <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.4fr_auto] lg:gap-12">
                         {/* Services — expanded cleanly across 3 columns on desktop to fill horizontal space */}
                         <div>
-                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px]">
+                            <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-brand-indigo sm:text-[30px]">
                                 Services
                             </h3>
                             <ul className="mt-5 grid grid-cols-1 gap-x-10 gap-y-3.5 sm:grid-cols-2 lg:grid-cols-3">
@@ -407,10 +397,10 @@ export default function Footer() {
                                                     })
                                                 );
                                             }}
-                                            className="group flex items-center gap-2.5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] sm:text-[16px]"
+                                            className="group flex items-center gap-2.5 text-[13.5px] font-medium leading-[1.4] tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-[16px]"
                                         >
                                             <Chevron />
-                                            <span className="transition-colors duration-200 group-hover:text-[#0039FF]">
+                                            <span className="transition-colors duration-200 group-hover:text-brand-indigo">
                                                 {service.name}
                                             </span>
                                         </Link>
@@ -422,7 +412,7 @@ export default function Footer() {
                         {/* Connect — socials & back-to-top balanced side-by-side to eliminate vertical free space */}
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between lg:justify-end lg:gap-8">
                             <div className="lg:text-right">
-                                <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] sm:text-[30px] lg:whitespace-nowrap">
+                                <h3 className="text-[28px] font-normal leading-[1.15] tracking-[-0.025em] text-brand-indigo sm:text-[30px] lg:whitespace-nowrap">
                                     Connect With Us
                                 </h3>
                                 <div className="mt-4 flex flex-wrap gap-3 lg:justify-end">
@@ -433,10 +423,9 @@ export default function Footer() {
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             aria-label={social.name}
-                                            className="flex h-[42px] w-[42px] items-center justify-center rounded-full transition-transform duration-300 hover:-translate-y-1 hover:scale-110"
-                                            style={{ background: LIME }}
+                                            className="group flex h-[42px] w-[42px] items-center justify-center rounded-full bg-brand-lime transition-colors duration-300 hover:bg-brand-green hover:-translate-y-1 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                         >
-                                            <svg viewBox="0 0 24 24" className="h-[20px] w-[20px]" fill={INK}>
+                                            <svg viewBox="0 0 24 24" className="h-[20px] w-[20px] text-text transition-colors duration-300 group-hover:text-on-blue" fill="currentColor">
                                                 {social.icon}
                                             </svg>
                                         </a>
@@ -448,7 +437,7 @@ export default function Footer() {
                                 type="button"
                                 onClick={toTop}
                                 aria-label="Back to top"
-                                className="group relative flex h-[106px] w-[106px] shrink-0 cursor-pointer items-center justify-center"
+                                className="group relative flex h-[106px] w-[106px] shrink-0 cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                             >
                                 <svg
                                     viewBox="0 0 130 130"
@@ -498,16 +487,16 @@ export default function Footer() {
                         {infoCells.map((cell, i) => (
                             <div
                                 key={cell.label}
-                                className={`flex items-center gap-4 px-5 py-4 lg:px-6 lg:py-5 ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""
+                                className={`flex items-center gap-4 bg-surface-cyan px-5 py-4 lg:px-6 lg:py-5 ${i > 0 ? "border-t md:border-t-0 md:border-l" : ""
                                     }`}
                                 style={{ borderColor: LINE }}
                             >
-                                <span className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-md bg-white">
+                                <span className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-md bg-surface-white">
                                     <svg
                                         viewBox="0 0 24 24"
                                         className="h-7 w-7"
                                         fill="none"
-                                        stroke={BLUE}
+                                        stroke={INDIGO}
                                         strokeWidth="1.8"
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
@@ -516,11 +505,11 @@ export default function Footer() {
                                     </svg>
                                 </span>
                                 <div className="min-w-0 text-[12.5px] leading-[1.35] tracking-[-0.01em] sm:text-[16px]">
-                                    <p className="font-normal text-black/70">{cell.label}</p>
+                                    <p className="font-normal text-text/70">{cell.label}</p>
                                     {cell.href ? (
                                         <a
                                             href={cell.href}
-                                            className="block break-words font-semibold hover:text-[#0039FF]"
+                                            className="block break-words font-semibold hover:text-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                         >
                                             {cell.value}
                                         </a>
@@ -533,7 +522,7 @@ export default function Footer() {
                     </div>
 
                     {/* Copyright */}
-                    <div className="mt-5 flex items-center justify-center text-[12px] font-semibold tracking-[-0.01em] sm:text-[12.5px]">
+                    <div className="mt-5 flex items-center justify-center text-[12px] font-semibold tracking-[-0.01em] text-text-muted sm:text-[12.5px]">
                         <span>© {new Date().getFullYear()} Growth Enzyme. All rights reserved.</span>
                     </div>
                 </div>

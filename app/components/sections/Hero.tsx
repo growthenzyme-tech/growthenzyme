@@ -335,7 +335,7 @@ function VideoSlot({
   const keys = SLOT_VIDEOS[slotId];
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#0039FF]">
+    <div className="relative h-full w-full overflow-hidden bg-brand-blue">
       {keys.map((key) => {
         const clip = UPLOADED_VIDEOS[key];
         const isInitial = key === initialVideo;
@@ -344,7 +344,7 @@ function VideoSlot({
             key={`${slotId}-${key}`}
             data-slot={slotId}
             data-video={key}
-            className="hero-layer transform-gpu absolute inset-0 overflow-hidden bg-[#0039FF] will-change-transform"
+            className="hero-layer transform-gpu absolute inset-0 overflow-hidden bg-brand-blue will-change-transform"
             style={{
               display: isInitial ? "block" : "none",
               opacity: isInitial ? 1 : 0,
@@ -586,7 +586,7 @@ export default function Hero() {
     <section
       ref={heroRef}
       aria-label="Marketing Agency Hero Video"
-      className="relative z-0 h-[100svh] min-h-[540px] w-full overflow-hidden bg-[#0039FF]"
+      className="relative z-0 h-[100svh] min-h-[540px] w-full overflow-hidden bg-brand-blue"
     >
       {/* Steady Full HD GPU video canvas — clean natural HD color & crisp contrast */}
       <div className="hero-rig transform-gpu relative h-full w-full [filter:brightness(1.02)_contrast(1.16)_saturate(1.05)]">
@@ -615,21 +615,24 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Blue video tint and top fade from the committed hero treatment */}
+      {/* Blue video tint and palette-defined hero overlay */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-35 bg-[#0039FF]/12 mix-blend-color"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-35 bg-[#0039FF]/[0.07]"
+        className="pointer-events-none absolute inset-0 z-35 bg-brand-deep/12 mix-blend-color"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-35"
         style={{
           background:
-            "linear-gradient(180deg, #0039FF 0%, rgba(0, 57, 255, 0.84) 9%, rgba(0, 57, 255, 0.28) 18%, rgba(0, 57, 255, 0) 28%)",
+            "radial-gradient(ellipse at 50% 48%, rgba(23, 26, 43, 0.2) 0%, rgba(23, 26, 43, 0.1) 42%, rgba(23, 26, 43, 0) 72%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-35"
+        style={{
+          background: "var(--hero-overlay)",
         }}
       />
 
@@ -646,7 +649,7 @@ export default function Hero() {
           >
             <path
               d="M0,44 C120,10 240,10 360,44 C480,78 600,78 720,44 C840,10 960,10 1080,44 C1200,78 1320,78 1440,44 C1560,10 1680,10 1800,44 C1920,78 2040,78 2160,44 C2280,10 2400,10 2520,44 C2640,78 2760,78 2880,44 L2880,92 L0,92 Z"
-              fill="#9DD8FE"
+              fill="var(--surface-cyan)"
             />
           </svg>
         </div>
@@ -656,7 +659,7 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 z-[48] flex w-full flex-col items-center justify-center px-4 pt-6 sm:px-10 sm:pt-8 lg:px-14">
         <h1
           aria-label="We Catalyse"
-          className="hero-headline hero-ref-display pointer-events-auto flex flex-nowrap items-baseline justify-center text-center text-[clamp(2.25rem,10vw,3.5rem)] font-extrabold not-italic leading-none tracking-[-0.02em] text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
+          className="hero-headline hero-ref-display pointer-events-auto flex flex-nowrap items-baseline justify-center text-center text-[clamp(2.25rem,10vw,3.5rem)] font-extrabold not-italic leading-none tracking-[-0.02em] text-brand-lime [text-shadow:0_2px_20px_rgba(23,26,43,0.75)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
         >
           <span>W</span>
           {/* Transforma-style cursive alternate 'e' matched to ExtraBold stem weight */}
@@ -695,13 +698,13 @@ export default function Hero() {
           </svg>
           <span>yse</span>
         </h1>
-        <p className="hero-support hero-ref-sans pointer-events-auto mt-1.5 text-center text-[clamp(1.25rem,6.5vw,1.625rem)] font-extrabold leading-[1.13] tracking-[-0.015em] text-[#FFF7EC] [text-shadow:0_2px_16px_rgba(12,24,105,0.4)] sm:mt-2 sm:text-[36px] md:text-[42px] lg:text-[48px]">
+        <p className="hero-support hero-ref-sans pointer-events-auto mt-1.5 text-center text-[clamp(1.25rem,6.5vw,1.625rem)] font-extrabold leading-[1.13] tracking-[-0.015em] text-on-blue [text-shadow:0_2px_16px_rgba(21,35,71,0.5)] sm:mt-2 sm:text-[36px] md:text-[42px] lg:text-[48px]">
           Digital Growth
         </p>
         <div className="hero-cta-wrap pointer-events-auto mt-6 flex items-center justify-center sm:mt-7">
           <Link
             href="/#contact"
-            className="hero-cta hero-ref-sans inline-flex items-center justify-center gap-3 rounded-[10px] bg-[#CEFF00] px-8 py-4 text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] text-[#151010] shadow-[0_6px_22px_rgba(13,17,10,0.2)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-[#d8ff24] sm:px-9 sm:py-[18px] sm:text-[20px]"
+            className="hero-cta hero-ref-sans inline-flex items-center justify-center gap-3 rounded-[10px] bg-brand-lime px-8 py-4 text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] text-text shadow-[0_6px_22px_rgba(21,35,71,0.28)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue sm:px-9 sm:py-[18px] sm:text-[20px]"
           >
             <span>Start Growing</span>
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -709,7 +712,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Bottom-left moving neon-lime shaka hand sticker (#CCF904) scaled to reference */}
+      {/* Bottom-left moving lime shaka hand sticker scaled to reference */}
       <div
         aria-hidden="true"
         className="hero-hand pointer-events-none absolute -bottom-4 -left-12 z-[46] h-[160px] w-[184px] will-change-transform sm:h-[225px] sm:w-[258px] md:h-[275px] md:w-[314px] lg:h-[305px] lg:w-[350px]"
@@ -722,8 +725,8 @@ export default function Hero() {
           {/* Main hand + forearm silhouette (thumb up, curled mid fingers base, pinky right) */}
           <path
             d="M -24 236 L 62 146 C 54 114 55 88 60 56 C 63 36 86 35 89 56 C 92 78 92 94 104 100 C 122 108 145 96 176 96 L 238 78 C 258 72 267 98 247 109 L 176 154 C 166 164 150 176 130 174 L 18 286 Z"
-            fill="#CCF904"
-            stroke="#0D110A"
+            fill="var(--brand-lime)"
+            stroke="var(--text)"
             strokeWidth="7"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -736,8 +739,8 @@ export default function Hero() {
             height="30"
             rx="15"
             transform="rotate(-46 131 77)"
-            fill="#CCF904"
-            stroke="#0D110A"
+            fill="var(--brand-lime)"
+            stroke="var(--text)"
             strokeWidth="6.5"
           />
           {/* Curled middle finger */}
@@ -748,8 +751,8 @@ export default function Hero() {
             height="31"
             rx="15.5"
             transform="rotate(-46 156 93.5)"
-            fill="#CCF904"
-            stroke="#0D110A"
+            fill="var(--brand-lime)"
+            stroke="var(--text)"
             strokeWidth="6.5"
           />
           {/* Curled ring finger */}
@@ -760,20 +763,20 @@ export default function Hero() {
             height="30"
             rx="15"
             transform="rotate(-46 177 111)"
-            fill="#CCF904"
-            stroke="#0D110A"
+            fill="var(--brand-lime)"
+            stroke="var(--text)"
             strokeWidth="6.5"
           />
           {/* Inner palm & wrist creases matching reference */}
           <path
             d="M 102 90 C 118 112 118 134 104 154"
-            stroke="#0D110A"
+            stroke="var(--text)"
             strokeWidth="6.5"
             strokeLinecap="round"
           />
           <path
             d="M 92 162 C 108 174 126 177 144 173"
-            stroke="#0D110A"
+            stroke="var(--text)"
             strokeWidth="6.5"
             strokeLinecap="round"
           />

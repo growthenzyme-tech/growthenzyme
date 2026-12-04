@@ -34,13 +34,13 @@ export default function WhyGrowthEnzyme() {
   return (
     <section
       aria-label="Why Growth Enzyme"
-      className="relative w-full overflow-hidden bg-[#9DD8FE] pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4"
+      className="relative w-full overflow-hidden bg-surface-cyan pt-6 pb-2 sm:pt-8 sm:pb-3 lg:pt-10 lg:pb-4"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-12">
           {/* Left column: Heading + playful comic callout overlapping marquee boundary */}
           <div className="relative flex flex-col items-start">
-            <h2 className="hero-ref-sans text-[34px] font-extrabold leading-[1.135] tracking-tight text-[#0039FF] sm:text-[42px] lg:text-[48px] lg:leading-[54.48px]">
+            <h2 className="hero-ref-sans text-[34px] font-extrabold leading-[1.135] tracking-tight text-brand-indigo sm:text-[42px] lg:text-[48px] lg:leading-[54.48px]">
               Why Growth Enzyme?
             </h2>
 
@@ -51,7 +51,7 @@ export default function WhyGrowthEnzyme() {
                 aria-hidden="true"
                 viewBox="0 0 76 68"
                 fill="none"
-                className="pointer-events-none absolute -right-12 -top-10 h-12 w-14 text-[#0039FF] sm:-right-14 sm:-top-11 sm:h-14 sm:w-16"
+                className="pointer-events-none absolute -right-12 -top-10 h-12 w-14 text-brand-lime sm:-right-14 sm:-top-11 sm:h-14 sm:w-16"
               >
                 <path
                   d="M16 54 L8 6 M32 56 L48 20 M38 62 L72 56"
@@ -62,14 +62,14 @@ export default function WhyGrowthEnzyme() {
               </svg>
 
               <div className="relative inline-block -rotate-[9deg] select-none">
-                <div className="relative min-w-[260px] rounded-[22px] border-[4px] border-[#151010] bg-[#CEFF00] px-8 py-5 text-center shadow-[6px_14px_0_#0039FF] sm:min-w-[310px] sm:rounded-[26px] sm:px-10 sm:py-6 sm:shadow-[8px_16px_0_#0039FF] lg:min-w-[340px] lg:px-12 lg:py-7 lg:shadow-[10px_18px_0_#0039FF]">
-                  <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[24px] lg:text-[28px]">
+                <div className="relative min-w-[260px] rounded-[22px] border-[4px] border-brand-deep bg-brand-lime px-8 py-5 text-center shadow-[6px_14px_0_var(--brand-blue)] sm:min-w-[310px] sm:rounded-[26px] sm:px-10 sm:py-6 sm:shadow-[8px_16px_0_var(--brand-blue)] lg:min-w-[340px] lg:px-12 lg:py-7 lg:shadow-[10px_18px_0_var(--brand-blue)]">
+                  <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-text sm:text-[24px] lg:text-[28px]">
                     Average ROAS
                   </span>
-                  <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-[#0039FF] sm:text-[24px] lg:text-[28px]">
+                  <span className="hero-ref-sans block text-[20px] font-extrabold leading-[1.2] tracking-tight text-text sm:text-[24px] lg:text-[28px]">
                     Across Clients
                   </span>
-                  <span className="hero-ref-sans mt-2 block text-[48px] font-extrabold leading-none tracking-tight text-[#0039FF] sm:text-[58px] lg:text-[68px]">
+                  <span className="hero-ref-sans mt-2 block text-[48px] font-extrabold leading-none tracking-tight text-text sm:text-[58px] lg:text-[68px]">
                     3.2×
                   </span>
 
@@ -80,15 +80,15 @@ export default function WhyGrowthEnzyme() {
                     fill="none"
                     className="pointer-events-none absolute -bottom-[40px] right-5 h-12 w-20 overflow-visible"
                   >
-                    <path d="M14 9 L50 32 L27 7 Z" fill="#0039FF" />
+                    <path d="M14 9 L50 32 L27 7 Z" fill="var(--brand-blue)" />
                     <path
                       d="M8 2 L44 26 L26 2"
-                      fill="#CEFF00"
-                      stroke="#151010"
+                      fill="var(--brand-lime)"
+                      stroke="var(--brand-deep)"
                       strokeWidth="4"
                       strokeLinejoin="round"
                     />
-                    <rect x="6" y="-2" width="22" height="7" fill="#CEFF00" />
+                    <rect x="6" y="-2" width="22" height="7" fill="var(--brand-lime)" />
                   </svg>
                 </div>
               </div>
@@ -97,7 +97,7 @@ export default function WhyGrowthEnzyme() {
 
           {/* Right column: Core growth positioning statement */}
           <div className="pb-10 sm:pb-14 lg:pb-16 lg:pt-1">
-            <p className="hero-ref-sans max-w-[560px] text-[20px] font-normal leading-[1.55] text-[#151010]/80 sm:text-[23px] lg:text-[26px] lg:leading-[43px]">
+            <p className="hero-ref-sans max-w-[560px] text-[20px] font-normal leading-[1.55] text-text sm:text-[23px] lg:text-[26px] lg:leading-[43px]">
               From traffic to conversions, brand to automation — we cover every
               growth lever.
             </p>
@@ -106,7 +106,7 @@ export default function WhyGrowthEnzyme() {
       </div>
 
       {/* Running full-width Growth Enzyme marquee band */}
-       <div className="relative z-10 -mt-6 w-full overflow-hidden bg-[#BEEBFE] py-6 sm:py-7 lg:py-8">
+       <div className="relative z-10 -mt-6 w-full overflow-hidden bg-surface-cyan-light py-6 sm:py-7 lg:py-8">
         <div className="ge-marquee-track">
           <MarqueeSequence />
           <MarqueeSequence ariaHidden />

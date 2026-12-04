@@ -56,7 +56,6 @@ export default function Navbar() {
   const isCaseStudyPage = pathname.startsWith("/case-studies");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [pastHero, setPastHero] = useState(false);
   const [websiteName, setWebsiteName] = useState("Growth Enzyme");
   const [announcementEnabled, setAnnouncementEnabled] = useState(false);
   const [announcementText, setAnnouncementText] = useState("");
@@ -65,9 +64,7 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      const heroCut = Math.max(240, window.innerHeight - 96);
       setScrolled(y > 40);
-      setPastHero(y >= heroCut);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -87,12 +84,11 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const compactScrolled = (isHome || isCaseStudyPage || isBlogPage) && scrolled;
+  const compactScrolled = scrolled;
   const compactRoute = (isCaseStudyPage || isBlogPage) && compactScrolled;
   const blogMenu = isBlogPage;
   const overlayHero = (isHome || isCaseStudyPage) && !scrolled && !menuOpen;
-  const darkLogoInk = isHome && pastHero;
-  const lightLogo = isHome ? darkLogoInk : !(isCaseStudyPage || compactRoute);
+  const transparentNavbar = overlayHero || scrolled;
 
   useEffect(() => {
     let isMounted = true;
@@ -128,22 +124,20 @@ export default function Navbar() {
   return (
     <>
       <div
-        className={`fixed top-0 z-50 w-full transition-colors duration-300 ${isHome || overlayHero || compactRoute
+        className={`fixed top-0 z-50 w-full transition-colors duration-300 ${transparentNavbar
           ? "pointer-events-none bg-transparent"
-          : isBlogPage
-            ? "bg-[#FCF5EB]"
-            : "bg-white"
+          : "bg-surface-neutral"
           }`}
       >
         {announcementEnabled && announcementText && (
-          <div className={`pointer-events-auto flex min-h-9 items-center justify-center px-4 py-2 text-center text-xs font-medium text-[#29382F] sm:text-sm ${isBlogPage
-            ? "border-b-0 bg-[#FCF5EB]"
-            : "border-b border-[#29382F]/10 bg-white"
+          <div className={`pointer-events-auto flex min-h-9 items-center justify-center px-4 py-2 text-center text-xs font-medium text-text sm:text-sm ${isBlogPage
+            ? "border-b-0 bg-surface-neutral"
+            : "border-b border-border/10 bg-surface-neutral"
             }`}>
             {announcementLink ? (
               <Link
                 href={announcementLink}
-                className="transition-opacity hover:opacity-80"
+                className="transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
               >
                 {announcementText}
                 <span className="ml-2">↗</span>
@@ -155,32 +149,17 @@ export default function Navbar() {
         )}
 
         <header
-          className={`w-full transition-all duration-300 ${isBlogPage && compactRoute
-            ? "border-b-0 bg-transparent text-[#29382F] shadow-none"
-            : isHome || overlayHero || compactRoute
-            ? "border-b border-transparent bg-transparent shadow-none"
-            : isBlogPage
-              ? "border-b-0 bg-[#FCF5EB] text-[#29382F] shadow-none"
-              : "border-b border-[#29382F]/10 bg-white text-[#29382F] shadow-[0_3px_15px_rgba(41,56,47,0.05)]"
+          className={`w-full transition-all duration-300 ${transparentNavbar
+            ? `border-b border-transparent bg-transparent ${overlayHero ? "text-on-blue" : "text-brand-indigo"} shadow-none`
+            : "border-b border-border bg-surface-neutral text-brand-indigo shadow-none"
             }`}
         >
           <nav className="mx-auto flex h-[96px] sm:h-[108px] pt-3 sm:pt-4 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-14">
-            {/* Match the dark-bordered light-blue logo pill on inner pages and below the home hero. */}
+            {/* Keep the logo lockup legible over both the hero and light navbar. */}
             <Link
               href="/"
               aria-label={`${websiteName} home`}
-              className={`hero-ref-sans pointer-events-auto relative z-50 flex items-center gap-2.5 transition-transform duration-300 hover:scale-[1.03] ${isHome
-                ? lightLogo
-                  ? "rounded-[10px] border-2 border-[#151010] bg-[#BEEBFE] px-4 py-2"
-                  : compactScrolled
-                    ? "rounded-[10px] border-2 border-white bg-[#0039FF]/85 px-4 py-2 backdrop-blur-sm"
-                    : "rounded-[10px] border-2 border-white bg-transparent px-4 py-2"
-                : overlayHero
-                  ? "rounded-[10px] border-2 border-white bg-transparent px-4 py-2"
-                  : compactRoute
-                    ? "rounded-[10px] border-2 border-white bg-[#0039FF]/85 px-4 py-2 backdrop-blur-sm"
-                  : "rounded-[10px] border-2 border-[#151010] bg-[#BEEBFE] px-4 py-2"
-                }`}
+              className={`hero-ref-sans pointer-events-auto relative z-50 flex items-center gap-2.5 rounded-[10px] border-2 border-surface-white bg-brand-blue px-4 py-2 transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
             >
               <Image
                 src="/images/logo.png"
@@ -194,16 +173,13 @@ export default function Navbar() {
                   }`}
               />
               <span
-                className={`text-[20px] sm:text-[24px] font-extrabold leading-none tracking-[-0.02em] ${lightLogo
-                  ? "text-[#151010]"
-                  : "text-white"
-                  }`}
+                className="text-[20px] font-extrabold leading-none tracking-[-0.02em] text-on-blue sm:text-[24px]"
               >
                 {websiteName}
               </span>
             </Link>
 
-            {/* Full Desktop Navigation (hidden as soon as scroll starts on home) */}
+            {/* Full desktop navigation collapses to the logo and menu while scrolling. */}
             {!compactScrolled && !isBlogPage && (
               <div className="hero-ref-sans pointer-events-auto hidden items-center gap-5 lg:gap-7 md:flex">
                 {navLinks.map((link) => {
@@ -213,15 +189,13 @@ export default function Navbar() {
                       key={link.name}
                       href={link.href}
                       className={`relative whitespace-nowrap py-1 text-[18px] lg:text-[20px] font-extrabold leading-[1.135] tracking-[-0.015em] transition-colors duration-200 ${overlayHero
-                        ? "text-white hover:text-[#CEFF00] drop-shadow-[0_1px_3px_rgba(12,24,105,0.4)]"
-                        : active
-                          ? "text-[#D78359]"
-                          : "text-[#29382F] hover:text-[#D78359]"
-                        }`}
+                        ? "text-on-blue hover:text-surface-cyan-light drop-shadow-[0_1px_3px_rgba(21,35,71,0.4)]"
+                        : "text-brand-indigo hover:text-brand-blue"
+                        } focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
                     >
                       {link.name}
                       {active && !overlayHero && (
-                        <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-[#D78359]" />
+                        <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-surface-white/80" />
                       )}
                     </Link>
                   );
@@ -230,34 +204,34 @@ export default function Navbar() {
                 {/* Let's Talk Button */}
                 <Link
                   href="/#contact"
-                  className="hero-ref-sans ml-1 lg:ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[10px] bg-[#CEFF00] px-6 py-3 sm:px-7 sm:py-3.5 text-[18px] lg:text-[20px] font-extrabold leading-[1.135] tracking-[-0.015em] text-[#151010] shadow-[0_4px_18px_rgba(13,17,10,0.16)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-[#d8ff24]"
+                  className={`hero-ref-sans ml-1 lg:ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[10px] bg-brand-lime px-6 py-3 sm:px-7 sm:py-3.5 text-[18px] lg:text-[20px] font-extrabold leading-[1.135] tracking-[-0.015em] text-text shadow-[0_4px_18px_rgba(21,35,71,0.16)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
                 >
-                  Let's Talk
+                  Let&apos;s Talk
                 </Link>
               </div>
             )}
 
-            {/* Signature #CEFF00 3-Line Menu Button (mobile always + desktop on scroll) */}
+            {/* Lime 3-line menu button (mobile always + desktop on scroll) */}
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen(!menuOpen)}
               className={`pointer-events-auto relative z-50 flex cursor-pointer items-center justify-center rounded-[12px] ${compactRoute || blogMenu
-                ? "h-[64px] w-[64px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)]"
-                : "h-[48px] w-[52px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)]"
+                ? "h-[64px] w-[64px] bg-brand-lime text-text shadow-[0_4px_16px_rgba(21,35,71,0.14)]"
+                : "h-[48px] w-[52px] bg-brand-lime text-text shadow-[0_4px_16px_rgba(21,35,71,0.14)]"
                 } transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98] ${compactScrolled || isBlogPage ? "" : "md:hidden"
-                }`}
+                } focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
             >
               <span className={`flex flex-col justify-center ${compactRoute || blogMenu ? "w-8 gap-[6px]" : "w-7 gap-[5px]"}`} aria-hidden="true">
-                <span className={`h-[3px] rounded-full bg-[#151010] ${compactRoute || blogMenu ? "w-5 self-end" : "w-4 self-end"}`} />
-                <span className={`h-[3px] rounded-full bg-[#151010] ${compactRoute || blogMenu ? "w-8" : "w-7"}`} />
-                <span className={`h-[3px] rounded-full bg-[#151010] ${compactRoute || blogMenu ? "w-5 self-start" : "w-4 self-start"}`} />
+                <span className={`h-[3px] rounded-full bg-text ${compactRoute || blogMenu ? "w-5 self-end" : "w-4 self-end"}`} />
+                <span className={`h-[3px] rounded-full bg-text ${compactRoute || blogMenu ? "w-8" : "w-7"}`} />
+                <span className={`h-[3px] rounded-full bg-text ${compactRoute || blogMenu ? "w-5 self-start" : "w-4 self-start"}`} />
               </span>
             </button>
           </nav>
 
-          {/* Full-height Cobalt #0039FF Navigation Overlay Drawer matching reference */}
+          {/* Full-height indigo navigation overlay drawer */}
           {menuOpen && (
             <div
               role="dialog"
@@ -270,31 +244,31 @@ export default function Navbar() {
                 type="button"
                 aria-label="Close navigation menu"
                 onClick={() => setMenuOpen(false)}
-                className="hidden flex-1 cursor-default bg-[#07164D]/35 backdrop-blur-xs sm:block"
+                className="hidden flex-1 cursor-default bg-surface-dark/35 backdrop-blur-xs sm:block"
               />
 
-              {/* Right-aligned #0039FF panel with glowing #CEFF00 X, large bold yellow-hover links, CTA & socials */}
-              <div className="relative flex h-full w-full flex-col justify-between overflow-y-auto bg-[#0039FF]/95 px-8 pt-6 pb-8 backdrop-blur-xl shadow-[-18px_0_48px_rgba(6,18,75,0.38)] sm:w-[460px] sm:px-11 sm:pt-7 sm:pb-10 md:w-[490px]">
-                {/* Top bar: glowing #CEFF00 X close button */}
+              {/* Royal-blue drawer with lime close and CTA controls */}
+              <div className="relative flex h-full w-full flex-col justify-between overflow-y-auto bg-brand-blue/95 px-8 pt-6 pb-8 backdrop-blur-xl shadow-[-18px_0_48px_rgba(21,35,71,0.38)] sm:w-[460px] sm:px-11 sm:pt-7 sm:pb-10 md:w-[490px]">
+                {/* Top bar: lime close button */}
                 <div className="flex items-center justify-end">
                   <button
                     type="button"
                     aria-label="Close menu"
                     onClick={() => setMenuOpen(false)}
-                    className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-[14px] bg-[#CEFF00] text-[#151010] shadow-[0_0_26px_rgba(206,255,0,0.7)] transition-transform duration-200 hover:scale-105 active:scale-95"
+                    className="flex h-[52px] w-[52px] cursor-pointer items-center justify-center rounded-[14px] bg-brand-lime text-text shadow-[0_0_26px_rgba(121,172,0,0.45)] transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                   >
                     <X size={26} strokeWidth={2.8} />
                   </button>
                 </div>
 
-                {/* Main stacked navigation links — white by default, bright #CEFF00 yellow on hover */}
+                {/* Main stacked navigation links use white and pale-cyan contrast */}
                 <nav aria-label="Drawer navigation" className="my-auto flex flex-col gap-2 py-4 sm:gap-2.5">
                   {navLinks.map((link) => (
                     <Link
                       key={link.name}
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className="w-fit whitespace-nowrap text-[44px] font-extrabold leading-[1.08] tracking-[-0.025em] text-white transition-all duration-150 hover:translate-x-1.5 hover:text-[#CEFF00] focus-visible:text-[#CEFF00] focus-visible:outline-none sm:text-[52px] md:text-[56px]"
+                      className="w-fit whitespace-nowrap text-[44px] font-extrabold leading-[1.08] tracking-[-0.025em] text-on-blue transition-all duration-150 hover:translate-x-1.5 hover:text-surface-cyan-light focus-visible:text-surface-cyan-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-blue sm:text-[52px] md:text-[56px]"
                     >
                       {link.name}
                     </Link>
@@ -306,7 +280,7 @@ export default function Navbar() {
                   <Link
                     href="/#contact"
                     onClick={() => setMenuOpen(false)}
-                    className="hero-ref-sans inline-flex w-fit items-center gap-3 rounded-[12px] bg-[#CEFF00] px-7 py-4 text-[18px] font-extrabold leading-none tracking-[-0.015em] text-[#151010] shadow-[0_6px_22px_rgba(13,17,10,0.2)] transition-transform duration-200 hover:scale-[1.03] hover:bg-[#d8ff33]"
+                    className="hero-ref-sans inline-flex w-fit items-center gap-3 rounded-[12px] bg-brand-lime px-7 py-4 text-[18px] font-extrabold leading-none tracking-[-0.015em] text-text shadow-[0_6px_22px_rgba(21,35,71,0.2)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                   >
                     <span>Let&apos;s Talk</span>
                     <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden="true" />
@@ -320,7 +294,7 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.name}
-                        className="flex h-11 w-11 items-center justify-center rounded-full bg-[#151010] text-white transition-all duration-200 hover:scale-105 hover:bg-[#CEFF00] hover:text-[#151010]"
+                        className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-dark text-on-blue transition-all duration-200 hover:scale-105 hover:bg-brand-lime hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                       >
                         {social.icon}
                       </a>
@@ -340,7 +314,7 @@ export default function Navbar() {
           className={`w-full ${announcementEnabled && announcementText
             ? "h-[118px] sm:h-[124px]"
             : "h-[82px] sm:h-[88px]"
-            } ${isBlogPage ? "bg-[#FCF5EB]" : "bg-white"}`}
+            } bg-surface-neutral`}
         />
       )}
     </>

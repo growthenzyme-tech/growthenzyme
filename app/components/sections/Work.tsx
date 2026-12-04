@@ -35,7 +35,7 @@ export default function Work() {
     return (
         <section
             id="work"
-            className="wk relative w-full overflow-hidden bg-[#FDF3E7] px-5 py-16 text-[#0A0A0A] sm:px-10 sm:py-20 lg:px-16 lg:py-24"
+            className="wk relative w-full overflow-hidden bg-surface-neutral px-5 py-16 text-text sm:px-10 sm:py-20 lg:px-16 lg:py-24"
         >
 <style>{`
     @font-face {
@@ -90,7 +90,7 @@ export default function Work() {
 `}</style>
             <div className="mx-auto max-w-[1536px]">
                 <header className="mb-8 sm:mb-10">
-              <h2 className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0039FF] md:text-[48px]">
+              <h2 className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-brand-blue md:text-[48px]">
     Work we&apos;re proud of.
 </h2>
                     {/* <p className="mt-2 max-w-[540px] text-[16px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80">
@@ -101,7 +101,7 @@ export default function Work() {
                 <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-7 lg:gap-y-12">
                     {portfolioProjects.map((project) => (
                         <article key={project.src} className="min-w-0">
-                            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] border border-black/10 bg-black/[0.06]">
+                            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] border border-border bg-surface-cyan-light">
                                 <Image
                                     src={project.src}
                                     alt={project.alt}
@@ -122,19 +122,19 @@ export default function Work() {
                                             key={category}
                                             className={`inline-flex items-center gap-1.5 rounded-[6px] px-4 py-1.5 text-[14px] font-medium leading-none tracking-[0.01em] ${
                                                 isInProgress
-                                                    ? "bg-[#CEFF00] text-[#0A0A0A]"
-                                                    : "bg-[#BEEBFD] text-[#0A0A0A]"
-                                            }`}
+                                                    ? "bg-brand-lime text-text"
+                                                    : "bg-surface-cyan-light text-brand-indigo"
+                                            } transition-colors duration-200 hover:bg-brand-indigo hover:text-on-blue`}
                                         >
                                             {isInProgress && (
-                                                <span className="h-1.5 w-1.5 rounded-full bg-[#0039FF]" />
+                                                <span className="h-1.5 w-1.5 rounded-full bg-text" />
                                             )}
                                             {category}
                                         </span>
                                     );
                                 })}
 
-                            <h3 className="font-proxima ml-1 text-[22px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#0A0A0A] md:text-[24px]">
+                            <h3 className="font-proxima ml-1 text-[22px] font-semibold leading-[1.28] tracking-[-0.02em] text-text md:text-[24px]">
     {project.name}
 </h3>
                             </div>

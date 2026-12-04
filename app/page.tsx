@@ -10,7 +10,7 @@ import Footer from "./components/sections/Footer";
 import LeadCapture from "./components/sections/LeadCapture";
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface-neutral">
 
       <Hero />
 

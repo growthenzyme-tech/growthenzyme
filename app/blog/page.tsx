@@ -178,7 +178,7 @@ export default function BlogPage() {
 
     return (
         <>
-            <main className="bl min-h-screen overflow-hidden bg-[#FCF5EB] text-[#0A0A0A]">
+            <main className="bl min-h-screen overflow-hidden bg-surface-neutral text-text">
                 <style>{`
                     @import url('https://fonts.cdnfonts.com/css/proxima-nova-2');
                     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -197,7 +197,7 @@ export default function BlogPage() {
                 {/* ================= TOP FILTER BAR ONLY (Category Pills + Search, 16px) ================= */}
                 <section
                     id="blog-feed"
-                    className="bg-[#FCF5EB] px-6 pb-8 pt-24 sm:px-10 sm:pt-28 lg:px-16"
+                    className="bg-surface-neutral px-6 pb-8 pt-24 sm:px-10 sm:pt-28 lg:px-16"
                 >
                     <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 lg:flex-row">
                         {/* Category Filter Pills (16px) matching reference */}
@@ -211,9 +211,9 @@ export default function BlogPage() {
                                         onClick={() => setActiveCategory(category)}
                                         className={`bl-magnify cursor-pointer rounded-[8px] px-4 py-2 text-[16px] font-medium tracking-[-0.01em] ${
                                             isActive
-                                                ? "bg-[#0039FF] font-semibold text-white shadow-sm"
-                                                : "border border-black/10 bg-white text-[#0A0A0A] hover:border-[#0039FF]/40 hover:text-[#0039FF]"
-                                        }`}
+                                                ? "bg-brand-blue font-semibold text-on-blue shadow-sm"
+                                                : "border border-control-border bg-surface-white text-text hover:border-brand-indigo hover:text-brand-indigo"
+                                        } focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus`}
                                     >
                                         {category}
                                     </button>
@@ -225,14 +225,14 @@ export default function BlogPage() {
                         <div className="relative w-full max-w-[300px]">
                             <Search
                                 size={17}
-                                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0039FF]"
+                                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-indigo"
                             />
                             <input
                                 type="text"
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
                                 placeholder="Search articles..."
-                                className="w-full rounded-[10px] border border-black/10 bg-white py-2.5 pl-10 pr-4 text-[16px] text-[#0A0A0A] outline-none transition-colors placeholder:text-neutral-400 focus:border-[#0039FF]"
+                                className="w-full rounded-[10px] border border-control-border bg-surface-white py-2.5 pl-10 pr-4 text-[16px] text-text outline-none transition-colors placeholder:text-text-muted focus:border-focus focus:ring-2 focus:ring-focus focus:ring-offset-2 focus:ring-offset-surface-neutral"
                             />
                         </div>
                     </div>
@@ -240,23 +240,23 @@ export default function BlogPage() {
 
                 {/* ================= BLOG CONTENT ================= */}
                 {loading ? (
-                    <section className="bg-[#FCF5EB] px-6 py-28 text-center">
-                        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#BEEBFD] border-t-[#0039FF]" />
-                        <p className="mt-4 text-[14px] text-neutral-600">
+                    <section className="bg-surface-neutral px-6 py-28 text-center">
+                        <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-surface-cyan border-t-brand-blue" />
+                        <p className="mt-4 text-[14px] text-text-muted">
                             Loading articles...
                         </p>
                     </section>
                 ) : error ? (
-                    <section className="bg-[#FCF5EB] px-6 py-28 text-center">
-                        <p className="text-sm font-medium text-red-600">{error}</p>
+                    <section className="bg-surface-neutral px-6 py-28 text-center">
+                        <p className="text-sm font-medium text-error">{error}</p>
                     </section>
                 ) : filteredBlogs.length === 0 ? (
-                    <section className="bg-[#FCF5EB] px-6 py-28 text-center">
-                        <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-[#0039FF] sm:text-4xl">
+                    <section className="bg-surface-neutral px-6 py-28 text-center">
+                        <h2 className="text-3xl font-extrabold tracking-[-0.02em] text-brand-blue sm:text-4xl">
                             No articles found
                         </h2>
 
-                        <p className="mt-3 text-[14px] text-neutral-600">
+                        <p className="mt-3 text-[14px] text-text-muted">
                             Try another category or search term.
                         </p>
 
@@ -266,7 +266,7 @@ export default function BlogPage() {
                                 setSearch("");
                                 setActiveCategory("All");
                             }}
-                            className="bl-magnify mt-6 cursor-pointer rounded-[10px] bg-[#CEFF00] px-6 py-3 text-[12px] font-bold text-[#0A0A0A] hover:bg-[#0039FF] hover:text-[#CEFF00]"
+                            className="bl-magnify mt-6 cursor-pointer rounded-[10px] bg-brand-lime px-6 py-3 text-[12px] font-bold text-text hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                         >
                             Clear Filters
                         </button>
@@ -278,7 +278,7 @@ export default function BlogPage() {
                             className="px-6 pb-14 pt-2 sm:px-10 lg:px-16"
                             style={{
                                 background:
-                                    "linear-gradient(180deg, #FCF5EB 0%, #FCF5EB 45%, #E8F4F9 76%, #CBEBFB 100%)",
+                                    "linear-gradient(180deg, var(--surface-neutral) 0%, var(--surface-neutral) 45%, var(--surface-cyan-light) 76%, var(--surface-cyan) 100%)",
                             }}
                         >
                             <div className="mx-auto max-w-[1440px]">
@@ -288,7 +288,7 @@ export default function BlogPage() {
                                             {/* Large Rounded 16:10 Image */}
                                             <Link
                                                 href={`/blog/${blog.slug || blog.id}`}
-                                                className="relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#BEEBFD]"
+                                                className="relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-surface-cyan focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                             >
                                                 {blog.coverImage ? (
                                                     <img
@@ -297,7 +297,7 @@ export default function BlogPage() {
                                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                                     />
                                                 ) : (
-                                                    <div className="flex h-full items-center justify-center bg-[#BEEBFD] text-sm font-bold text-[#0039FF]">
+                                                    <div className="flex h-full items-center justify-center bg-surface-cyan text-sm font-bold text-brand-indigo">
                                                         {idx === 0 && leadBlog ? "Featured Article" : "GrowthEnzyme"}
                                                     </div>
                                                 )}
@@ -306,11 +306,11 @@ export default function BlogPage() {
                                             {/* Category Pill + Bold Title + 22px Description under image */}
                                             <div className="mt-4 flex flex-col items-start">
                                                 <div className="flex flex-wrap items-center gap-2">
-                                                    <span className="inline-flex rounded-[6px] bg-[#CEFF00] px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A]">
+                                                    <span className="inline-flex rounded-[6px] bg-brand-lime px-2.5 py-1 text-[12px] font-semibold text-text">
                                                         {blog.category || (idx === 0 && leadBlog ? "Featured Article" : "Insights")}
                                                     </span>
                                                     {idx === 0 && leadBlog && (
-                                                        <span className="inline-flex rounded-[6px] bg-[#BEEBFD] px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A]">
+                                                        <span className="inline-flex rounded-[6px] bg-surface-cyan-light px-2.5 py-1 text-[12px] font-semibold text-brand-indigo">
                                                             Editor&apos;s Pick
                                                         </span>
                                                     )}
@@ -318,20 +318,20 @@ export default function BlogPage() {
 
                                                 <Link
                                                     href={`/blog/${blog.slug || blog.id}`}
-                                                    className="block"
+                                                    className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                                 >
-                                                    <h2 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] transition-colors group-hover:text-[#0039FF] md:text-[22px]">
+                                                    <h2 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-text transition-colors group-hover:text-brand-indigo md:text-[22px]">
                                                         {blog.title}
                                                     </h2>
 
-                                                    <p className="mt-2 line-clamp-3 text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-[#222222]/85 md:text-[16px]">
+                                                    <p className="mt-2 line-clamp-3 text-[15px] font-normal leading-[1.55] tracking-[-0.01em] text-text-muted md:text-[16px]">
                                                         {blog.excerpt || "Discover our latest insights and ideas."}
                                                     </p>
                                                 </Link>
 
-                                                <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-medium text-neutral-600">
+                                                <div className="mt-4 flex flex-wrap items-center gap-4 text-[12px] font-medium text-text-muted">
                                                     <span className="inline-flex items-center gap-1.5">
-                                                        <CalendarDays size={13} className="text-[#0039FF]" />
+                                                        <CalendarDays size={13} className="text-brand-indigo" />
                                                         {formatDate(blog.publishedAt || blog.createdAt)}
                                                     </span>
 
@@ -351,32 +351,32 @@ export default function BlogPage() {
                             className="w-full px-6 py-14 sm:px-10 md:py-16 lg:px-16"
                             style={{
                                 background:
-                                    "linear-gradient(180deg, #CBEBFB 0%, #C2E9FA 85%, #C0E8FA 100%)",
+                                    "linear-gradient(180deg, var(--surface-cyan) 0%, var(--surface-cyan-light) 85%, var(--surface-cyan) 100%)",
                             }}
                         >
                             <div className="mx-auto max-w-[1440px]">
                                 {/* Section Heading */}
                                 <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                                     <div>
-                                        <p className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-[#0039FF]">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-[#0039FF]" />
+                                        <p className="mb-2 flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-brand-indigo">
+                                            <span className="h-1.5 w-1.5 rounded-full bg-brand-lime" />
                                             Explore Our Journal
                                         </p>
 
-                                        <h2 className="text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0039FF] sm:text-[42px]">
+                                        <h2 className="text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] text-brand-indigo sm:text-[42px]">
                                             Latest Articles.
                                         </h2>
                                     </div>
 
-                                    <span className="inline-flex w-fit rounded-[6px] bg-white/80 px-3 py-1 text-[12px] font-bold text-[#0A0A0A]">
+                                    <span className="inline-flex w-fit rounded-[6px] bg-surface-white px-3 py-1 text-[12px] font-bold text-text">
                                         {gridBlogs.length} Articles
                                     </span>
                                 </div>
 
                                 {/* 4-Column Articles Grid matching Images 2 & 3 */}
                                 {gridBlogs.length === 0 ? (
-                                    <div className="rounded-[20px] bg-white/70 px-6 py-16 text-center">
-                                        <p className="text-xl font-bold text-[#0A0A0A]">
+                                    <div className="rounded-[20px] bg-surface-white px-6 py-16 text-center">
+                                        <p className="text-xl font-bold text-text">
                                             No more articles to display.
                                         </p>
                                     </div>
@@ -390,7 +390,7 @@ export default function BlogPage() {
                                                 {/* Rounded Image with Top-Left Lime Category Pill */}
                                                 <Link
                                                     href={`/blog/${blog.slug || blog.id}`}
-                                                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-white/60"
+                                                    className="relative block aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-surface-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                                 >
                                                     {blog.coverImage ? (
                                                         <img
@@ -399,32 +399,32 @@ export default function BlogPage() {
                                                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                                                         />
                                                     ) : (
-                                                        <div className="flex h-full items-center justify-center bg-[#0039FF]/10 text-xs font-bold text-[#0039FF]">
+                                                        <div className="flex h-full items-center justify-center bg-brand-blue/10 text-xs font-bold text-brand-indigo">
                                                             GrowthEnzyme
                                                         </div>
                                                     )}
 
-                                                    <span className="absolute left-3 top-3 rounded-[6px] bg-[#CEFF00] px-2.5 py-1 text-[11px] font-semibold leading-none text-[#0A0A0A]">
+                                                    <span className="absolute left-3 top-3 rounded-[6px] bg-brand-lime px-2.5 py-1 text-[11px] font-semibold leading-none text-text">
                                                         {blog.category || "Insights"}
                                                     </span>
                                                 </Link>
 
                                                 {/* Card Body directly below image */}
                                                 <div className="mt-3.5 flex flex-1 flex-col">
-                                                    <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[#0A0A0A]/65">
+                                                    <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-text-muted">
                                                         <CalendarDays size={11} />
                                                         {formatDate(blog.publishedAt || blog.createdAt)}
                                                     </div>
 
                                                     <Link
                                                         href={`/blog/${blog.slug || blog.id}`}
-                                                        className="block"
+                                                        className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                                     >
-                                                        <h3 className="line-clamp-2 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0A0A0A] transition-colors duration-200 group-hover:text-[#0039FF] md:text-[22px]">
+                                                        <h3 className="line-clamp-2 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-text transition-colors duration-200 group-hover:text-brand-indigo md:text-[22px]">
                                                             {blog.title}
                                                         </h3>
 
-                                                        <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-[#0A0A0A]/80 md:text-[16px]">
+                                                        <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-text-muted md:text-[16px]">
                                                             {blog.excerpt}
                                                         </p>
                                                     </Link>
@@ -440,7 +440,7 @@ export default function BlogPage() {
                                         <button
                                             type="button"
                                             onClick={() => setVisibleCount((current) => current + 4)}
-                                            className="bl-magnify inline-flex cursor-pointer items-center gap-2.5 rounded-[10px] bg-[#CEFF00] px-7 py-3.5 text-[13px] font-bold tracking-[-0.01em] text-[#0A0A0A] shadow-sm hover:bg-[#0039FF] hover:text-[#CEFF00]"
+                                            className="bl-magnify inline-flex cursor-pointer items-center gap-2.5 rounded-[10px] bg-brand-lime px-7 py-3.5 text-[13px] font-bold tracking-[-0.01em] text-text shadow-sm hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                                         >
                                             <span>
                                                 View More Articles [{remainingCount}]
