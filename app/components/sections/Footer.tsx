@@ -335,7 +335,7 @@ export default function Footer() {
                 </p>
 
                 <Link
-                    href="/#contact"
+                    href="mailto:contact@growthenzyme.com"
                     className="group mt-6 inline-flex items-center gap-2 rounded-xl border-2 border-[#CEFF00] bg-transparent px-6 py-3 text-[16px] font-bold text-[#CEFF00] transition-colors duration-300 hover:bg-[#CEFF00] hover:text-[#0039FF]"
                     style={{
                         transition: "transform 80ms ease-out, background-color 300ms ease, color 300ms ease",

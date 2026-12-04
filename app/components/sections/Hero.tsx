@@ -561,14 +561,13 @@ export default function Hero() {
         );
         visibilityObserver.observe(root);
 
-        // Subtle Hero content entrance aligned with SplashScreen exit
+        // Subtle hero content entrance
         gsap.from(q(".hero-headline, .hero-support, .hero-cta-wrap"), {
           y: 16,
           opacity: 0,
           duration: 0.55,
           stagger: 0.08,
           ease: "power2.out",
-          delay: 1.35,
           clearProps: "transform,opacity",
         });
 
@@ -654,10 +653,10 @@ export default function Hero() {
       </div>
 
       {/* Hero central content (kept cleanly beneath fixed Navbar z-50 on scroll) */}
-      <div className="pointer-events-none absolute inset-0 z-[48] flex w-full flex-col items-center justify-center px-8 pt-6 sm:px-10 sm:pt-8 lg:px-14">
+      <div className="pointer-events-none absolute inset-0 z-[48] flex w-full flex-col items-center justify-center px-4 pt-6 sm:px-10 sm:pt-8 lg:px-14">
         <h1
           aria-label="We Catalyse"
-          className="hero-headline hero-ref-display pointer-events-auto flex flex-wrap items-baseline justify-center text-center text-[56px] font-extrabold not-italic leading-none tracking-[-0.02em] text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
+          className="hero-headline hero-ref-display pointer-events-auto flex flex-nowrap items-baseline justify-center text-center text-[clamp(2.25rem,10vw,3.5rem)] font-extrabold not-italic leading-none tracking-[-0.02em] text-[#CEFF00] [text-shadow:0_2px_20px_rgba(12,24,105,0.35)] sm:text-[84px] md:text-[104px] lg:text-[120px]"
         >
           <span>W</span>
           {/* Transforma-style cursive alternate 'e' matched to ExtraBold stem weight */}
@@ -696,12 +695,12 @@ export default function Hero() {
           </svg>
           <span>yse</span>
         </h1>
-        <p className="hero-support hero-ref-sans pointer-events-auto mt-1.5 text-center text-[26px] font-extrabold leading-[1.13] tracking-[-0.015em] text-[#FFF7EC] [text-shadow:0_2px_16px_rgba(12,24,105,0.4)] sm:mt-2 sm:text-[36px] md:text-[42px] lg:text-[48px]">
+        <p className="hero-support hero-ref-sans pointer-events-auto mt-1.5 text-center text-[clamp(1.25rem,6.5vw,1.625rem)] font-extrabold leading-[1.13] tracking-[-0.015em] text-[#FFF7EC] [text-shadow:0_2px_16px_rgba(12,24,105,0.4)] sm:mt-2 sm:text-[36px] md:text-[42px] lg:text-[48px]">
           Digital Growth
         </p>
         <div className="hero-cta-wrap pointer-events-auto mt-6 flex items-center justify-center sm:mt-7">
           <Link
-            href="https://growthenzyme.growthenzymetech.workers.dev/#contact"
+            href="/#contact"
             className="hero-cta hero-ref-sans inline-flex items-center justify-center gap-3 rounded-[10px] bg-[#CEFF00] px-8 py-4 text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] text-[#151010] shadow-[0_6px_22px_rgba(13,17,10,0.2)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-[#d8ff24] sm:px-9 sm:py-[18px] sm:text-[20px]"
           >
             <span>Start Growing</span>
