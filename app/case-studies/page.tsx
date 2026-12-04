@@ -1,5 +1,5 @@
 "use client";
-
+import GildedFractureBackground from "@/app/components/GildedFractureBackground";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -156,45 +156,57 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
             `}</style>
 
             {/* HERO SECTION — Dark/Blue visual banner with #CEFF00 headline & wavy bottom edge */}
-            <section className="relative flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#08122E] pb-20 pt-28 text-white sm:min-h-[440px] sm:pb-24 sm:pt-32">
-                {heroStudies[0]?.coverImage && (
-                    <Image
-                        src={heroStudies[0].coverImage}
-                        alt={heroStudies[0].coverImageAlt || heroStudies[0].title}
-                        fill
-                        unoptimized
-                        priority
-                        className="object-cover object-center opacity-35"
-                    />
-                )}
+     {/* HERO SECTION — Gilded Fracture + blue gradient + lime headline */}
+<section className="relative isolate flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-[#08122E] pb-20 pt-28 text-white sm:min-h-[440px] sm:pb-24 sm:pt-32">
 
-                {/* Deep royal-blue to dark editorial vignette matching screenshot */}
-                <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
-                    style={{
-                        background:
-                            "linear-gradient(180deg, rgba(0,57,255,0.68) 0%, rgba(10,16,38,0.72) 55%, rgba(10,14,26,0.85) 100%)",
-                    }}
-                />
+    {/* Optional case-study cover image, behind the shader */}
+    {heroStudies[0]?.coverImage && (
+        <Image
+            src={heroStudies[0].coverImage}
+            alt={heroStudies[0].coverImageAlt || heroStudies[0].title}
+            fill
+            unoptimized
+            priority
+            className="z-0 object-cover object-center opacity-35"
+        />
+    )}
 
-                <div className="relative z-10 mx-auto max-w-[1140px] px-5 text-center sm:px-8">
-                    <h1 className="mx-auto max-w-4xl text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#CEFF00] sm:text-[48px] lg:text-[60px]">
-                        Real Growth. Real Stories. Verified Impact.
-                    </h1>
-                </div>
+    {/* Gilded Fracture — mounted immediately */}
+    <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+    >
+        <GildedFractureBackground />
+    </div>
 
-                {/* Bottom animated cream wave transitioning into #FCF5EB */}
-                <div
-                    aria-hidden="true"
-                    className="cs-wave pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[28px]"
-                    style={{
-                        backgroundImage: HERO_WAVE_CREAM,
-                        backgroundRepeat: "repeat-x",
-                        backgroundSize: "300px 28px",
-                    }}
-                />
-            </section>
+    {/* Keep this blue gradient ABOVE the shader so it remains visible */}
+    <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2]"
+        style={{
+           background:
+    "linear-gradient(180deg, rgba(0,57,255,0.88) 0%, rgba(10,16,38,0.84) 55%, rgba(10,14,26,0.92) 100%)",
+        }}
+    />
+
+    {/* Headline */}
+    <div className="relative z-10 mx-auto max-w-[1140px] px-5 text-center sm:px-8">
+        <h1 className="mx-auto max-w-4xl text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#CEFF00] sm:text-[48px] lg:text-[60px]">
+            Real Growth. Real Stories. Verified Impact.
+        </h1>
+    </div>
+
+    {/* Animated cream wave */}
+    <div
+        aria-hidden="true"
+        className="cs-wave pointer-events-none absolute inset-x-0 bottom-[-1px] z-20 h-[28px]"
+        style={{
+            backgroundImage: HERO_WAVE_CREAM,
+            backgroundRepeat: "repeat-x",
+            backgroundSize: "300px 28px",
+        }}
+    />
+</section>
 
             {/* FILTER PILLS + SEARCH ROW on #FCF5EB (matching Image 1 & Image 2) */}
             <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-8 sm:px-10 lg:px-16">
