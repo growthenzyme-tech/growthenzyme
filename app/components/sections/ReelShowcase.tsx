@@ -175,11 +175,39 @@ export default function ReelShowcase() {
       aria-label="Featured Social Reels"
       className="relative w-full bg-[#9DD8FE] pt-10 pb-2 sm:pt-12 sm:pb-3 lg:pt-14 lg:pb-4"
     >
+      <style>{`
+        @keyframes serviceDiamondBlink {
+          0% {
+            opacity: 1;
+            transform: rotate(0deg);
+          }
+          33.333% {
+            opacity: 1;
+            transform: rotate(360deg);
+          }
+          33.334%, 100% {
+            opacity: 0;
+            transform: rotate(360deg);
+          }
+        }
+
+        .service-diamond {
+          animation: serviceDiamondBlink 15s linear infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .service-diamond {
+            animation: none;
+            opacity: 1;
+            transform: none;
+          }
+        }
+      `}</style>
       <div className="w-full">
         <div
           ref={trackRef}
           onScroll={syncScrollState}
-          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-5 px-5 py-4 sm:gap-6 sm:scroll-pl-8 sm:px-8 lg:gap-6 lg:scroll-pl-12 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-5 px-5 pt-20 pb-4 sm:gap-6 sm:scroll-pl-8 sm:px-8 lg:gap-6 lg:scroll-pl-12 lg:px-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {reelSlots.map((item) => {
             const Icon = item.Icon;
@@ -216,8 +244,23 @@ export default function ReelShowcase() {
                     setTappedId((prev) => (prev === item.id ? null : item.id));
                   }
                 }}
-                className="group h-[452px] w-[245px] shrink-0 snap-start scroll-mt-[108px] cursor-pointer select-none outline-none [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
+                className="group relative h-[452px] w-[245px] shrink-0 snap-start scroll-mt-[108px] cursor-pointer select-none outline-none [perspective:1200px] transition-all duration-300 sm:h-[476px] sm:w-[255px] lg:h-[504px] lg:w-[clamp(205px,calc((100vw-144px)/4.48),340px)]"
               >
+                {item.slug === "web-design-development" && (
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 100 100"
+                    className="service-diamond pointer-events-none absolute -left-[34px] -top-16 z-20 h-11 w-11 sm:-left-[38px] sm:h-12 sm:w-12"
+                  >
+                    <path
+                      d="M50 4 C57 30 68 39 96 50 C68 61 57 70 50 96 C43 70 32 61 4 50 C32 39 43 30 50 4 Z"
+                      fill="#CEFF00"
+                      stroke="#151010"
+                      strokeWidth="4"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                )}
                 <div
                   className={`relative h-full w-full transition-transform duration-700 [transform-style:preserve-3d] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${isFlipped
                     ? "[transform:rotateY(180deg)]"
