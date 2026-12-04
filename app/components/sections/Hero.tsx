@@ -561,14 +561,13 @@ export default function Hero() {
         );
         visibilityObserver.observe(root);
 
-        // Subtle Hero content entrance aligned with SplashScreen exit
+        // Subtle hero content entrance
         gsap.from(q(".hero-headline, .hero-support, .hero-cta-wrap"), {
           y: 16,
           opacity: 0,
           duration: 0.55,
           stagger: 0.08,
           ease: "power2.out",
-          delay: 1.35,
           clearProps: "transform,opacity",
         });
 
@@ -701,7 +700,7 @@ export default function Hero() {
         </p>
         <div className="hero-cta-wrap pointer-events-auto mt-6 flex items-center justify-center sm:mt-7">
           <Link
-            href="https://growthenzyme.growthenzymetech.workers.dev/#contact"
+            href="/#contact"
             className="hero-cta hero-ref-sans inline-flex items-center justify-center gap-3 rounded-[10px] bg-[#CEFF00] px-8 py-4 text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] text-[#151010] shadow-[0_6px_22px_rgba(13,17,10,0.2)] transition-[transform,background-color] duration-200 hover:scale-[1.03] hover:bg-[#d8ff24] sm:px-9 sm:py-[18px] sm:text-[20px]"
           >
             <span>Start Growing</span>
