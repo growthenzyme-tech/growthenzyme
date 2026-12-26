@@ -2,28 +2,28 @@ import Image from "next/image";
 
 const portfolioProjects = [
     {
-        src: "/images/jclick.jpeg",
+        src: "/images/service4.png",
         alt: "JClick Solutions campaign",
         objectPosition: "center",
         name: "JClick Solutions",
         categories: ["Performance Marketing", "Meta Ads", "EdTech"],
     },
     {
-        src: "/images/dreamdecor.jpeg",
+        src: "/images/service3.png",
         alt: "Dream Decor Interior campaign",
-        objectPosition: "left",
+        objectPosition: "center",
         name: "Dream Decor Interior",
         categories: ["Performance Marketing", "Meta Ads", "SMM"],
     },
     {
-        src: "/images/ayur.jpeg",
+        src: "/images/service2.png",
         alt: "Pattanam Vaidhyar Vaidhyasalai project",
         objectPosition: "center",
         name: "Pattanam Vaidhyar Vaidhyasalai",
         categories: ["Web Design", "Landing Page"],
     },
     {
-        src: "/images/hameed.jpeg",
+        src: "/images/service1.png",
         alt: "Hameed Marine project",
         objectPosition: "center",
         name: "Hameed Marine",

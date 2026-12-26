@@ -19,8 +19,9 @@ const reelSlots = [
     slug: "performance-marketing",
     line1: "Performance",
     line2: "Marketing",
-    videoSrc: "/videos/meta.mp4",
-    title: "Performance Marketing reel",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/performance.webp",
+    title: "Performance Marketing 4K showcase",
     description:
       "Google Ads, Meta Ads, and multi-channel campaigns engineered for measurable ROAS.",
     Icon: Megaphone,
@@ -30,8 +31,9 @@ const reelSlots = [
     slug: "business-automation",
     line1: "Business",
     line2: "Automation",
-    videoSrc: "/videos/business.mp4",
-    title: "Business Automation reel",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/business.webp",
+    title: "Business Automation 4K showcase",
     description:
       "n8n-powered workflows that eliminate repetitive tasks and scale your operations.",
     Icon: Workflow,
@@ -41,8 +43,9 @@ const reelSlots = [
     slug: "design-creatives",
     line1: "Design",
     line2: "Creatives",
-    videoSrc: "/videos/design.mp4",
-    title: "Design Creatives reel",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/design.webp",
+    title: "Design Creatives 4K showcase",
     description:
       "Scroll-stopping posters, social creatives and brand assets that convert attention into action.",
     Icon: Palette,
@@ -52,8 +55,9 @@ const reelSlots = [
     slug: "search-engine-optimisation",
     line1: "Search Engine",
     line2: "Optimisation",
-    videoSrc: "/videos/seo.mp4",
-    title: "Search Engine Optimisation reel",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/seo.webp",
+    title: "Search Engine Optimisation 4K showcase",
     description:
       "On-page, off-page, technical SEO and backlink strategies that drive sustainable organic growth.",
     Icon: Search,
@@ -63,8 +67,9 @@ const reelSlots = [
     slug: "web-design-development",
     line1: "Web Design &",
     line2: "Development",
-    videoSrc: "/videos/web.mp4",
-    title: "Web Design and Development reel",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/web.webp",
+    title: "Web Design and Development 4K showcase",
     description:
       "High-converting websites and landing pages built for performance, not just looks.",
     Icon: Code2,
@@ -74,8 +79,9 @@ const reelSlots = [
     slug: "video-production-editing",
     line1: "Video Production",
     line2: "& Editing",
-    videoSrc: "/videos/edit.mp4",
-    title: "Video Production and Editing reel",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/video-production.webp",
+    title: "Video Production and Editing 4K showcase",
     description:
       "From concept to cut — reels, ads, and brand films that tell your growth story.",
     Icon: Video,
@@ -108,30 +114,8 @@ export default function ReelShowcase() {
     const resizeObserver = new ResizeObserver(syncScrollState);
     resizeObserver.observe(el);
 
-    const videos = el.querySelectorAll("video");
-    const playbackObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const video = entry.target as HTMLVideoElement;
-          if (!entry.isIntersecting) {
-            video.pause();
-            return;
-          }
-
-          void video.play().catch((error: unknown) => {
-            if (error instanceof DOMException && error.name === "AbortError") return;
-            console.error("Reel video playback failed", error);
-          });
-        });
-      },
-      { rootMargin: "200px 0px", threshold: 0.25 }
-    );
-    videos.forEach((video) => playbackObserver.observe(video));
-
     return () => {
       resizeObserver.disconnect();
-      playbackObserver.disconnect();
-      videos.forEach((video) => video.pause());
     };
   }, [syncScrollState]);
 
@@ -166,7 +150,9 @@ export default function ReelShowcase() {
     if (!el) return;
     const firstCard = el.querySelector("article");
     const step = firstCard ? firstCard.getBoundingClientRect().width + 24 : 280;
-    el.scrollBy({ left: direction * step, behavior: "smooth" });
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const targetLeft = Math.max(0, Math.min(maxScroll, el.scrollLeft + direction * step));
+    el.scrollTo({ left: targetLeft, behavior: "smooth" });
   };
 
   return (
@@ -267,18 +253,15 @@ export default function ReelShowcase() {
                     : "[transform:rotateY(0deg)]"
                     }`}
                 >
-                  {/* FRONT FACE — Video + Bold 2-line white label bar */}
+                  {/* FRONT FACE — 4K Service Visual + Bold 2-line white label bar */}
                   <div className="absolute inset-0 flex flex-col overflow-hidden rounded-[16px] bg-surface-white shadow-[0_14px_34px_rgba(12,24,105,0.08)] [backface-visibility:hidden] [-webkit-backface-visibility:hidden] [transform:rotateY(0deg)]">
-                    <div className="relative h-[374px] w-full overflow-hidden bg-surface-dark sm:h-[396px] lg:h-[422px]">
-                      <video
-                        src={item.videoSrc}
-                        aria-label={item.title}
-                        muted
-                        loop
-                        playsInline
-                        preload="none"
-                        disableRemotePlayback
-                        className="h-full w-full object-cover object-center"
+                    <div className="relative h-[374px] w-full overflow-hidden border-b border-black/[0.05] bg-surface-white sm:h-[396px] lg:h-[422px]">
+                      <img
+                        src={item.mediaSrc}
+                        alt={item.title}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
 
