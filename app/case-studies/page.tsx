@@ -295,15 +295,16 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                     <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-8">
                        {visibleStudies.map((study) => (
                             <article key={study.id} className="group flex flex-col">
-                                {/* Large Full-Bleed Rounded Image Card */}
-                                <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-surface-white">
+                                {/* Large Full-Image Card matching natural image aspect ratio */}
+                                <div className="w-full overflow-hidden rounded-[20px]">
                                     <Image
                                         src={study.coverImage}
                                         alt={study.coverImageAlt || study.title}
-                                        fill
+                                        width={1600}
+                                        height={900}
                                         unoptimized
                                         sizes="(max-width: 768px) 100vw, 50vw"
-                                        className="object-cover"
+                                        className="block h-auto w-full"
                                     />
                                 </div>
 

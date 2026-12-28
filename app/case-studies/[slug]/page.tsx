@@ -140,15 +140,16 @@ export default async function CaseStudyDetailPage({
           </div>
 
           {/* Large Hero Cover Image */}
-          <div className="relative mt-10 aspect-video w-full overflow-hidden rounded-3xl border border-border bg-surface-white shadow-xl">
+          <div className="mt-10 w-full overflow-hidden rounded-3xl border border-border shadow-xl">
             <Image
               src={study.coverImage}
               alt={study.coverImageAlt || study.title}
-              fill
+              width={1600}
+              height={900}
               unoptimized
               priority
               sizes="100vw"
-              className="object-cover"
+              className="block h-auto w-full"
             />
           </div>
         </div>
