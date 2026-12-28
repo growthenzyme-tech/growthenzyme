@@ -247,7 +247,7 @@ export default function CaseStudyImageFields({
               <img
                 src={coverImage}
                 alt={coverImageAlt || "Case study cover preview"}
-                className="h-60 w-full object-cover"
+                className="max-h-80 w-full bg-[#FAFBF9] object-contain"
               />
             )}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DDE4D9] bg-white px-4 py-2.5">
@@ -367,7 +367,7 @@ export default function CaseStudyImageFields({
                 <img
                   src={url}
                   alt={`Gallery preview ${idx + 1}`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full bg-[#FAFBF9] object-contain"
                 />
                 <span className="absolute left-2 top-2 rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-bold text-white">
                   {String(idx + 1).padStart(2, "0")}

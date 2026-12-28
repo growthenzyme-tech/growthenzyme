@@ -140,7 +140,16 @@ export default async function CaseStudyDetailPage({
           </div>
 
           {/* Large Hero Cover Image */}
-          <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border bg-surface-cyan-light shadow-xl sm:aspect-[21/9]">
+          <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border bg-surface-cyan-light shadow-xl">
+            <Image
+              src={study.coverImage}
+              alt=""
+              aria-hidden="true"
+              fill
+              unoptimized
+              sizes="100vw"
+              className="scale-110 object-cover opacity-30 blur-2xl"
+            />
             <Image
               src={study.coverImage}
               alt={study.coverImageAlt || study.title}
@@ -148,7 +157,7 @@ export default async function CaseStudyDetailPage({
               unoptimized
               priority
               sizes="100vw"
-              className="object-cover"
+              className="relative z-10 object-contain"
             />
           </div>
         </div>
@@ -295,11 +304,20 @@ export default async function CaseStudyDetailPage({
                     >
                       <Image
                         src={imgUrl}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        unoptimized
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className="scale-110 object-cover opacity-30 blur-2xl"
+                      />
+                      <Image
+                        src={imgUrl}
                         alt={`${study.client} showcase ${i + 1}`}
                         fill
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover"
+                        className="relative z-10 object-contain"
                       />
                     </div>
                   ))}

@@ -295,15 +295,24 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                     <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2">
                        {visibleStudies.map((study) => (
                             <article key={study.id} className="group flex flex-col">
-                                {/* Large Rounded Image Card (single-page display, no redirect link) */}
-                                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-surface-cyan-light">
+                                {/* Large Rounded Image Card (uncropped display for any poster/photo ratio) */}
+                                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[20px] border border-border/40 bg-surface-cyan-light">
+                                    <Image
+                                        src={study.coverImage}
+                                        alt=""
+                                        aria-hidden="true"
+                                        fill
+                                        unoptimized
+                                        sizes="(max-width: 768px) 100vw, 50vw"
+                                        className="scale-110 object-cover opacity-30 blur-2xl"
+                                    />
                                     <Image
                                         src={study.coverImage}
                                         alt={study.coverImageAlt || study.title}
                                         fill
                                         unoptimized
                                         sizes="(max-width: 768px) 100vw, 50vw"
-                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                        className="relative z-10 object-contain transition-transform duration-500 group-hover:scale-[1.01]"
                                     />
                                 </div>
 
