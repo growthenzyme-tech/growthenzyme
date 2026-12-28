@@ -35,7 +35,7 @@ export default function Work() {
     return (
         <section
             id="work"
-            className="wk relative w-full overflow-hidden bg-surface-neutral px-5 py-16 text-text sm:px-10 sm:py-20 lg:px-16 lg:py-24"
+            className="wk relative w-full overflow-hidden bg-surface-neutral px-5 py-12 text-text sm:px-10 sm:py-14 lg:px-16 lg:py-16"
         >
 <style>{`
     @font-face {
@@ -88,55 +88,54 @@ export default function Work() {
     font-weight: 800;
 }
 `}</style>
-            <div className="mx-auto max-w-[1536px]">
-                <header className="mb-8 sm:mb-10">
-              <h2 className="text-[36px] font-extrabold leading-[1.08] tracking-[-0.03em] text-brand-blue md:text-[48px]">
-    Work we&apos;re proud of.
-</h2>
-                    {/* <p className="mt-2 max-w-[540px] text-[16px] font-normal leading-[1.5] tracking-[-0.01em] text-[#222222]/80">
-                        A curated selection of projects across performance, design and web.
-                    </p> */}
+            <div className="mx-auto max-w-[1000px]">
+                <header className="mb-6 sm:mb-8">
+                    <h2 className="text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-brand-blue md:text-[44px]">
+                        Work we&apos;re proud of.
+                    </h2>
                 </header>
 
-                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:gap-x-7 lg:gap-y-12">
+                <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:gap-x-6 lg:gap-y-9">
                     {portfolioProjects.map((project) => (
                         <article key={project.src} className="min-w-0">
-                            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[20px] border border-border bg-surface-cyan-light">
+                            <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[16px] border border-border bg-surface-cyan-light">
                                 <Image
                                     src={project.src}
                                     alt={project.alt}
                                     fill
                                     unoptimized
-                                    sizes="(max-width: 640px) 100vw, 50vw"
+                                    sizes="(max-width: 640px) 100vw, 488px"
                                     className="object-cover"
                                     style={{ objectPosition: project.objectPosition }}
                                 />
                             </div>
 
-                            <div className="mt-8 flex flex-wrap items-center gap-2">
-                                {project.categories.map((category) => {
-                                    const isInProgress = category === "In Progress";
+                            <div className="mt-4">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {project.categories.map((category) => {
+                                        const isInProgress = category === "In Progress";
 
-                                    return (
-                                        <span
-                                            key={category}
-                                            className={`inline-flex items-center gap-1.5 rounded-[6px] px-4 py-1.5 text-[14px] font-medium leading-none tracking-[0.01em] ${
-                                                isInProgress
-                                                    ? "bg-brand-lime text-text"
-                                                    : "bg-surface-cyan-light text-brand-indigo"
-                                            } transition-colors duration-200 hover:bg-brand-indigo hover:text-on-blue`}
-                                        >
-                                            {isInProgress && (
-                                                <span className="h-1.5 w-1.5 rounded-full bg-text" />
-                                            )}
-                                            {category}
-                                        </span>
-                                    );
-                                })}
+                                        return (
+                                            <span
+                                                key={category}
+                                                className={`inline-flex items-center gap-1.5 rounded-[6px] px-3 py-1 text-[12.5px] font-medium leading-none tracking-[0.01em] sm:text-[13px] ${
+                                                    isInProgress
+                                                        ? "bg-brand-lime text-text"
+                                                        : "bg-surface-cyan-light text-brand-indigo"
+                                                } transition-colors duration-200 hover:bg-brand-indigo hover:text-on-blue`}
+                                            >
+                                                {isInProgress && (
+                                                    <span className="h-1.5 w-1.5 rounded-full bg-text" />
+                                                )}
+                                                {category}
+                                            </span>
+                                        );
+                                    })}
+                                </div>
 
-                            <h3 className="font-proxima ml-1 text-[22px] font-semibold leading-[1.28] tracking-[-0.02em] text-text md:text-[24px]">
-    {project.name}
-</h3>
+                                <h3 className="font-proxima mt-2.5 text-[19px] font-semibold leading-[1.28] tracking-[-0.02em] text-text md:text-[21px]">
+                                    {project.name}
+                                </h3>
                             </div>
                         </article>
                     ))}

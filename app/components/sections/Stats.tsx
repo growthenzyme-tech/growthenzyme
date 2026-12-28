@@ -3,13 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-const ROTATING_WORDS = [
-  "Everywhere.",
-  "Partout.",
-  "Mindenhol.",
-  "Svugdje.",
-  "Všude.",
-];
+const ROTATING_WORDS = ["Everywhere."];
 
 const STATS_CARDS = [
   {
@@ -51,134 +45,134 @@ const FLAG_BADGES: {
   delay: string;
   renderFlag: () => ReactNode;
 }[] = [
-  {
-    id: "es",
-    label: "Spain",
-    posClass: "left-[20%] top-[18%] hidden sm:flex",
-    sizeClass: "h-14 w-14 lg:h-16 lg:w-16",
-    delay: "0s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] shadow-xs">
-        <rect width="36" height="24" fill="#AA151B" />
-        <rect y="6" width="36" height="12" fill="#F1BF00" />
-      </svg>
-    ),
-  },
-  {
-    id: "pl",
-    label: "Poland",
-    posClass: "left-[36%] top-[6%]",
-    sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
-    delay: "0.7s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-5 w-8 rounded-[2px] border border-black/10 shadow-xs">
-        <rect width="36" height="12" fill="#FFFFFF" />
-        <rect y="12" width="36" height="12" fill="#DC143C" />
-      </svg>
-    ),
-  },
-  {
-    id: "de",
-    label: "Germany",
-    posClass: "right-[34%] top-[16%]",
-    sizeClass: "h-12 w-12 lg:h-14 lg:w-14",
-    delay: "1.4s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] shadow-xs">
-        <rect width="36" height="8" fill="#000000" />
-        <rect y="8" width="36" height="8" fill="#DD0000" />
-        <rect y="16" width="36" height="8" fill="#FFCE00" />
-      </svg>
-    ),
-  },
-  {
-    id: "fr",
-    label: "France",
-    posClass: "right-[15%] top-[30%] hidden sm:flex",
-    sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
-    delay: "0.4s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] border border-black/10 shadow-xs">
-        <rect width="12" height="24" fill="#002395" />
-        <rect x="12" width="12" height="24" fill="#FFFFFF" />
-        <rect x="24" width="12" height="24" fill="#ED2939" />
-      </svg>
-    ),
-  },
-  {
-    id: "it",
-    label: "Italy",
-    posClass: "left-[14%] bottom-[16%] hidden sm:flex",
-    sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
-    delay: "1.1s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] border border-black/10 shadow-xs">
-        <rect width="12" height="24" fill="#009246" />
-        <rect x="12" width="12" height="24" fill="#FFFFFF" />
-        <rect x="24" width="12" height="24" fill="#CE2B37" />
-      </svg>
-    ),
-  },
-  {
-    id: "cz",
-    label: "Czechia",
-    posClass: "left-[30%] bottom-[4%]",
-    sizeClass: "h-14 w-14 lg:h-16 lg:w-16",
-    delay: "1.8s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] border border-black/10 shadow-xs">
-        <rect width="36" height="12" fill="#FFFFFF" />
-        <rect y="12" width="36" height="12" fill="#D7141A" />
-        <polygon points="0,0 18,12 0,24" fill="#11457E" />
-      </svg>
-    ),
-  },
-  {
-    id: "uk",
-    label: "United Kingdom",
-    posClass: "left-[46%] bottom-[10%] hidden md:flex",
-    sizeClass: "h-12 w-12",
-    delay: "0.9s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] shadow-xs">
-        <rect width="36" height="24" fill="#012169" />
-        <path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" strokeWidth="4" />
-        <path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" strokeWidth="2" />
-        <path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" strokeWidth="6" />
-        <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" strokeWidth="3.5" />
-      </svg>
-    ),
-  },
-  {
-    id: "hu",
-    label: "Hungary",
-    posClass: "right-[33%] bottom-[4%]",
-    sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
-    delay: "1.5s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] border border-black/10 shadow-xs">
-        <rect width="36" height="8" fill="#CE2939" />
-        <rect y="8" width="36" height="8" fill="#FFFFFF" />
-        <rect y="16" width="36" height="8" fill="#477050" />
-      </svg>
-    ),
-  },
-  {
-    id: "hr",
-    label: "Croatia",
-    posClass: "right-[20%] bottom-[12%] hidden sm:flex",
-    sizeClass: "h-14 w-14 lg:h-16 lg:w-16",
-    delay: "0.3s",
-    renderFlag: () => (
-      <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] border border-black/10 shadow-xs">
-        <rect width="36" height="8" fill="#FF0000" />
-        <rect y="8" width="36" height="8" fill="#FFFFFF" />
-        <rect y="16" width="36" height="8" fill="#171796" />
-        <rect x="15" y="7" width="6" height="8" rx="1" fill="#FF0000" />
-      </svg>
-    ),
-  },
-];
+    {
+      id: "es",
+      label: "Spain",
+      posClass: "left-[20%] top-[18%] hidden sm:flex",
+      sizeClass: "h-14 w-14 lg:h-16 lg:w-16",
+      delay: "0s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] shadow-xs">
+          <rect width="36" height="24" fill="#AA151B" />
+          <rect y="6" width="36" height="12" fill="#F1BF00" />
+        </svg>
+      ),
+    },
+    {
+      id: "pl",
+      label: "Poland",
+      posClass: "left-[36%] top-[6%]",
+      sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
+      delay: "0.7s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-5 w-8 rounded-[2px] border border-black/10 shadow-xs">
+          <rect width="36" height="12" fill="#FFFFFF" />
+          <rect y="12" width="36" height="12" fill="#DC143C" />
+        </svg>
+      ),
+    },
+    {
+      id: "de",
+      label: "Germany",
+      posClass: "right-[34%] top-[16%]",
+      sizeClass: "h-12 w-12 lg:h-14 lg:w-14",
+      delay: "1.4s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] shadow-xs">
+          <rect width="36" height="8" fill="#000000" />
+          <rect y="8" width="36" height="8" fill="#DD0000" />
+          <rect y="16" width="36" height="8" fill="#FFCE00" />
+        </svg>
+      ),
+    },
+    {
+      id: "fr",
+      label: "France",
+      posClass: "right-[15%] top-[30%] hidden sm:flex",
+      sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
+      delay: "0.4s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] border border-black/10 shadow-xs">
+          <rect width="12" height="24" fill="#002395" />
+          <rect x="12" width="12" height="24" fill="#FFFFFF" />
+          <rect x="24" width="12" height="24" fill="#ED2939" />
+        </svg>
+      ),
+    },
+    {
+      id: "it",
+      label: "Italy",
+      posClass: "left-[14%] bottom-[16%] hidden sm:flex",
+      sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
+      delay: "1.1s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] border border-black/10 shadow-xs">
+          <rect width="12" height="24" fill="#009246" />
+          <rect x="12" width="12" height="24" fill="#FFFFFF" />
+          <rect x="24" width="12" height="24" fill="#CE2B37" />
+        </svg>
+      ),
+    },
+    {
+      id: "cz",
+      label: "Czechia",
+      posClass: "left-[30%] bottom-[4%]",
+      sizeClass: "h-14 w-14 lg:h-16 lg:w-16",
+      delay: "1.8s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] border border-black/10 shadow-xs">
+          <rect width="36" height="12" fill="#FFFFFF" />
+          <rect y="12" width="36" height="12" fill="#D7141A" />
+          <polygon points="0,0 18,12 0,24" fill="#11457E" />
+        </svg>
+      ),
+    },
+    {
+      id: "uk",
+      label: "United Kingdom",
+      posClass: "left-[46%] bottom-[10%] hidden md:flex",
+      sizeClass: "h-12 w-12",
+      delay: "0.9s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] shadow-xs">
+          <rect width="36" height="24" fill="#012169" />
+          <path d="M0,0 L36,24 M36,0 L0,24" stroke="#FFFFFF" strokeWidth="4" />
+          <path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" strokeWidth="2" />
+          <path d="M18,0 V24 M0,12 H36" stroke="#FFFFFF" strokeWidth="6" />
+          <path d="M18,0 V24 M0,12 H36" stroke="#C8102E" strokeWidth="3.5" />
+        </svg>
+      ),
+    },
+    {
+      id: "hu",
+      label: "Hungary",
+      posClass: "right-[33%] bottom-[4%]",
+      sizeClass: "h-16 w-16 lg:h-20 lg:w-20",
+      delay: "1.5s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-5 w-7 rounded-[2px] border border-black/10 shadow-xs">
+          <rect width="36" height="8" fill="#CE2939" />
+          <rect y="8" width="36" height="8" fill="#FFFFFF" />
+          <rect y="16" width="36" height="8" fill="#477050" />
+        </svg>
+      ),
+    },
+    {
+      id: "hr",
+      label: "Croatia",
+      posClass: "right-[20%] bottom-[12%] hidden sm:flex",
+      sizeClass: "h-14 w-14 lg:h-16 lg:w-16",
+      delay: "0.3s",
+      renderFlag: () => (
+        <svg viewBox="0 0 36 24" className="h-4 w-6 rounded-[2px] border border-black/10 shadow-xs">
+          <rect width="36" height="8" fill="#FF0000" />
+          <rect y="8" width="36" height="8" fill="#FFFFFF" />
+          <rect y="16" width="36" height="8" fill="#171796" />
+          <rect x="15" y="7" width="6" height="8" rx="1" fill="#FF0000" />
+        </svg>
+      ),
+    },
+  ];
 
 type TypePhase = "typing" | "holding" | "selected" | "clearing";
 
@@ -286,7 +280,7 @@ export default function GrowthNumbers() {
       ref={sectionRef}
       className="st relative w-full overflow-hidden bg-surface-neutral py-16 text-text sm:py-20 lg:py-24"
     >
-    <style>{`
+      <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
     @font-face {
@@ -566,43 +560,38 @@ export default function GrowthNumbers() {
           {STATS_CARDS.map((card) => (
             <article
               key={card.eyebrow}
-              className={`group flex flex-col justify-between rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1.5 sm:p-7 ${
-                card.featured
-                  ? "min-h-[260px] bg-brand-blue text-on-blue shadow-[0_8px_0_var(--brand-indigo),0_18px_36px_rgba(65,100,228,0.2)] lg:min-h-[295px]"
-                  : "min-h-[230px] border border-brand-indigo/15 bg-surface-white text-text shadow-[0_8px_0_var(--brand-indigo),0_14px_30px_rgba(21,35,71,0.06)] lg:min-h-[250px]"
-              }`}
+              className={`group flex flex-col justify-between rounded-[24px] p-6 transition-transform duration-300 hover:-translate-y-1.5 sm:p-7 ${card.featured
+                ? "min-h-[260px] bg-brand-blue text-on-blue shadow-[0_8px_0_var(--brand-indigo),0_18px_36px_rgba(65,100,228,0.2)] lg:min-h-[295px]"
+                : "min-h-[230px] border border-brand-indigo/15 bg-surface-white text-text shadow-[0_8px_0_var(--brand-indigo),0_14px_30px_rgba(21,35,71,0.06)] lg:min-h-[250px]"
+                }`}
             >
               <p
-                className={`text-[12px] font-bold uppercase tracking-[0.14em] ${
-                  card.featured ? "text-on-blue" : "text-brand-indigo"
-                }`}
+                className={`text-[12px] font-bold uppercase tracking-[0.14em] ${card.featured ? "text-on-blue" : "text-brand-indigo"
+                  }`}
               >
                 {card.eyebrow}
               </p>
 
               <div className="my-5">
                 <h3
-                  className={`text-[44px] font-extrabold leading-none tracking-[-0.04em] sm:text-[52px] ${
-                    card.featured ? "text-on-blue" : "text-brand-blue"
-                  }`}
+                  className={`text-[44px] font-extrabold leading-none tracking-[-0.04em] sm:text-[52px] ${card.featured ? "text-on-blue" : "text-brand-blue"
+                    }`}
                 >
                   {card.value}
                 </h3>
                 <p
-                  className={`mt-3 text-[16px] font-normal leading-[1.45] tracking-[-0.01em] ${
-                    card.featured ? "text-on-blue" : "text-text-muted"
-                  }`}
+                  className={`mt-3 text-[16px] font-normal leading-[1.45] tracking-[-0.01em] ${card.featured ? "text-on-blue" : "text-text-muted"
+                    }`}
                 >
                   {card.description}
                 </p>
               </div>
 
               <span
-                className={`inline-flex w-fit items-center rounded-[6px] px-2.5 py-1 text-[12px] font-semibold tracking-[0.04em] ${
-                  card.featured
-                    ? "bg-brand-lime text-text"
-                    : "bg-surface-cyan-light text-brand-indigo"
-                }`}
+                className={`inline-flex w-fit items-center rounded-[6px] px-2.5 py-1 text-[12px] font-semibold tracking-[0.04em] ${card.featured
+                  ? "bg-brand-lime text-text"
+                  : "bg-surface-cyan-light text-brand-indigo"
+                  }`}
               >
                 {card.footer}
               </span>
