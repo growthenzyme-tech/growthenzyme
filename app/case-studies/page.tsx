@@ -212,7 +212,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 </section>
 
             {/* FILTER PILLS + SEARCH ROW */}
-            <section className="mx-auto max-w-[1440px] px-5 pb-10 pt-8 sm:px-10 lg:px-16">
+            <section className="mx-auto max-w-[1680px] px-4 pb-10 pt-8 sm:px-7 lg:px-10">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     {/* Industry Filter Pills matching reference */}
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -263,7 +263,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
       
 
             {/* CASE STUDIES 2-COLUMN GRID (matching Image 2 & Image 3) */}
-            <section className="mx-auto max-w-[1440px] px-5 pb-14 sm:px-10 lg:px-16">
+            <section className="mx-auto max-w-[1680px] px-4 pb-16 sm:px-7 lg:px-10">
                 {loading ? (
                     <div className="py-20 text-center">
                         <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-surface-cyan border-t-brand-blue" />
@@ -292,7 +292,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                         </button>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-8">
                        {visibleStudies.map((study) => (
                             <article key={study.id} className="group flex flex-col">
                                 {/* Large Rounded Image Card (uncropped display for any poster/photo ratio) */}
