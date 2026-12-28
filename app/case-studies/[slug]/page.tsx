@@ -140,16 +140,7 @@ export default async function CaseStudyDetailPage({
           </div>
 
           {/* Large Hero Cover Image */}
-          <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-border bg-surface-cyan-light shadow-xl">
-            <Image
-              src={study.coverImage}
-              alt=""
-              aria-hidden="true"
-              fill
-              unoptimized
-              sizes="100vw"
-              className="scale-110 object-cover opacity-30 blur-2xl"
-            />
+          <div className="relative mt-10 aspect-video w-full overflow-hidden rounded-3xl border border-border bg-surface-white shadow-xl">
             <Image
               src={study.coverImage}
               alt={study.coverImageAlt || study.title}
@@ -157,7 +148,7 @@ export default async function CaseStudyDetailPage({
               unoptimized
               priority
               sizes="100vw"
-              className="relative z-10 object-contain"
+              className="object-cover"
             />
           </div>
         </div>
@@ -300,24 +291,15 @@ export default async function CaseStudyDetailPage({
                   {study.gallery.map((imgUrl, i) => (
                     <div
                       key={i}
-                      className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-surface-cyan-light shadow-sm transition-transform hover:scale-[1.02]"
+                      className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-surface-white shadow-sm transition-transform hover:scale-[1.02]"
                     >
-                      <Image
-                        src={imgUrl}
-                        alt=""
-                        aria-hidden="true"
-                        fill
-                        unoptimized
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="scale-110 object-cover opacity-30 blur-2xl"
-                      />
                       <Image
                         src={imgUrl}
                         alt={`${study.client} showcase ${i + 1}`}
                         fill
                         unoptimized
                         sizes="(max-width: 768px) 100vw, 50vw"
-                        className="relative z-10 object-contain"
+                        className="object-cover"
                       />
                     </div>
                   ))}
