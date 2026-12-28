@@ -16,6 +16,9 @@ import {
 } from "lucide-react";
 
 import { createCaseStudy } from "@/app/lib/case-studies";
+import CaseStudyImageFields, {
+  hasInvalidLocalImages,
+} from "@/app/components/cms/CaseStudyImageFields";
 
 export default function CreateCaseStudyPage() {
   const router = useRouter();
@@ -26,7 +29,8 @@ export default function CreateCaseStudyPage() {
     title: "",
     slug: "",
     industry: "Home Decor",
-    coverImage: "/services/img2.webp",
+    coverImage: "",
+    coverImageAlt: "",
     shortDescription: "",
     projectOverview: "",
     theChallenge: "",
@@ -41,7 +45,7 @@ export default function CreateCaseStudyPage() {
     metric2Label: "",
     metric3Value: "",
     metric3Label: "",
-    gallery: "",
+    gallery: [] as string[],
     status: "published" as "published" | "draft",
     featured: false,
   });
@@ -67,6 +71,13 @@ export default function CreateCaseStudyPage() {
       return;
     }
 
+    if (hasInvalidLocalImages(formData.coverImage, formData.gallery)) {
+      alert(
+        "Local computer paths (like D:\\...) cannot load on the website. Please use 'Upload from Device' instead."
+      );
+      return;
+    }
+
     try {
       setSaving(true);
 
@@ -81,7 +92,6 @@ export default function CreateCaseStudyPage() {
         .filter(Boolean);
 
       const galleryList = formData.gallery
-        .split("\n")
         .map((s) => s.trim())
         .filter(Boolean);
 
@@ -113,6 +123,7 @@ export default function CreateCaseStudyPage() {
           formData.client.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         industry: formData.industry.trim(),
         coverImage: formData.coverImage.trim() || "/services/img1.webp",
+        coverImageAlt: formData.coverImageAlt.trim(),
         shortDescription: formData.shortDescription.trim(),
         projectOverview: formData.projectOverview.trim(),
         theChallenge: formData.theChallenge.trim(),
@@ -227,39 +238,36 @@ export default function CreateCaseStudyPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-bold text-[#29382F] mb-1.5">
-                URL Slug *
-              </label>
-              <input
-                type="text"
-                required
-                value={formData.slug}
-                onChange={(e) =>
-                  setFormData({ ...formData, slug: e.target.value })
-                }
-                placeholder="e.g. dream-decor"
-                className="w-full rounded-xl border border-[#DDE4D9] p-3 text-sm focus:border-[#29382F] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#29382F] mb-1.5">
-                Cover Image URL / Path *
-              </label>
-              <input
-                type="text"
-                required
-                value={formData.coverImage}
-                onChange={(e) =>
-                  setFormData({ ...formData, coverImage: e.target.value })
-                }
-                placeholder="e.g. /services/img2.webp"
-                className="w-full rounded-xl border border-[#DDE4D9] p-3 text-sm focus:border-[#29382F] focus:outline-none"
-              />
-            </div>
+          <div>
+            <label className="block text-xs font-bold text-[#29382F] mb-1.5">
+              URL Slug *
+            </label>
+            <input
+              type="text"
+              required
+              value={formData.slug}
+              onChange={(e) =>
+                setFormData({ ...formData, slug: e.target.value })
+              }
+              placeholder="e.g. dream-decor"
+              className="w-full rounded-xl border border-[#DDE4D9] p-3 text-sm focus:border-[#29382F] focus:outline-none"
+            />
           </div>
+
+          <CaseStudyImageFields
+            coverImage={formData.coverImage}
+            coverImageAlt={formData.coverImageAlt}
+            gallery={formData.gallery}
+            onChangeCoverImage={(url) =>
+              setFormData((prev) => ({ ...prev, coverImage: url }))
+            }
+            onChangeCoverImageAlt={(alt) =>
+              setFormData((prev) => ({ ...prev, coverImageAlt: alt }))
+            }
+            onChangeGallery={(urls) =>
+              setFormData((prev) => ({ ...prev, gallery: urls }))
+            }
+          />
 
           <div>
             <label className="block text-xs font-bold text-[#29382F] mb-1.5">

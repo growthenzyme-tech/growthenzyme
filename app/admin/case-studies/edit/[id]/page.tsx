@@ -16,6 +16,9 @@ import {
   getCaseStudyById,
   updateCaseStudy,
 } from "@/app/lib/case-studies";
+import CaseStudyImageFields, {
+  hasInvalidLocalImages,
+} from "@/app/components/cms/CaseStudyImageFields";
 
 export default function EditCaseStudyPage({
   params,
@@ -33,6 +36,7 @@ export default function EditCaseStudyPage({
     slug: "",
     industry: "",
     coverImage: "",
+    coverImageAlt: "",
     shortDescription: "",
     projectOverview: "",
     theChallenge: "",
@@ -47,7 +51,7 @@ export default function EditCaseStudyPage({
     metric2Label: "",
     metric3Value: "",
     metric3Label: "",
-    gallery: "",
+    gallery: [] as string[],
     status: "published" as "published" | "draft",
     featured: false,
   });
@@ -64,6 +68,7 @@ export default function EditCaseStudyPage({
             slug: data.slug || "",
             industry: data.industry || "",
             coverImage: data.coverImage || "",
+            coverImageAlt: data.coverImageAlt || "",
             shortDescription: data.shortDescription || "",
             projectOverview: data.projectOverview || "",
             theChallenge: data.theChallenge || "",
@@ -83,8 +88,8 @@ export default function EditCaseStudyPage({
             metric3Value: data.metrics?.[2]?.value || "",
             metric3Label: data.metrics?.[2]?.label || "",
             gallery: Array.isArray(data.gallery)
-              ? data.gallery.join("\n")
-              : "",
+              ? data.gallery.filter(Boolean)
+              : [],
             status: data.status || "published",
             featured: Boolean(data.featured),
           });
@@ -107,6 +112,13 @@ export default function EditCaseStudyPage({
       return;
     }
 
+    if (hasInvalidLocalImages(formData.coverImage, formData.gallery)) {
+      alert(
+        "Local computer paths (like D:\\...) cannot load on the website. Please use 'Upload from Device' instead."
+      );
+      return;
+    }
+
     try {
       setSaving(true);
 
@@ -121,7 +133,6 @@ export default function EditCaseStudyPage({
         .filter(Boolean);
 
       const galleryList = formData.gallery
-        .split("\n")
         .map((s) => s.trim())
         .filter(Boolean);
 
@@ -151,6 +162,7 @@ export default function EditCaseStudyPage({
         slug: formData.slug.trim(),
         industry: formData.industry.trim(),
         coverImage: formData.coverImage.trim() || "/services/img1.webp",
+        coverImageAlt: formData.coverImageAlt.trim(),
         shortDescription: formData.shortDescription.trim(),
         projectOverview: formData.projectOverview.trim(),
         theChallenge: formData.theChallenge.trim(),
@@ -281,37 +293,35 @@ export default function EditCaseStudyPage({
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-bold text-[#29382F] mb-1.5">
-                URL Slug *
-              </label>
-              <input
-                type="text"
-                required
-                value={formData.slug}
-                onChange={(e) =>
-                  setFormData({ ...formData, slug: e.target.value })
-                }
-                className="w-full rounded-xl border border-[#DDE4D9] p-3 text-sm focus:border-[#29382F] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#29382F] mb-1.5">
-                Cover Image URL / Path *
-              </label>
-              <input
-                type="text"
-                required
-                value={formData.coverImage}
-                onChange={(e) =>
-                  setFormData({ ...formData, coverImage: e.target.value })
-                }
-                className="w-full rounded-xl border border-[#DDE4D9] p-3 text-sm focus:border-[#29382F] focus:outline-none"
-              />
-            </div>
+          <div>
+            <label className="block text-xs font-bold text-[#29382F] mb-1.5">
+              URL Slug *
+            </label>
+            <input
+              type="text"
+              required
+              value={formData.slug}
+              onChange={(e) =>
+                setFormData({ ...formData, slug: e.target.value })
+              }
+              className="w-full rounded-xl border border-[#DDE4D9] p-3 text-sm focus:border-[#29382F] focus:outline-none"
+            />
           </div>
+
+          <CaseStudyImageFields
+            coverImage={formData.coverImage}
+            coverImageAlt={formData.coverImageAlt}
+            gallery={formData.gallery}
+            onChangeCoverImage={(url) =>
+              setFormData((prev) => ({ ...prev, coverImage: url }))
+            }
+            onChangeCoverImageAlt={(alt) =>
+              setFormData((prev) => ({ ...prev, coverImageAlt: alt }))
+            }
+            onChangeGallery={(urls) =>
+              setFormData((prev) => ({ ...prev, gallery: urls }))
+            }
+          />
 
           <div>
             <label className="block text-xs font-bold text-[#29382F] mb-1.5">

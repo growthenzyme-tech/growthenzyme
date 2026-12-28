@@ -430,11 +430,15 @@ export async function createCaseStudy(data: Partial<CaseStudy>) {
 
 export async function updateCaseStudy(id: string, data: Partial<CaseStudy>) {
   const docRef = doc(db, "case-studies", id);
-  return await updateDoc(docRef, {
-    ...data,
-    updatedAt: serverTimestamp(),
-    publishedAt: data.status === "published" ? serverTimestamp() : null,
-  });
+  return await setDoc(
+    docRef,
+    {
+      ...data,
+      updatedAt: serverTimestamp(),
+      publishedAt: data.status === "published" ? serverTimestamp() : null,
+    },
+    { merge: true }
+  );
 }
 
 export async function deleteCaseStudy(id: string) {
