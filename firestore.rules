@@ -43,6 +43,14 @@ service cloud.firestore {
       allow write: if isAuthenticated();
     }
 
+    // 4b. Portfolio Projects Collection
+    // - Public: Anyone can read published portfolio items
+    // - Admin: Authenticated users can create, update, and delete portfolio items
+    match /portfolio/{itemId} {
+      allow read: if true;
+      allow write: if isAuthenticated();
+    }
+
     // 5. Users Collection
     // - Allows profile verification, login role checking, and admin user management
     match /users/{userId} {

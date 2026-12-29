@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   FileText,
   FolderKanban,
+  Briefcase,
   Image,
   Users,
   Settings,
@@ -30,6 +31,7 @@ const navigation = [
   { label: "Blogs", href: "/admin/blogs", icon: FileText },
   { label: "Comments", href: "/admin/comments", icon: MessageSquare },
   { label: "Case Studies", href: "/admin/case-studies", icon: FolderKanban },
+  { label: "Portfolio", href: "/admin/portfolio", icon: Briefcase },
   { label: "Media Library", href: "/admin/media", icon: Image },
   { label: "Users", href: "/admin/users", icon: Users },
   { label: "Roles & Permissions", href: "/admin/roles", icon: ShieldCheck },
@@ -64,6 +66,7 @@ export default function AdminShell({
     | "comments"
     | "media"
     | "caseStudies"
+    | "portfolio"
     | "users"
     | "settings";
 
@@ -77,6 +80,7 @@ export default function AdminShell({
     comments: false,
     media: false,
     caseStudies: false,
+    portfolio: false,
     users: false,
     settings: false,
   });
@@ -142,6 +146,7 @@ export default function AdminShell({
           comments: false,
           media: false,
           caseStudies: false,
+          portfolio: false,
           users: false,
           settings: false,
         };
@@ -166,6 +171,7 @@ export default function AdminShell({
             comments: true,
             media: true,
             caseStudies: true,
+            portfolio: true,
             users: true,
             settings: true,
           };
@@ -178,6 +184,7 @@ export default function AdminShell({
             comments: false,
             media: true,
             caseStudies: false,
+            portfolio: false,
             users: false,
             settings: false,
           };
@@ -205,6 +212,9 @@ export default function AdminShell({
             comments: savedPermissions.comments === true,
             media: savedPermissions.media === true,
             caseStudies: savedPermissions.caseStudies === true,
+            portfolio:
+              savedPermissions.portfolio === true ||
+              savedPermissions.caseStudies === true,
             users: savedPermissions.users === true,
             settings: savedPermissions.settings === true,
           };
@@ -292,6 +302,7 @@ export default function AdminShell({
         { path: "/admin/dashboard", permission: "dashboard" },
         { path: "/admin/blogs", permission: "blogs" },
         { path: "/admin/case-studies", permission: "caseStudies" },
+        { path: "/admin/portfolio", permission: "portfolio" },
         { path: "/admin/media", permission: "media" },
         { path: "/admin/users", permission: "users" },
         { path: "/admin/settings", permission: "settings" },
@@ -358,6 +369,10 @@ export default function AdminShell({
       ? "Edit Case Study"
       : pathname.includes("/case-studies/create")
       ? "Create Case Study"
+      : pathname.includes("/portfolio/edit/")
+      ? "Edit Portfolio Project"
+      : pathname.includes("/portfolio/create")
+      ? "Add Portfolio Project"
       : pathname.includes("/edit/")
       ? "Edit Blog"
       : pathname.includes("/create")
@@ -395,6 +410,7 @@ if (
       "/admin/dashboard": "dashboard",
       "/admin/blogs": "blogs",
       "/admin/case-studies": "caseStudies",
+      "/admin/portfolio": "portfolio",
       "/admin/media": "media",
       "/admin/users": "users",
       "/admin/settings": "settings",

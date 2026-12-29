@@ -9,6 +9,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/#services" },
   { name: "Works", href: "/#work" },
+  { name: "Portfolio", href: "/portfolio" },
   { name: "Process", href: "/#process" },
   { name: "Case Studies", href: "/case-studies" },
   { name: "Blog", href: "/blog" },
@@ -28,12 +29,12 @@ export default function MinimalHeader() {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="relative whitespace-nowrap py-1 text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] transition-colors duration-200 text-[#29382F] hover:text-[#D78359]"
+                className="relative whitespace-nowrap py-1 text-[17px] xl:text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] transition-colors duration-200 text-[#29382F] hover:text-[#D78359]"
               >
                 {link.name}
               </Link>
@@ -44,7 +45,7 @@ export default function MinimalHeader() {
             type="button"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden flex h-[48px] w-[52px] cursor-pointer items-center justify-center rounded-[12px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98]"
+            className="lg:hidden flex h-[48px] w-[52px] cursor-pointer items-center justify-center rounded-[12px] bg-[#CEFF00] text-[#151010] shadow-[0_4px_16px_rgba(13,17,10,0.14)] transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98]"
           >
             {menuOpen ? (
               <X size={22} strokeWidth={2.5} />

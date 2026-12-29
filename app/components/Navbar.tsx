@@ -44,6 +44,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/#services" },
   { name: "Works", href: "/#work" },
+  { name: "Portfolio", href: "/portfolio" },
   { name: "Process", href: "/#process" },
   { name: "Case Studies", href: "/case-studies" },
   { name: "Blog", href: "/blog" },
@@ -54,6 +55,7 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const isBlogPage = pathname.startsWith("/blog");
   const isCaseStudyPage = pathname.startsWith("/case-studies");
+  const isPortfolioPage = pathname.startsWith("/portfolio");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [websiteName, setWebsiteName] = useState("Growth Enzyme");
@@ -85,9 +87,9 @@ export default function Navbar() {
   }, [menuOpen]);
 
   const compactScrolled = scrolled;
-  const compactRoute = (isCaseStudyPage || isBlogPage) && compactScrolled;
+  const compactRoute = (isCaseStudyPage || isBlogPage || isPortfolioPage) && compactScrolled;
   const blogMenu = isBlogPage;
-  const overlayHero = (isHome || isCaseStudyPage) && !scrolled && !menuOpen;
+  const overlayHero = (isHome || isCaseStudyPage || isPortfolioPage) && !scrolled && !menuOpen;
   const transparentNavbar = overlayHero || scrolled;
 
   useEffect(() => {
@@ -181,14 +183,14 @@ export default function Navbar() {
 
             {/* Full desktop navigation collapses to the logo and menu while scrolling. */}
             {!compactScrolled && !isBlogPage && (
-              <div className="hero-ref-sans pointer-events-auto hidden items-center gap-5 lg:gap-7 md:flex">
+              <div className="hero-ref-sans pointer-events-auto hidden items-center gap-4 xl:gap-6 lg:flex">
                 {navLinks.map((link) => {
                   const active = isActiveLink(link.href);
                   return (
                     <Link
                       key={link.name}
                       href={link.href}
-                      className={`relative whitespace-nowrap py-1 text-[18px] lg:text-[20px] font-extrabold leading-[1.135] tracking-[-0.015em] transition-colors duration-200 ${overlayHero
+                      className={`relative whitespace-nowrap py-1 text-[17px] xl:text-[19px] font-extrabold leading-[1.135] tracking-[-0.015em] transition-colors duration-200 ${overlayHero
                         ? "text-on-blue hover:text-surface-cyan-light drop-shadow-[0_1px_3px_rgba(21,35,71,0.4)]"
                         : "text-brand-indigo hover:text-brand-blue"
                         } focus-visible:outline-2 focus-visible:outline-offset-4 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
@@ -204,14 +206,14 @@ export default function Navbar() {
                 {/* Let's Talk Button */}
                 <Link
                   href="/#contact"
-                  className={`hero-ref-sans ml-1 lg:ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[10px] bg-brand-lime px-6 py-3 sm:px-7 sm:py-3.5 text-[18px] lg:text-[20px] font-extrabold leading-[1.135] tracking-[-0.015em] text-text shadow-[0_4px_18px_rgba(21,35,71,0.16)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
+                  className={`hero-ref-sans ml-1 xl:ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[10px] bg-brand-lime px-5 py-2.5 xl:px-7 xl:py-3.5 text-[17px] xl:text-[19px] font-extrabold leading-[1.135] tracking-[-0.015em] text-text shadow-[0_4px_18px_rgba(21,35,71,0.16)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
                 >
                   Let&apos;s Talk
                 </Link>
               </div>
             )}
 
-            {/* Lime 3-line menu button (mobile always + desktop on scroll) */}
+            {/* Lime 3-line menu button (mobile/tablet always + desktop on scroll) */}
             <button
               type="button"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -220,7 +222,7 @@ export default function Navbar() {
               className={`pointer-events-auto relative z-50 flex cursor-pointer items-center justify-center rounded-[12px] ${compactRoute || blogMenu
                 ? "h-[64px] w-[64px] bg-brand-lime text-text shadow-[0_4px_16px_rgba(21,35,71,0.14)]"
                 : "h-[48px] w-[52px] bg-brand-lime text-text shadow-[0_4px_16px_rgba(21,35,71,0.14)]"
-                } transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98] ${compactScrolled || isBlogPage ? "" : "md:hidden"
+                } transition-transform duration-200 hover:scale-[1.04] active:scale-[0.98] ${compactScrolled || isBlogPage ? "" : "lg:hidden"
                 } focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
             >
               <span className={`flex flex-col justify-center ${compactRoute || blogMenu ? "w-8 gap-[6px]" : "w-7 gap-[5px]"}`} aria-hidden="true">
@@ -308,7 +310,7 @@ export default function Navbar() {
       </div>
 
       {/* Spacer for fixed announcement and navbar on non-home pages */}
-      {!isHome && !isCaseStudyPage && (
+      {!isHome && !isCaseStudyPage && !isPortfolioPage && (
         <div
           aria-hidden="true"
           className={`w-full ${announcementEnabled && announcementText
