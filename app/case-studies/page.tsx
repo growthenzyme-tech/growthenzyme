@@ -212,7 +212,8 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 </section>
 
             {/* FILTER PILLS + SEARCH ROW */}
-            <section className="mx-auto max-w-[1680px] px-4 pb-10 pt-8 sm:px-7 lg:px-10">
+            <section className="px-5 pb-10 pt-8 sm:px-10 lg:px-14">
+                <div className="mx-auto max-w-[1140px]">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                     {/* Industry Filter Pills matching reference */}
                     <div className="flex flex-wrap items-center gap-2.5">
@@ -257,13 +258,15 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                         </p>
                     </div> */}
                 </div>
+                </div>
             </section>
 
             {/* FEATURED SPOTLIGHT CASE STUDY */}
       
 
-            {/* CASE STUDIES 2-COLUMN GRID (matching Image 2 & Image 3) */}
-            <section className="mx-auto max-w-[1680px] px-4 pb-16 sm:px-7 lg:px-10">
+            {/* CASE STUDIES 2-COLUMN GRID (matching Work section card size) */}
+            <section className="px-5 pb-16 sm:px-10 lg:px-14">
+                <div className="mx-auto max-w-[1140px]">
                 {loading ? (
                     <div className="py-20 text-center">
                         <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-surface-cyan border-t-brand-blue" />
@@ -292,42 +295,41 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
                         </button>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2 lg:gap-x-8">
+                    <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:gap-x-10 lg:gap-y-14">
                        {visibleStudies.map((study) => (
-                            <article key={study.id} className="group flex flex-col">
-                                {/* Large Full-Image Card matching natural image aspect ratio */}
-                                <div className="w-full overflow-hidden rounded-[20px]">
+                            <article key={study.id} className="group min-w-0 flex flex-col">
+                                {/* 3:2 landscape card matching Work section proportions */}
+                                <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[16px] border border-border bg-surface-cyan-light">
                                     <Image
                                         src={study.coverImage}
                                         alt={study.coverImageAlt || study.title}
-                                        width={1600}
-                                        height={900}
+                                        fill
                                         unoptimized
-                                        sizes="(max-width: 768px) 100vw, 50vw"
-                                        className="block h-auto w-full"
+                                        sizes="(max-width: 640px) 100vw, 550px"
+                                        className="object-cover"
                                     />
                                 </div>
 
                                 {/* Minimal Meta, Definition & Impact Metrics directly below image */}
                                 <div className="mt-4 flex flex-1 flex-col">
-                                    <div className="flex flex-wrap items-center gap-2">
-                                        <span className="rounded-[6px] bg-surface-cyan-light px-2.5 py-1 text-[12px] font-semibold text-brand-indigo">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="rounded-[6px] bg-surface-cyan-light px-3 py-1 text-[12.5px] font-medium leading-none tracking-[0.01em] text-brand-indigo sm:text-[13px]">
                                             {study.industry}
                                         </span>
                                         <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-brand-indigo">
                                             {study.client}
                                         </span>
                                         {study.featured && (
-                                            <span className="inline-flex items-center gap-1 rounded-[6px] bg-brand-lime px-2 py-0.5 text-[11px] font-bold text-text">
+                                            <span className="inline-flex items-center gap-1 rounded-[6px] bg-brand-lime px-2.5 py-1 text-[11px] font-bold leading-none text-text">
                                                 <Sparkles size={10} /> Featured
                                             </span>
                                         )}
                                     </div>
-<h3 className="mt-2.5 text-[20px] font-bold leading-[1.3] tracking-[-0.02em] text-text md:text-[22px]">
-  {study.title}
-</h3>
+                                    <h3 className="mt-2.5 text-[19px] font-semibold leading-[1.28] tracking-[-0.02em] text-text md:text-[21px]">
+                                        {study.title}
+                                    </h3>
 
-                                    <p className="mt-2 line-clamp-3 text-[15px] leading-[1.55] text-text-muted md:text-[16px]">
+                                    <p className="mt-2 line-clamp-3 text-[14px] leading-[1.55] text-text-muted md:text-[15px]">
                                         {study.shortDescription}
                                     </p>
 
@@ -364,6 +366,7 @@ const visibleStudies = filteredStudies.slice(0, visibleCount);
 </button>
                     </div>
                 )}
+                </div>
             </section>
 
   
