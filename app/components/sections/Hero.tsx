@@ -703,7 +703,7 @@ export default function Hero() {
         </p>
         <div className="hero-cta-wrap pointer-events-auto mt-6 flex items-center justify-center sm:mt-7">
           <Link
-            href="/#contact"
+            href="/contact"
             className="hero-cta hero-ref-sans inline-flex items-center justify-center gap-3 rounded-[10px] bg-brand-lime px-8 py-4 text-[18px] font-extrabold leading-[1.135] tracking-[-0.015em] text-text shadow-[0_6px_22px_rgba(21,35,71,0.28)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue sm:px-9 sm:py-[18px] sm:text-[20px]"
           >
             <span>Start Growing</span>

@@ -363,7 +363,7 @@ export default async function CaseStudyDetailPage({
                   Let's discuss how we can tailor our strategies for your business.
                 </p>
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-lime py-3 text-xs font-bold text-text shadow-sm transition hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                 >
                   Start a Conversation

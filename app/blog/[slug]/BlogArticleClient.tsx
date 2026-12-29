@@ -758,7 +758,7 @@ const sanitizedContent = DOMPurify.sanitize(
                   </p>
 
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     className="mt-5 inline-flex items-center gap-2 rounded bg-brand-lime px-4 py-2 text-xs font-bold uppercase tracking-wider text-text transition hover:bg-brand-green hover:text-on-blue active:bg-brand-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                   >
                     <span>Start a project</span>

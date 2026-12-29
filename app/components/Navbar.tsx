@@ -205,7 +205,7 @@ export default function Navbar() {
 
                 {/* Let's Talk Button */}
                 <Link
-                  href="/#contact"
+                  href="/contact"
                   className={`hero-ref-sans ml-1 xl:ml-2 inline-flex shrink-0 whitespace-nowrap items-center justify-center rounded-[10px] bg-brand-lime px-5 py-2.5 xl:px-7 xl:py-3.5 text-[17px] xl:text-[19px] font-extrabold leading-[1.135] tracking-[-0.015em] text-text shadow-[0_4px_18px_rgba(21,35,71,0.16)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 ${overlayHero ? "focus-visible:outline-on-blue" : "focus-visible:outline-focus"}`}
                 >
                   Let&apos;s Talk
@@ -280,7 +280,7 @@ export default function Navbar() {
                 {/* Bottom CTA + circular dark social buttons */}
                 <div className="flex flex-col gap-6 pt-2">
                   <Link
-                    href="/#contact"
+                    href="/contact"
                     onClick={() => setMenuOpen(false)}
                     className="hero-ref-sans inline-flex w-fit items-center gap-3 rounded-[12px] bg-brand-lime px-7 py-4 text-[18px] font-extrabold leading-none tracking-[-0.015em] text-text shadow-[0_6px_22px_rgba(21,35,71,0.2)] transition-[transform,background-color,color] duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue active:bg-brand-forest active:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-blue"
                   >

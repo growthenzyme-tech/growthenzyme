@@ -506,7 +506,7 @@ export default function PortfolioPage() {
           </p>
           <div className="mt-8 flex justify-center">
             <Link
-              href="/#contact"
+              href="/contact"
               className="inline-flex items-center gap-2.5 rounded-[12px] bg-[#CEFF00] px-8 py-4 text-[16px] font-extrabold text-text shadow-[0_12px_32px_rgba(21,35,71,0.3)] transition-all duration-200 hover:scale-[1.03] hover:bg-brand-green hover:text-on-blue"
             >
               <span>Start your project</span>
