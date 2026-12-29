@@ -222,21 +222,21 @@ export default function PortfolioPage() {
               live website or completed work showcase — spanning{" "}
               <Link
                 href="/#services"
-                className="font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-indigo"
+                className="font-semibold text-brand-blue transition-colors hover:text-brand-indigo"
               >
                 performance marketing
               </Link>
               ,{" "}
               <Link
                 href="/#services"
-                className="font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-indigo"
+                className="font-semibold text-brand-blue transition-colors hover:text-brand-indigo"
               >
                 web platforms
               </Link>
               , and automation. Or read our{" "}
               <Link
                 href="/case-studies"
-                className="font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-indigo"
+                className="font-semibold text-brand-blue transition-colors hover:text-brand-indigo"
               >
                 case studies
               </Link>
