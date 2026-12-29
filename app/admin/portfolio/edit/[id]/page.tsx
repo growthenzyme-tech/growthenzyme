@@ -41,23 +41,14 @@ export default function EditPortfolioPage() {
       .map((t) => t.trim())
       .filter(Boolean);
 
-    const workHighlights = values.workHighlightsInput
-      .split("\n")
-      .map((h) => h.trim())
-      .filter(Boolean);
-
     await updatePortfolioItem(id, {
       title: values.title,
-      client: values.client,
       category: values.category,
       description: values.description,
       tags,
       logoUrl: values.logoUrl,
-      logoAlt: values.logoAlt,
       demoUrl: values.demoUrl,
-      demoMode: values.demoMode,
-      workImages: values.workImages,
-      workHighlights,
+      demoMode: values.demoUrl ? "website" : "showcase",
       featured: values.featured,
       status: values.status,
       order: values.order,
@@ -90,16 +81,11 @@ export default function EditPortfolioPage() {
       mode="edit"
       initialValues={{
         title: item.title,
-        client: item.client || "",
         category: item.category,
         description: item.description,
         tagsInput: item.tags.join(", "),
         logoUrl: item.logoUrl,
-        logoAlt: item.logoAlt || "",
         demoUrl: item.demoUrl,
-        demoMode: item.demoMode,
-        workImages: item.workImages,
-        workHighlightsInput: item.workHighlights.join("\n"),
         featured: item.featured,
         status: item.status,
         order: item.order,

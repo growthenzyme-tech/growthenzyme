@@ -1,19 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
-  CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
   Search,
-  X,
 } from "lucide-react";
-import GildedFractureBackground from "@/app/components/GildedFractureBackground";
+import PortfolioHeroCanvas from "@/app/components/PortfolioHeroCanvas";
 import Footer from "@/app/components/sections/Footer";
 import {
   PortfolioItem,
@@ -63,8 +58,7 @@ export default function PortfolioPage() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
-  const [selectedDemo, setSelectedDemo] = useState<PortfolioItem | null>(null);
-  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -82,15 +76,6 @@ export default function PortfolioPage() {
       mounted = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (!selectedDemo) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedDemo(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedDemo]);
 
   const categories = useMemo(() => {
     const unique = Array.from(
@@ -115,17 +100,6 @@ export default function PortfolioPage() {
     });
   }, [items, activeCategory, search]);
 
-  const demoGalleryImages = useMemo(() => {
-    if (!selectedDemo) return [];
-    if (selectedDemo.workImages.length > 0) return selectedDemo.workImages;
-    return selectedDemo.logoUrl ? [selectedDemo.logoUrl] : [];
-  }, [selectedDemo]);
-
-  function openDemoShowcase(item: PortfolioItem) {
-    setActiveSlideIndex(0);
-    setSelectedDemo(item);
-  }
-
   return (
     <div className="min-h-screen overflow-x-hidden bg-surface-neutral text-text">
       <style>{`
@@ -143,46 +117,112 @@ export default function PortfolioPage() {
         }
       `}</style>
 
-      {/* HERO SECTION */}
-      <section className="relative isolate flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-brand-deep pb-24 pt-32 text-on-blue sm:min-h-[440px] sm:pb-28 sm:pt-36">
-        <img
-          src="/images/portfolio-hero-bg.jpg"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
-        />
-
+      {/* HERO SECTION — Image-Free Blueprint + Hidden PORTFOLIO Spotlight Reveal */}
+      <section
+        ref={heroRef}
+        onPointerMove={(e) => {
+          const el = heroRef.current;
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+          el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          el.style.setProperty("--spot-opacity", "1");
+        }}
+        onPointerLeave={() => {
+          const el = heroRef.current;
+          if (!el) return;
+          el.style.setProperty("--spot-opacity", "0");
+        }}
+        className="relative isolate flex min-h-[430px] w-full items-center justify-center overflow-hidden pb-24 pt-32 text-on-blue sm:min-h-[490px] sm:pb-28 sm:pt-36"
+        style={{
+          background:
+            "linear-gradient(135deg, #152347 0%, #271C85 36%, #302E9E 68%, #4164E4 100%)",
+        }}
+      >
+        {/* Crisp Architectural Line Grid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] mix-blend-screen opacity-65"
-        >
-          <GildedFractureBackground />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2]"
+          className="pointer-events-none absolute inset-0 z-0 opacity-20"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(23,26,43,0.32) 0%, rgba(39,28,133,0.38) 65%, rgba(23,26,43,0.5) 100%)",
+            backgroundImage:
+              "linear-gradient(to right, rgba(217, 241, 251, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(217, 241, 251, 0.25) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
           }}
         />
 
+        {/* Soft Brand Sky-Cyan & Lime ambient aura accents */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -left-24 top-10 z-0 h-80 w-80 rounded-full bg-[#5EB0E0]/30 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 bottom-6 z-0 h-80 w-80 rounded-full bg-[#CEFF00]/20 blur-3xl"
+        />
+
+        {/* Interactive Cursor Spotlight, Blueprint Grid Reveal & Nodes */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1]"
+        >
+          <PortfolioHeroCanvas />
+        </div>
+
+        {/* Hidden PORTFOLIO Text — Revealed Strictly Inside Cursor Spotlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[2] flex select-none items-center justify-center overflow-hidden transition-opacity duration-300"
+          style={{
+            opacity: "var(--spot-opacity, 0)",
+            maskImage:
+              "radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "radial-gradient(circle 240px at var(--mx, -999px) var(--my, -999px), rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 45%, rgba(0,0,0,0) 100%)",
+          }}
+        >
+          <span
+            className="font-heading text-[76px] font-black tracking-[0.08em] text-[#CEFF00]/85 drop-shadow-[0_0_24px_rgba(206,255,0,0.45)] sm:text-[124px] lg:text-[164px]"
+            style={{ WebkitTextStroke: "2px #D9F1FB" }}
+          >
+            PORTFOLIO
+          </span>
+        </div>
+
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 text-center sm:px-10 lg:px-16">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#CEFF00] backdrop-blur-sm">
-            <ArrowUpRight size={14} strokeWidth={2.5} />
-            <span>Portfolio</span>
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#CEFF00] backdrop-blur-sm">
+            <span className="h-2 w-2 rounded-full bg-[#CEFF00]" />
+            <span>Portfolio &bull; {items.length || 8}+ Live Launches</span>
           </div>
 
-          <h1 className="mt-5 font-heading text-[44px] font-extrabold leading-[1.03] tracking-[-0.03em] text-on-blue sm:text-[62px] lg:text-[74px]">
-            Live &amp;{" "}
-            <em className="italic text-[#CEFF00]">Deployed.</em>
+          <h1 className="mx-auto mt-5 max-w-4xl font-heading text-[34px] font-extrabold leading-[1.08] tracking-[-0.03em] text-on-blue sm:text-[46px] lg:text-[54px]">
+            Work Built to{" "}
+            <span className="mt-1 inline-block -rotate-1 rounded-[11px] border-2 border-[#171A2B] bg-[#CEFF00] px-3.5 py-0.5 text-[#171A2B] shadow-[3px_4px_0_#171A2B] sm:mt-0">
+              Scale.
+            </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-[600px] text-[16px] leading-[1.6] text-on-blue/85 sm:text-[18px]">
-            Real systems. Real clients. Explore live websites, performance
-            funnels, and completed campaigns shipped by Growth Enzyme.
+          <p className="mx-auto mt-4 max-w-[560px] text-[14.5px] leading-[1.6] text-on-blue/90 sm:text-[16px]">
+            Websites, Meta Ads engines, and n8n automation pipelines designed
+            and shipped cleanly for growth-focused brands.
           </p>
+
+          {/* Interactive Discipline Quick-Jump Chips (Image-Free) */}
+          <div className="mx-auto mt-8 flex max-w-3xl flex-wrap items-center justify-center gap-2.5">
+            {categories.slice(0, 6).map((cat) => (
+              <a
+                key={cat}
+                href="#portfolio"
+                onClick={() => setActiveCategory(cat)}
+                className={`cursor-pointer rounded-full border px-4 py-2 text-xs font-bold tracking-wide transition-all duration-200 ${
+                  activeCategory === cat
+                    ? "border-[#CEFF00] bg-[#CEFF00] text-[#171A2B] shadow-md"
+                    : "border-white/25 bg-white/10 text-on-blue/90 backdrop-blur-xs hover:border-[#CEFF00] hover:bg-white/20"
+                }`}
+              >
+                {cat === "All" ? "All Projects" : cat}
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Animated neutral wave at hero bottom */}
@@ -264,11 +304,10 @@ export default function PortfolioPage() {
                     key={category}
                     type="button"
                     onClick={() => setActiveCategory(category)}
-                    className={`cursor-pointer rounded-[10px] px-4 py-2 text-[14px] font-semibold transition-all duration-200 ${
-                      active
-                        ? "bg-brand-blue text-on-blue shadow-[0_6px_18px_rgba(65,100,228,0.25)]"
-                        : "border border-border bg-surface-white text-text hover:border-brand-blue/50 hover:text-brand-indigo"
-                    }`}
+                    className={`cursor-pointer rounded-[10px] px-4 py-2 text-[14px] font-semibold transition-all duration-200 ${active
+                      ? "bg-brand-blue text-on-blue shadow-[0_6px_18px_rgba(65,100,228,0.25)]"
+                      : "border border-border bg-surface-white text-text hover:border-brand-blue/50 hover:text-brand-indigo"
+                      }`}
                   >
                     {category}
                   </button>
@@ -325,8 +364,6 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredItems.map((item) => {
                 const [c1, c2] = getAccentPair(item.title);
-                const isDirectWebsite =
-                  item.demoMode === "website" && Boolean(item.demoUrl.trim());
                 const { href, external } = resolveProjectHref(item.demoUrl);
 
                 const cardInner = (
@@ -348,8 +385,8 @@ export default function PortfolioPage() {
                           item.logoUrl
                             ? { backgroundColor: "#FAFBFD" }
                             : {
-                                background: `linear-gradient(135deg, ${c1}, ${c2})`,
-                              }
+                              background: `linear-gradient(135deg, ${c1}, ${c2})`,
+                            }
                         }
                       >
                         {item.logoUrl ? (
@@ -418,40 +455,28 @@ export default function PortfolioPage() {
                   </article>
                 );
 
-                if (isDirectWebsite) {
-                  if (external) {
-                    return (
-                      <a
-                        key={item.id}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block h-full rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
-                      >
-                        {cardInner}
-                      </a>
-                    );
-                  }
+                if (external) {
                   return (
-                    <Link
+                    <a
                       key={item.id}
                       href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="block h-full rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
                       {cardInner}
-                    </Link>
+                    </a>
                   );
                 }
 
                 return (
-                  <button
+                  <Link
                     key={item.id}
-                    type="button"
-                    onClick={() => openDemoShowcase(item)}
-                    className="block h-full w-full cursor-pointer rounded-[20px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+                    href={href}
+                    className="block h-full rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                   >
                     {cardInner}
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -490,209 +515,6 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
-
-      {/* COMPLETED WORK / LIVE DEMO MODAL */}
-      {selectedDemo && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedDemo.title} completed work`}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-surface-dark/75 p-4 backdrop-blur-sm sm:p-6"
-          onClick={() => setSelectedDemo(null)}
-        >
-          <div
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[24px] border border-border bg-surface-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Header */}
-            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-surface-white/95 px-6 py-4 backdrop-blur-sm">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-[6px] bg-surface-cyan-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-indigo">
-                    {selectedDemo.category}
-                  </span>
-                  {selectedDemo.client && (
-                    <span className="text-xs font-bold text-text-muted">
-                      {selectedDemo.client}
-                    </span>
-                  )}
-                </div>
-                <h3 className="mt-1 truncate font-heading text-lg font-extrabold text-text sm:text-xl">
-                  {selectedDemo.title}
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedDemo(null)}
-                aria-label="Close preview"
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface-neutral text-text transition hover:bg-brand-blue hover:text-on-blue"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            {/* Body */}
-            <div className="space-y-6 p-6 sm:p-8">
-              {/* Showcase Visual Slider */}
-              {demoGalleryImages.length > 0 && (
-                <div className="space-y-3">
-                  <div className="relative overflow-hidden rounded-2xl border border-border bg-surface-neutral">
-                    <img
-                      src={
-                        demoGalleryImages[activeSlideIndex] ||
-                        demoGalleryImages[0]
-                      }
-                      alt={`${selectedDemo.title} work preview ${activeSlideIndex + 1}`}
-                      className="mx-auto block max-h-[460px] w-full object-contain"
-                    />
-
-                    {demoGalleryImages.length > 1 && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveSlideIndex((idx) =>
-                              idx === 0 ? demoGalleryImages.length - 1 : idx - 1
-                            )
-                          }
-                          aria-label="Previous work image"
-                          className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface-dark/80 text-white shadow-md transition hover:bg-brand-blue"
-                        >
-                          <ChevronLeft size={20} />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveSlideIndex((idx) =>
-                              idx === demoGalleryImages.length - 1 ? 0 : idx + 1
-                            )
-                          }
-                          aria-label="Next work image"
-                          className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface-dark/80 text-white shadow-md transition hover:bg-brand-blue"
-                        >
-                          <ChevronRight size={20} />
-                        </button>
-                      </>
-                    )}
-                  </div>
-
-                  {demoGalleryImages.length > 1 && (
-                    <div className="flex gap-2.5 overflow-x-auto pb-1">
-                      {demoGalleryImages.map((imgUrl, idx) => (
-                        <button
-                          key={`${imgUrl}-${idx}`}
-                          type="button"
-                          onClick={() => setActiveSlideIndex(idx)}
-                          className={`relative h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 transition ${
-                            activeSlideIndex === idx
-                              ? "border-brand-blue ring-2 ring-brand-blue/25"
-                              : "border-border opacity-75 hover:opacity-100"
-                          }`}
-                        >
-                          <img
-                            src={imgUrl}
-                            alt={`Slide ${idx + 1}`}
-                            className="h-full w-full object-cover"
-                          />
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Description & Highlights */}
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-                <div className="space-y-4 md:col-span-7">
-                  <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-indigo">
-                    Project Overview
-                  </h4>
-                  <p className="text-[15px] leading-[1.7] text-text-muted">
-                    {selectedDemo.description}
-                  </p>
-
-                  {selectedDemo.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {selectedDemo.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-lg border border-border bg-surface-blue-light px-3 py-1 text-xs font-semibold text-brand-indigo"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-4 rounded-2xl border border-border bg-surface-neutral p-5 md:col-span-5">
-                  <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-indigo">
-                    What We Delivered
-                  </h4>
-                  {selectedDemo.workHighlights.length > 0 ? (
-                    <ul className="space-y-2.5">
-                      {selectedDemo.workHighlights.map((highlight, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-text"
-                        >
-                          <CheckCircle2
-                            size={15}
-                            className="mt-0.5 shrink-0 text-brand-green"
-                          />
-                          <span>{highlight}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-xs leading-relaxed text-text-muted">
-                      Delivered end-to-end execution across strategy, creative,
-                      and performance optimization.
-                    </p>
-                  )}
-
-                  <div className="flex flex-col gap-2.5 pt-2">
-                    {selectedDemo.demoUrl.trim() && (
-                      <>
-                        {resolveProjectHref(selectedDemo.demoUrl).external ? (
-                          <a
-                            href={resolveProjectHref(selectedDemo.demoUrl).href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-3 text-xs font-extrabold text-on-blue transition hover:bg-brand-indigo"
-                          >
-                            <span>Visit Live Website</span>
-                            <ExternalLink size={14} />
-                          </a>
-                        ) : (
-                          <Link
-                            href={resolveProjectHref(selectedDemo.demoUrl).href}
-                            onClick={() => setSelectedDemo(null)}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-3 text-xs font-extrabold text-on-blue transition hover:bg-brand-indigo"
-                          >
-                            <span>View Full Case Study</span>
-                            <ArrowUpRight size={14} />
-                          </Link>
-                        )}
-                      </>
-                    )}
-
-                    <Link
-                      href="/#contact"
-                      onClick={() => setSelectedDemo(null)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#CEFF00] px-4 py-3 text-xs font-extrabold text-text transition hover:bg-brand-green hover:text-on-blue"
-                    >
-                      <span>Start Similar Project</span>
-                      <ArrowRight size={14} />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       <Footer />
     </div>
