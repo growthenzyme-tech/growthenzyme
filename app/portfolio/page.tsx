@@ -145,9 +145,16 @@ export default function PortfolioPage() {
 
       {/* HERO SECTION */}
       <section className="relative isolate flex min-h-[380px] w-full items-center justify-center overflow-hidden bg-brand-deep pb-24 pt-32 text-on-blue sm:min-h-[440px] sm:pb-28 sm:pt-36">
+        <img
+          src="/images/portfolio-hero-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-center"
+        />
+
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1]"
+          className="pointer-events-none absolute inset-0 z-[1] mix-blend-screen opacity-65"
         >
           <GildedFractureBackground />
         </div>
@@ -155,7 +162,10 @@ export default function PortfolioPage() {
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[2]"
-          style={{ background: "var(--hero-overlay)" }}
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(23,26,43,0.32) 0%, rgba(39,28,133,0.38) 65%, rgba(23,26,43,0.5) 100%)",
+          }}
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 text-center sm:px-10 lg:px-16">
