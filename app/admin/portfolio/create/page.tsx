@@ -15,6 +15,11 @@ export default function CreatePortfolioPage() {
       .map((t) => t.trim())
       .filter(Boolean);
 
+    const workHighlights = values.workHighlightsInput
+      .split("\n")
+      .map((h) => h.trim())
+      .filter(Boolean);
+
     await createPortfolioItem({
       title: values.title,
       client: values.client,
@@ -24,6 +29,9 @@ export default function CreatePortfolioPage() {
       logoUrl: values.logoUrl,
       logoAlt: values.logoAlt,
       demoUrl: values.demoUrl,
+      demoMode: values.demoMode,
+      workImages: values.workImages,
+      workHighlights,
       featured: values.featured,
       status: values.status,
       order: values.order,

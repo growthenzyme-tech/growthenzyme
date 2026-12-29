@@ -10,6 +10,8 @@ import {
 } from "firebase/firestore";
 import { db } from "./firebase";
 
+export type PortfolioDemoMode = "website" | "showcase";
+
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -20,6 +22,9 @@ export interface PortfolioItem {
   logoUrl: string;
   logoAlt?: string;
   demoUrl: string;
+  demoMode: PortfolioDemoMode;
+  workImages: string[];
+  workHighlights: string[];
   featured: boolean;
   status: "published" | "draft";
   order: number;
@@ -49,6 +54,17 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     logoUrl: "/images/dream-decor-curved-4k.jpg",
     logoAlt: "Dream Decor Interior showcase",
     demoUrl: "/case-studies/dream-decor",
+    demoMode: "showcase",
+    workImages: [
+      "/images/dream-decor-curved-4k.jpg",
+      "/images/dream-decor-living-4k.jpg",
+      "/images/service3.png",
+    ],
+    workHighlights: [
+      "4.2x qualified consultation growth via Meta lead campaigns",
+      "Automated WhatsApp instant brochure & booking flow",
+      "High-retention architectural reel creatives",
+    ],
     featured: true,
     status: "published",
     order: 1,
@@ -64,6 +80,16 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     logoUrl: "/images/big-toyz-4k.jpg",
     logoAlt: "Big Toyz Luxury Auto showcase",
     demoUrl: "/case-studies/big-toyz-preowned-cars",
+    demoMode: "showcase",
+    workImages: [
+      "/images/big-toyz-4k.jpg",
+      "/images/big-toyz-showroom-4k.jpg",
+    ],
+    workHighlights: [
+      "Custom pre-owned luxury vehicle catalog & lead funnel",
+      "High-intent buyer targeting across Metro & Tier-1 corridors",
+      "Instant showroom visit scheduling integration",
+    ],
     featured: true,
     status: "published",
     order: 2,
@@ -79,6 +105,17 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     logoUrl: "/images/pattanam-vaithiyar-4k.jpg",
     logoAlt: "Pattanam Vaidhyar herbal store",
     demoUrl: "/case-studies/pattanam-vaithiyar",
+    demoMode: "showcase",
+    workImages: [
+      "/images/pattanam-vaithiyar-4k.jpg",
+      "/images/pattanam-apothecary-4k.jpg",
+      "/images/service2.png",
+    ],
+    workHighlights: [
+      "Heritage Siddha product showcase & digital catalog",
+      "SEO-optimized treatment & formulation pages",
+      "Mobile-first ordering & consultation funnel",
+    ],
     featured: true,
     status: "published",
     order: 3,
@@ -93,7 +130,14 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     tags: ["B2B Web", "Manufacturing", "UI/UX", "RFQ Funnel"],
     logoUrl: "/images/service1.png",
     logoAlt: "Hameed Marine portal",
-    demoUrl: "/#contact",
+    demoUrl: "",
+    demoMode: "showcase",
+    workImages: ["/images/service1.png", "/images/hameed-marine.png"],
+    workHighlights: [
+      "Corporate B2B web design for marine manufacturing",
+      "Technical specification layout & global inquiry forms",
+      "Fast static performance across international regions",
+    ],
     featured: true,
     status: "published",
     order: 4,
@@ -108,7 +152,14 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     tags: ["n8n Automation", "Meta Ads", "EdTech", "CRM Sync"],
     logoUrl: "/images/service4.png",
     logoAlt: "JClick Solutions campaign",
-    demoUrl: "/#contact",
+    demoUrl: "",
+    demoMode: "showcase",
+    workImages: ["/images/service4.png"],
+    workHighlights: [
+      "End-to-end n8n automation for instant student lead routing",
+      "Performance ad creatives lowering cost-per-enrollment",
+      "Automated CRM sync & counselor follow-up triggers",
+    ],
     featured: false,
     status: "published",
     order: 5,
@@ -124,6 +175,16 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     logoUrl: "/images/abdul-khadir-hospital-4k.jpg",
     logoAlt: "Abdul Khadir Hospital facility",
     demoUrl: "/case-studies/abdul-khadir-hospital",
+    demoMode: "showcase",
+    workImages: [
+      "/images/abdul-khadir-hospital-4k.jpg",
+      "/images/abdul-khadir-doctor-4k.jpg",
+    ],
+    workHighlights: [
+      "Google Business & local SEO ranking across key departments",
+      "Doctor profile trust builders & appointment flow",
+      "Search campaigns targeting high-intent patient queries",
+    ],
     featured: false,
     status: "published",
     order: 6,
@@ -139,6 +200,16 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     logoUrl: "/images/jpr-traders-4k.jpg",
     logoAlt: "JPR Traders showroom",
     demoUrl: "/case-studies/jpr-traders",
+    demoMode: "showcase",
+    workImages: [
+      "/images/jpr-traders-4k.jpg",
+      "/images/jpr-traders-warehouse-4k.jpg",
+    ],
+    workHighlights: [
+      "Wholesale inventory showcase for regional dealers",
+      "Structured quote-request intake reducing manual calls",
+      "Search-indexed SKU & category architecture",
+    ],
     featured: false,
     status: "published",
     order: 7,
@@ -154,6 +225,16 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
     logoUrl: "/images/rojes-comfortworks-4k.jpg",
     logoAlt: "Rojes Comfortworks collection",
     demoUrl: "/case-studies/rojes-comfortworks",
+    demoMode: "showcase",
+    workImages: [
+      "/images/rojes-comfortworks-4k.jpg",
+      "/images/rojes-bedroom-4k.jpg",
+    ],
+    workHighlights: [
+      "High-converting mattress & sleep brand visual identity",
+      "Conversion-focused product creative testing matrix",
+      "D2C landing funnel engineered for repeat orders",
+    ],
     featured: false,
     status: "published",
     order: 8,
@@ -162,7 +243,7 @@ export const INITIAL_PORTFOLIO_ITEMS: PortfolioItem[] = [
 
 const portfolioRef = collection(db, "portfolio");
 
-function normalizeTags(raw: unknown): string[] {
+function normalizeStringList(raw: unknown): string[] {
   if (Array.isArray(raw)) {
     return raw.map((item) => String(item).trim()).filter(Boolean);
   }
@@ -175,17 +256,41 @@ function normalizeTags(raw: unknown): string[] {
   return [];
 }
 
+function normalizeHighlights(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return raw.map((item) => String(item).trim()).filter(Boolean);
+  }
+  if (typeof raw === "string") {
+    return raw
+      .split("\n")
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 function mapDocToPortfolioItem(id: string, data: any): PortfolioItem {
+  const workImages = normalizeStringList(data.workImages);
+  const inferredMode: PortfolioDemoMode =
+    data.demoMode === "website" || data.demoMode === "showcase"
+      ? data.demoMode
+      : workImages.length > 0
+        ? "showcase"
+        : "website";
+
   return {
     id,
     title: data.title || "",
     client: data.client || "",
     category: data.category || "Web Design & Dev",
     description: data.description || "",
-    tags: normalizeTags(data.tags),
+    tags: normalizeStringList(data.tags),
     logoUrl: data.logoUrl || "",
     logoAlt: data.logoAlt || "",
     demoUrl: data.demoUrl || "",
+    demoMode: inferredMode,
+    workImages,
+    workHighlights: normalizeHighlights(data.workHighlights),
     featured: Boolean(data.featured),
     status: data.status === "draft" ? "draft" : "published",
     order: typeof data.order === "number" ? data.order : Number(data.order) || 99,
@@ -240,7 +345,9 @@ export async function getPortfolioItemById(
 export async function createPortfolioItem(data: Partial<PortfolioItem>) {
   return await addDoc(portfolioRef, {
     ...data,
-    tags: normalizeTags(data.tags),
+    tags: normalizeStringList(data.tags),
+    workImages: normalizeStringList(data.workImages),
+    workHighlights: normalizeHighlights(data.workHighlights),
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
@@ -255,7 +362,15 @@ export async function updatePortfolioItem(
     docRef,
     {
       ...data,
-      ...(data.tags !== undefined ? { tags: normalizeTags(data.tags) } : {}),
+      ...(data.tags !== undefined
+        ? { tags: normalizeStringList(data.tags) }
+        : {}),
+      ...(data.workImages !== undefined
+        ? { workImages: normalizeStringList(data.workImages) }
+        : {}),
+      ...(data.workHighlights !== undefined
+        ? { workHighlights: normalizeHighlights(data.workHighlights) }
+        : {}),
       updatedAt: serverTimestamp(),
     },
     { merge: true }
@@ -279,6 +394,9 @@ export async function seedInitialPortfolioItems() {
         logoUrl: item.logoUrl,
         logoAlt: item.logoAlt || "",
         demoUrl: item.demoUrl,
+        demoMode: item.demoMode,
+        workImages: item.workImages,
+        workHighlights: item.workHighlights,
         featured: item.featured,
         status: item.status,
         order: item.order,

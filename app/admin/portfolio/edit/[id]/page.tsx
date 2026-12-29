@@ -41,6 +41,11 @@ export default function EditPortfolioPage() {
       .map((t) => t.trim())
       .filter(Boolean);
 
+    const workHighlights = values.workHighlightsInput
+      .split("\n")
+      .map((h) => h.trim())
+      .filter(Boolean);
+
     await updatePortfolioItem(id, {
       title: values.title,
       client: values.client,
@@ -50,6 +55,9 @@ export default function EditPortfolioPage() {
       logoUrl: values.logoUrl,
       logoAlt: values.logoAlt,
       demoUrl: values.demoUrl,
+      demoMode: values.demoMode,
+      workImages: values.workImages,
+      workHighlights,
       featured: values.featured,
       status: values.status,
       order: values.order,
@@ -89,6 +97,9 @@ export default function EditPortfolioPage() {
         logoUrl: item.logoUrl,
         logoAlt: item.logoAlt || "",
         demoUrl: item.demoUrl,
+        demoMode: item.demoMode,
+        workImages: item.workImages,
+        workHighlightsInput: item.workHighlights.join("\n"),
         featured: item.featured,
         status: item.status,
         order: item.order,

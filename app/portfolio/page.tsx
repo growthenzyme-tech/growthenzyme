@@ -2,7 +2,17 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Briefcase, Search } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Search,
+  X,
+} from "lucide-react";
 import GildedFractureBackground from "@/app/components/GildedFractureBackground";
 import Footer from "@/app/components/sections/Footer";
 import {
@@ -53,6 +63,8 @@ export default function PortfolioPage() {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
+  const [selectedDemo, setSelectedDemo] = useState<PortfolioItem | null>(null);
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   useEffect(() => {
     let mounted = true;
@@ -70,6 +82,15 @@ export default function PortfolioPage() {
       mounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (!selectedDemo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedDemo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedDemo]);
 
   const categories = useMemo(() => {
     const unique = Array.from(
@@ -93,6 +114,17 @@ export default function PortfolioPage() {
       return matchCategory && matchSearch;
     });
   }, [items, activeCategory, search]);
+
+  const demoGalleryImages = useMemo(() => {
+    if (!selectedDemo) return [];
+    if (selectedDemo.workImages.length > 0) return selectedDemo.workImages;
+    return selectedDemo.logoUrl ? [selectedDemo.logoUrl] : [];
+  }, [selectedDemo]);
+
+  function openDemoShowcase(item: PortfolioItem) {
+    setActiveSlideIndex(0);
+    setSelectedDemo(item);
+  }
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-surface-neutral text-text">
@@ -134,14 +166,12 @@ export default function PortfolioPage() {
 
           <h1 className="mt-5 font-heading text-[44px] font-extrabold leading-[1.03] tracking-[-0.03em] text-on-blue sm:text-[62px] lg:text-[74px]">
             Live &amp;{" "}
-            <em className="italic text-[#CEFF00] not-italic sm:italic">
-              Deployed.
-            </em>
+            <em className="italic text-[#CEFF00]">Deployed.</em>
           </h1>
 
           <p className="mx-auto mt-5 max-w-[600px] text-[16px] leading-[1.6] text-on-blue/85 sm:text-[18px]">
             Real systems. Real clients. Explore live websites, performance
-            funnels, and automated growth engines shipped by Growth Enzyme.
+            funnels, and completed campaigns shipped by Growth Enzyme.
           </p>
         </div>
 
@@ -176,19 +206,20 @@ export default function PortfolioPage() {
         />
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-          {/* Section Heading (matching Z3Connect structure + GE tokens) */}
+          {/* Section Heading */}
           <div className="mb-10 max-w-2xl sm:mb-12">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-blue">
               Live &amp; Deployed
             </p>
             <h2 className="font-heading text-[36px] font-extrabold leading-[1.08] tracking-[-0.035em] text-brand-indigo sm:text-[48px]">
               Our{" "}
-              <em className="italic text-brand-blue font-extrabold">
+              <em className="italic font-extrabold text-brand-blue">
                 Portfolio.
               </em>
             </h2>
             <p className="mt-4 text-[15.5px] leading-[1.7] text-text-muted sm:text-[16.5px]">
-              The work below spans{" "}
+              Click <strong>View Demo</strong> on any project to explore the
+              live website or completed work showcase — spanning{" "}
               <Link
                 href="/#services"
                 className="font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-indigo"
@@ -202,14 +233,14 @@ export default function PortfolioPage() {
               >
                 web platforms
               </Link>
-              , and n8n business automation. Explore our{" "}
+              , and automation. Or read our{" "}
               <Link
                 href="/case-studies"
                 className="font-semibold text-brand-blue underline underline-offset-4 hover:text-brand-indigo"
               >
                 case studies
-              </Link>{" "}
-              for the measurable outcomes behind the builds.
+              </Link>
+              .
             </p>
           </div>
 
@@ -284,8 +315,9 @@ export default function PortfolioPage() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {filteredItems.map((item) => {
                 const [c1, c2] = getAccentPair(item.title);
+                const isDirectWebsite =
+                  item.demoMode === "website" && Boolean(item.demoUrl.trim());
                 const { href, external } = resolveProjectHref(item.demoUrl);
-                const hasLink = Boolean(item.demoUrl.trim());
 
                 const cardInner = (
                   <article className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-[20px] border border-border bg-surface-white p-7 shadow-[0_6px_24px_rgba(23,26,43,0.05)] transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-blue/45 hover:shadow-[0_22px_54px_rgba(48,46,158,0.14)]">
@@ -357,49 +389,59 @@ export default function PortfolioPage() {
                       </div>
                     )}
 
-                    {/* Action Footer */}
-                    {hasLink && (
-                      <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-3.5 text-[13.5px] font-bold text-brand-blue transition-colors group-hover:text-brand-indigo">
-                        <span className="inline-flex items-center gap-1.5">
-                          <span>View Project</span>
-                          <ArrowUpRight
-                            size={15}
-                            strokeWidth={2.5}
-                            className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          />
+                    {/* Action Footer: View Demo */}
+                    <div className="mt-auto flex items-center justify-between border-t border-border/70 pt-3.5 text-[13.5px] font-bold text-brand-blue transition-colors group-hover:text-brand-indigo">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>View Demo</span>
+                        <ArrowUpRight
+                          size={15}
+                          strokeWidth={2.5}
+                          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        />
+                      </span>
+                      {item.featured && (
+                        <span className="rounded-md bg-[#CEFF00] px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-text">
+                          Featured
                         </span>
-                        {item.featured && (
-                          <span className="rounded-md bg-[#CEFF00] px-2 py-0.5 text-[10.5px] font-extrabold uppercase tracking-wider text-text">
-                            Featured
-                          </span>
-                        )}
-                      </div>
-                    )}
+                      )}
+                    </div>
                   </article>
                 );
 
-                if (external) {
+                if (isDirectWebsite) {
+                  if (external) {
+                    return (
+                      <a
+                        key={item.id}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block h-full rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+                      >
+                        {cardInner}
+                      </a>
+                    );
+                  }
                   return (
-                    <a
+                    <Link
                       key={item.id}
                       href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus rounded-[20px]"
+                      className="block h-full rounded-[20px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                     >
                       {cardInner}
-                    </a>
+                    </Link>
                   );
                 }
 
                 return (
-                  <Link
+                  <button
                     key={item.id}
-                    href={href}
-                    className="block h-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus rounded-[20px]"
+                    type="button"
+                    onClick={() => openDemoShowcase(item)}
+                    className="block h-full w-full cursor-pointer rounded-[20px] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
                   >
                     {cardInner}
-                  </Link>
+                  </button>
                 );
               })}
             </div>
@@ -407,7 +449,7 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* BOTTOM CTA SECTION (matching Z3Connect's Be our next success story.) */}
+      {/* BOTTOM CTA SECTION */}
       <section className="relative overflow-hidden bg-brand-deep px-5 py-20 text-center text-on-blue sm:px-10 sm:py-24">
         <div
           aria-hidden="true"
@@ -438,6 +480,209 @@ export default function PortfolioPage() {
           </div>
         </div>
       </section>
+
+      {/* COMPLETED WORK / LIVE DEMO MODAL */}
+      {selectedDemo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${selectedDemo.title} completed work`}
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-surface-dark/75 p-4 backdrop-blur-sm sm:p-6"
+          onClick={() => setSelectedDemo(null)}
+        >
+          <div
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[24px] border border-border bg-surface-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Header */}
+            <div className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-surface-white/95 px-6 py-4 backdrop-blur-sm">
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-[6px] bg-surface-cyan-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brand-indigo">
+                    {selectedDemo.category}
+                  </span>
+                  {selectedDemo.client && (
+                    <span className="text-xs font-bold text-text-muted">
+                      {selectedDemo.client}
+                    </span>
+                  )}
+                </div>
+                <h3 className="mt-1 truncate font-heading text-lg font-extrabold text-text sm:text-xl">
+                  {selectedDemo.title}
+                </h3>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedDemo(null)}
+                aria-label="Close preview"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface-neutral text-text transition hover:bg-brand-blue hover:text-on-blue"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Body */}
+            <div className="space-y-6 p-6 sm:p-8">
+              {/* Showcase Visual Slider */}
+              {demoGalleryImages.length > 0 && (
+                <div className="space-y-3">
+                  <div className="relative overflow-hidden rounded-2xl border border-border bg-surface-neutral">
+                    <img
+                      src={
+                        demoGalleryImages[activeSlideIndex] ||
+                        demoGalleryImages[0]
+                      }
+                      alt={`${selectedDemo.title} work preview ${activeSlideIndex + 1}`}
+                      className="mx-auto block max-h-[460px] w-full object-contain"
+                    />
+
+                    {demoGalleryImages.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveSlideIndex((idx) =>
+                              idx === 0 ? demoGalleryImages.length - 1 : idx - 1
+                            )
+                          }
+                          aria-label="Previous work image"
+                          className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface-dark/80 text-white shadow-md transition hover:bg-brand-blue"
+                        >
+                          <ChevronLeft size={20} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setActiveSlideIndex((idx) =>
+                              idx === demoGalleryImages.length - 1 ? 0 : idx + 1
+                            )
+                          }
+                          aria-label="Next work image"
+                          className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-surface-dark/80 text-white shadow-md transition hover:bg-brand-blue"
+                        >
+                          <ChevronRight size={20} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {demoGalleryImages.length > 1 && (
+                    <div className="flex gap-2.5 overflow-x-auto pb-1">
+                      {demoGalleryImages.map((imgUrl, idx) => (
+                        <button
+                          key={`${imgUrl}-${idx}`}
+                          type="button"
+                          onClick={() => setActiveSlideIndex(idx)}
+                          className={`relative h-16 w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 transition ${
+                            activeSlideIndex === idx
+                              ? "border-brand-blue ring-2 ring-brand-blue/25"
+                              : "border-border opacity-75 hover:opacity-100"
+                          }`}
+                        >
+                          <img
+                            src={imgUrl}
+                            alt={`Slide ${idx + 1}`}
+                            className="h-full w-full object-cover"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Description & Highlights */}
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+                <div className="space-y-4 md:col-span-7">
+                  <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-indigo">
+                    Project Overview
+                  </h4>
+                  <p className="text-[15px] leading-[1.7] text-text-muted">
+                    {selectedDemo.description}
+                  </p>
+
+                  {selectedDemo.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {selectedDemo.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-lg border border-border bg-surface-blue-light px-3 py-1 text-xs font-semibold text-brand-indigo"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-4 rounded-2xl border border-border bg-surface-neutral p-5 md:col-span-5">
+                  <h4 className="font-heading text-sm font-bold uppercase tracking-wider text-brand-indigo">
+                    What We Delivered
+                  </h4>
+                  {selectedDemo.workHighlights.length > 0 ? (
+                    <ul className="space-y-2.5">
+                      {selectedDemo.workHighlights.map((highlight, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-text"
+                        >
+                          <CheckCircle2
+                            size={15}
+                            className="mt-0.5 shrink-0 text-brand-green"
+                          />
+                          <span>{highlight}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-xs leading-relaxed text-text-muted">
+                      Delivered end-to-end execution across strategy, creative,
+                      and performance optimization.
+                    </p>
+                  )}
+
+                  <div className="flex flex-col gap-2.5 pt-2">
+                    {selectedDemo.demoUrl.trim() && (
+                      <>
+                        {resolveProjectHref(selectedDemo.demoUrl).external ? (
+                          <a
+                            href={resolveProjectHref(selectedDemo.demoUrl).href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-3 text-xs font-extrabold text-on-blue transition hover:bg-brand-indigo"
+                          >
+                            <span>Visit Live Website</span>
+                            <ExternalLink size={14} />
+                          </a>
+                        ) : (
+                          <Link
+                            href={resolveProjectHref(selectedDemo.demoUrl).href}
+                            onClick={() => setSelectedDemo(null)}
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-blue px-4 py-3 text-xs font-extrabold text-on-blue transition hover:bg-brand-indigo"
+                          >
+                            <span>View Full Case Study</span>
+                            <ArrowUpRight size={14} />
+                          </Link>
+                        )}
+                      </>
+                    )}
+
+                    <Link
+                      href="/#contact"
+                      onClick={() => setSelectedDemo(null)}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#CEFF00] px-4 py-3 text-xs font-extrabold text-text transition hover:bg-brand-green hover:text-on-blue"
+                    >
+                      <span>Start Similar Project</span>
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>
