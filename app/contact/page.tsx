@@ -1,19 +1,56 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import {
   CheckCircle2,
   ChevronDown,
   Loader2,
   Mail,
+  MessageCircle,
   Phone,
   Send,
   Sparkles,
 } from "lucide-react";
-import { db } from "@/app/lib/firebase";
 import Footer from "@/app/components/sections/Footer";
+
+const DEFAULT_WHATSAPP_NUMBER = "918807457959";
+const MAX_INQUIRIES_PER_24H = 3;
+const WINDOW_MS = 24 * 60 * 60 * 1000;
+const STORAGE_KEY = "ge_wa_inquiries_v1";
+
+function getRecentClientTimestamps(): number[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const now = Date.now();
+    return parsed
+      .filter((n): n is number => typeof n === "number" && Number.isFinite(n))
+      .filter((ts) => now - ts < WINDOW_MS);
+  } catch {
+    return [];
+  }
+}
+
+function saveClientTimestamp(ts: number) {
+  try {
+    const recent = [...getRecentClientTimestamps(), ts].slice(-MAX_INQUIRIES_PER_24H);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(recent));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+function formatWaitDuration(seconds: number): string {
+  const mins = Math.max(1, Math.ceil(seconds / 60));
+  if (mins < 60) return `${mins} minute${mins === 1 ? "" : "s"}`;
+  const hours = Math.floor(mins / 60);
+  const remMins = mins % 60;
+  if (remMins === 0) return `${hours} hour${hours === 1 ? "" : "s"}`;
+  return `${hours}h ${remMins}m`;
+}
 
 const SERVICE_OPTIONS = [
   "Performance Marketing",
@@ -39,16 +76,29 @@ function ContactFormSection() {
   const [phone, setPhone] = useState("");
   const [service, setService] = useState<string>(initialService);
   const [brief, setBrief] = useState("");
+  const [website, setWebsite] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [remainingToday, setRemainingToday] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const formLoadedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
+    if (website.trim().length > 0) {
+      return;
+    }
+
     const cleanName = name.trim();
+    const cleanCompany = company.trim();
     const cleanEmail = email.trim().toLowerCase();
     const cleanPhone = phone.trim();
     const cleanBrief = brief.trim();
@@ -58,27 +108,67 @@ function ContactFormSection() {
       return;
     }
 
+    const recentClient = getRecentClientTimestamps();
+    if (recentClient.length >= MAX_INQUIRIES_PER_24H) {
+      const retrySeconds = Math.max(
+        1,
+        Math.ceil((recentClient[0] + WINDOW_MS - Date.now()) / 1000)
+      );
+      setError(
+        `You have reached the limit of ${MAX_INQUIRIES_PER_24H} inquiries per 24 hours. Please try again in ${formatWaitDuration(
+          retrySeconds
+        )}.`
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     try {
-      await addDoc(collection(db, "projectInquiries"), {
-        name: cleanName,
-        company: company.trim(),
-        email: cleanEmail,
-        phone: cleanPhone,
-        service,
-        brief: cleanBrief,
-        source: "contact-page",
-        status: "new",
-        createdAt: serverTimestamp(),
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: cleanName,
+          company: cleanCompany,
+          email: cleanEmail,
+          phone: cleanPhone,
+          service,
+          brief: cleanBrief,
+          ownerPhone: DEFAULT_WHATSAPP_NUMBER,
+          formLoadedAt: formLoadedAtRef.current || Date.now(),
+          website,
+        }),
       });
 
+      const data = (await res.json()) as {
+        ok?: boolean;
+        whatsappUrl?: string;
+        remaining?: number;
+        error?: string;
+      };
+
+      if (!res.ok || !data.whatsappUrl) {
+        setError(
+          data.error ||
+            "Unable to process your inquiry right now. Please try again shortly."
+        );
+        return;
+      }
+
+      saveClientTimestamp(Date.now());
+      setWhatsappUrl(data.whatsappUrl);
+      setRemainingToday(
+        typeof data.remaining === "number" ? data.remaining : null
+      );
       setSubmitted(true);
       setName("");
       setCompany("");
       setEmail("");
       setPhone("");
       setBrief("");
+
+      window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
     } catch (err) {
       console.error("Project inquiry submission error:", err);
       setError(
@@ -159,21 +249,50 @@ function ContactFormSection() {
                   <CheckCircle2 className="h-7 w-7" strokeWidth={2.2} aria-hidden="true" />
                 </div>
                 <h2 className="font-heading mt-4 text-2xl font-extrabold text-brand-deep">
-                  Inquiry Received!
+                  Ready on WhatsApp!
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-muted sm:text-base">
-                  Thank you for reaching out to Growth Enzyme. Our team will review your project brief and reply within 24 business hours.
+                  WhatsApp was opened with your pre-filled inquiry. If it didn&apos;t open automatically, click below to send directly.
+                  {remainingToday !== null && (
+                    <span className="mt-1 block text-xs font-semibold text-brand-indigo">
+                      {remainingToday} of {MAX_INQUIRIES_PER_24H} inquiries remaining in the next 24 hours.
+                    </span>
+                  )}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="font-instrument mt-6 inline-flex cursor-pointer items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-bold text-on-blue shadow-[0_4px_0_var(--brand-indigo)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-                >
-                  Send Another Inquiry
-                </button>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-instrument inline-flex items-center justify-center gap-2 rounded-xl bg-brand-lime px-6 py-3 text-sm font-extrabold text-text shadow-[0_4px_0_var(--brand-indigo)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-green hover:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Send via WhatsApp
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="font-instrument inline-flex cursor-pointer items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-bold text-on-blue shadow-[0_4px_0_var(--brand-indigo)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  >
+                    Send Another Inquiry
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-7 space-y-5" noValidate>
+                {/* Honeypot field hidden from users */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+                />
                 {/* Row 1: Name + Company */}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>

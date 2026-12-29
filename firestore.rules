@@ -66,10 +66,25 @@ service cloud.firestore {
       allow write: if isAuthenticated();
     }
 
-    // Default fallback rule for any collection
-    match /{document=**} {
+    // 7. Site Settings Collection
+    // - Public: Anyone can read general site settings
+    // - Admin: Only authenticated admins can update settings
+    match /settings/{settingId} {
       allow read: if true;
-      allow write: if isAuthenticated() || true;
+      allow write: if isAuthenticated();
+    }
+
+    // 8. Newsletter Subscribers Collection
+    // - Public: Anyone can subscribe (create only)
+    // - Admin: Authenticated admins can read/manage subscribers
+    match /newsletterSubscribers/{subscriberId} {
+      allow create: if true;
+      allow read, update, delete: if isAuthenticated();
+    }
+
+    // Deny access to any unconfigured collections (blocks arbitrary DB flood/abuse)
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }
