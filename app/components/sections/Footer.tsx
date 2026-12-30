@@ -19,6 +19,9 @@ const services = [
     { id: "04", name: "Automation", slug: "business-automation" },
     { id: "05", name: "Creatives", slug: "design-creatives" },
     { id: "06", name: "Video", slug: "video-production-editing" },
+    { id: "07", name: "Mobile App Development", slug: "mobile-app-development" },
+    { id: "08", name: "Custom Software Development", slug: "custom-software-development" },
+    { id: "09", name: "Social Media Management", slug: "social-media-management" },
 ];
 
 const socials = [

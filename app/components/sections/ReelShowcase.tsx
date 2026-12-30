@@ -5,9 +5,12 @@ import {
   ArrowLeft,
   ArrowRight,
   Code2,
+  Layers,
   Megaphone,
   Palette,
   Search,
+  Share2,
+  Smartphone,
   Video,
   Workflow,
 } from "lucide-react";
@@ -85,6 +88,42 @@ const reelSlots = [
     description:
       "From concept to cut — reels, ads, and brand films that tell your growth story.",
     Icon: Video,
+  },
+  {
+    id: "07",
+    slug: "mobile-app-development",
+    line1: "Mobile App",
+    line2: "Development",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/apps.webp",
+    title: "Mobile App Development 4K showcase",
+    description:
+      "Native and cross-platform iOS and Android apps built for speed, usability, and scale.",
+    Icon: Smartphone,
+  },
+  {
+    id: "08",
+    slug: "custom-software-development",
+    line1: "Custom Software",
+    line2: "Development",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/software.webp",
+    title: "Custom Software Development 4K showcase",
+    description:
+      "Custom cloud software, dashboards, and internal tools tailored to your business workflows.",
+    Icon: Layers,
+  },
+  {
+    id: "09",
+    slug: "social-media-management",
+    line1: "Social Media",
+    line2: "Management",
+    mediaType: "image",
+    mediaSrc: "/images/services-4k/social-media-management.webp",
+    title: "Social Media Management 4K showcase",
+    description:
+      "Consistent content calendars, community engagement, and growth strategies across every social channel.",
+    Icon: Share2,
   },
 ] as const;
 
@@ -204,7 +243,7 @@ export default function ReelShowcase() {
                 key={item.id}
                 id={`service-${item.slug}`}
                 tabIndex={0}
-                aria-label={`${item.line1} ${item.line2} — flip card for details`}
+                aria-label={`${[item.line1, item.line2].filter(Boolean).join(" ")} — flip card for details`}
                 onPointerDown={(e) => {
                   lastPointerType.current = e.pointerType;
                 }}
@@ -268,7 +307,7 @@ export default function ReelShowcase() {
                     <div className="flex min-h-[74px] flex-1 items-center justify-center bg-surface-white px-4 py-3 text-center">
                       <span className="hero-ref-sans block text-[17px] font-extrabold leading-[1.2] tracking-tight text-text sm:text-[19px]">
                         <span className="block">{item.line1}</span>
-                        <span className="block">{item.line2}</span>
+                        {item.line2 ? <span className="block">{item.line2}</span> : null}
                       </span>
                     </div>
                   </div>
@@ -281,7 +320,7 @@ export default function ReelShowcase() {
                       </div>
                       <h3 className="hero-ref-sans text-[19px] font-extrabold leading-[1.15] tracking-tight text-brand-indigo sm:text-[21px]">
                         <span className="block">{item.line1}</span>
-                        <span className="block">{item.line2}</span>
+                        {item.line2 ? <span className="block">{item.line2}</span> : null}
                       </h3>
                     </div>
 

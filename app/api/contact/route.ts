@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const DEFAULT_WHATSAPP_NUMBER = "918807457959";
+const TARGET_EMAIL = "contact@growthenzyme.com";
 const MAX_INQUIRIES_PER_24H = 3;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
 const MIN_SUBMIT_TIME_MS = 1200;
 const MAX_BODY_BYTES = 16_384;
-const COOKIE_NAME = "ge_wa_inq";
+const COOKIE_NAME = "ge_contact_inq";
 const MAX_TRACKED_IPS = 10_000;
 
 declare global {
@@ -69,12 +69,6 @@ async function verifyAndParseCookie(
     .map((part) => Number(part))
     .filter((n) => Number.isFinite(n));
   return pruneRecent(parsed, now).slice(-MAX_INQUIRIES_PER_24H);
-}
-
-function normalizeWhatsAppNumber(raw?: string): string {
-  const digits = (raw || "").replace(/\D/g, "");
-  if (digits.length === 10) return `91${digits}`;
-  return digits.length >= 11 ? digits : DEFAULT_WHATSAPP_NUMBER;
 }
 
 function getClientIp(req: NextRequest): string {
@@ -199,10 +193,6 @@ export async function POST(req: NextRequest) {
       ? body.service.trim()
       : "Performance Marketing";
   const brief = typeof body.brief === "string" ? body.brief.trim() : "";
-  const ownerPhone =
-    typeof body.ownerPhone === "string"
-      ? normalizeWhatsAppNumber(body.ownerPhone)
-      : DEFAULT_WHATSAPP_NUMBER;
 
   if (!name || !email || !phone || !brief) {
     return NextResponse.json(
@@ -289,25 +279,94 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const subject = `New Project Inquiry: ${service} — ${name}`;
+  const lines = [
+    "Hello Growth Enzyme! I'd like to discuss a project.",
+    "",
+    `Name: ${name}`,
+    ...(company ? [`Company / Brand: ${company}`] : []),
+    `Email: ${email}`,
+    `Phone / WhatsApp: ${phone}`,
+    `Service Interest: ${service}`,
+    "",
+    "Project Brief / Objectives:",
+    brief,
+  ];
+  const textBody = lines.join("\n");
+  const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${encodeURIComponent(
+    subject
+  )}&body=${encodeURIComponent(textBody)}`;
+
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
+  let delivered: "server" | "mailto" = "mailto";
+
+  if (resendApiKey) {
+    const fromEmail =
+      process.env.CONTACT_FROM_EMAIL?.trim() ||
+      "Growth Enzyme <onboarding@resend.dev>";
+
+    const resendRes = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [TARGET_EMAIL],
+        reply_to: email,
+        subject,
+        text: textBody,
+      }),
+    });
+
+    if (!resendRes.ok) {
+      return NextResponse.json(
+        {
+          error:
+            "Unable to deliver your inquiry right now. Please try emailing contact@growthenzyme.com directly.",
+        },
+        { status: 502 }
+      );
+    }
+
+    delivered = "server";
+  } else if (webhookUrl) {
+    const webhookRes = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        to: TARGET_EMAIL,
+        name,
+        company,
+        email,
+        phone,
+        service,
+        brief,
+        subject,
+        submittedAt: new Date(now).toISOString(),
+      }),
+    });
+
+    if (!webhookRes.ok) {
+      return NextResponse.json(
+        {
+          error:
+            "Unable to deliver your inquiry right now. Please try emailing contact@growthenzyme.com directly.",
+        },
+        { status: 502 }
+      );
+    }
+
+    delivered = "server";
+  }
+
   const nextIpRecent = [...ipRecent, now].slice(-MAX_INQUIRIES_PER_24H);
   const nextCookieRecent = [...cookieRecent, now].slice(-MAX_INQUIRIES_PER_24H);
   if (ip !== "unknown") {
     rateMap.set(ip, nextIpRecent);
   }
-
-  const lines = [
-    "Hello Growth Enzyme! I'd like to discuss a project.",
-    "",
-    `*Name:* ${name}`,
-    ...(company ? [`*Company / Brand:* ${company}`] : []),
-    `*Email:* ${email}`,
-    `*Phone / WhatsApp:* ${phone}`,
-    `*Service Interest:* ${service}`,
-    `*Project Brief:* ${brief}`,
-  ];
-  const whatsappUrl = `https://wa.me/${ownerPhone}?text=${encodeURIComponent(
-    lines.join("\n")
-  )}`;
 
   const remaining = Math.max(
     0,
@@ -319,7 +378,8 @@ export async function POST(req: NextRequest) {
 
   const response = NextResponse.json({
     ok: true,
-    whatsappUrl,
+    delivered,
+    ...(delivered === "mailto" ? { mailtoUrl } : {}),
     remaining,
   });
 

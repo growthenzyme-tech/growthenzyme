@@ -10,64 +10,68 @@ import "./hero-fonts.css";
 gsap.registerPlugin(useGSAP);
 
 /**
- * Reusable catalog of user-uploaded Full HD fast-decode video clips.
- * Zero reference images or duplicated stock media.
+ * Reusable catalog of Full HD fast-decode video clips split from IMG_9030.MP4.
  */
 export const UPLOADED_VIDEOS = {
-  girl: {
-    src: "/videos/hero/girl.mp4",
-    objectPos: "object-[center_20%]",
-    label: "Creator with notebook presenting to tripod camera",
+  briefing: {
+    src: "/videos/hero/briefing.mp4",
+    objectPos: "object-[center_30%]",
+    label: "Creative team briefing on location before shoot",
   },
-  reels: {
-    src: "/videos/hero/reels.mp4",
-    objectPos: "object-[center_22%]",
-    label: "Creators filming kitchen social reel",
+  "gimbal-team": {
+    src: "/videos/hero/gimbal-team.mp4",
+    objectPos: "object-[35%_30%]",
+    label: "Videographer filming restaurant team with Ronin gimbal",
   },
-  "hero-first": {
-    src: "/videos/hero/hero-first.mp4",
+  "ots-host": {
+    src: "/videos/hero/ots-host.mp4",
+    objectPos: "object-[65%_35%]",
+    label: "Over-the-shoulder camera shot framing presenter",
+  },
+  "ots-booth": {
+    src: "/videos/hero/ots-booth.mp4",
+    objectPos: "object-[35%_40%]",
+    label: "Camera operator filming diners at booth table",
+  },
+  "setup-desk": {
+    src: "/videos/hero/setup-desk.mp4",
     objectPos: "object-center",
-    label: "Rally car driving through splash",
+    label: "Production desk with editing laptop, gimbal rig, and mobile setup",
   },
-  food: {
-    src: "/videos/hero/food.mp4",
+  "bts-table": {
+    src: "/videos/hero/bts-table.mp4",
+    objectPos: "object-[40%_35%]",
+    label: "Behind-the-scenes camera crew capturing table shoot",
+  },
+  "kitchen-flame": {
+    src: "/videos/hero/kitchen-flame.mp4",
+    objectPos: "object-[48%_40%]",
+    label: "Cinematographer capturing dramatic pan flame in kitchen",
+  },
+  "spice-pour": {
+    src: "/videos/hero/spice-pour.mp4",
     objectPos: "object-center",
-    label: "Smartphone filming cafe food and coffee",
+    label: "Creative macro shot of spices pouring over camera lens",
   },
-  cake: {
-    src: "/videos/hero/cake.mp4",
+  "chef-prep": {
+    src: "/videos/hero/chef-prep.mp4",
+    objectPos: "object-[60%_50%]",
+    label: "Chef plating dish in studio kitchen",
+  },
+  "overhead-plating": {
+    src: "/videos/hero/overhead-plating.mp4",
+    objectPos: "object-[55%_55%]",
+    label: "Overhead camera filming freshly plated signature dish",
+  },
+  "wok-fire": {
+    src: "/videos/hero/wok-fire.mp4",
+    objectPos: "object-[40%_35%]",
+    label: "Chef tossing flaming wok during commercial kitchen shoot",
+  },
+  "table-spread": {
+    src: "/videos/hero/table-spread.mp4",
     objectPos: "object-center",
-    label: "Close-up drip berry cake pour",
-  },
-  take: {
-    src: "/videos/hero/take.mp4",
-    objectPos: "object-center",
-    label: "Production clapperboard slate Scene #2",
-  },
-  shooting: {
-    src: "/videos/hero/shooting.mp4",
-    objectPos: "object-[center_22%]",
-    label: "Photographer shooting talent in brick studio",
-  },
-  cam: {
-    src: "/videos/hero/cam.mp4",
-    objectPos: "object-[center_52%]",
-    label: "Gimbal camera rig close-up",
-  },
-  contents: {
-    src: "/videos/hero/contents.mp4",
-    objectPos: "object-center",
-    label: "Creator recording social reel in ring light",
-  },
-  shootin: {
-    src: "/videos/hero/shootin.mp4",
-    objectPos: "object-[center_62%]",
-    label: "Creator framing tabletop product under softbox",
-  },
-  model: {
-    src: "/videos/hero/model.mp4",
-    objectPos: "object-[center_55%]",
-    label: "Studio fashion photoshoot on seamless backdrop",
+    label: "Pan across freshly served dishes and beverages",
   },
 } as const;
 
@@ -92,12 +96,27 @@ interface LayoutCue {
 const TOTAL_DURATION = 9.9;
 
 const SLOT_VIDEOS: Record<SlotId, readonly VideoKey[]> = {
-  full: ["girl", "reels", "take", "shooting", "contents"],
-  "s2-l": ["hero-first", "girl", "contents", "take", "food", "shootin"],
-  "s2-r": ["food", "cake", "shootin", "model", "contents"],
-  "s3-l": ["reels", "take"],
-  "s3-c": ["cam"],
-  "s3-r": ["shootin", "food"],
+  full: ["briefing", "gimbal-team", "kitchen-flame", "overhead-plating", "wok-fire"],
+  "s2-l": [
+    "setup-desk",
+    "wok-fire",
+    "chef-prep",
+    "ots-host",
+    "bts-table",
+    "table-spread",
+    "overhead-plating",
+  ],
+  "s2-r": [
+    "ots-host",
+    "spice-pour",
+    "table-spread",
+    "wok-fire",
+    "ots-booth",
+    "setup-desk",
+  ],
+  "s3-l": ["spice-pour", "gimbal-team"],
+  "s3-c": ["wok-fire", "kitchen-flame"],
+  "s3-r": ["overhead-plating", "chef-prep"],
 };
 
 const LAYOUT_CUES: readonly LayoutCue[] = [
@@ -109,94 +128,85 @@ const LAYOUT_CUES: readonly LayoutCue[] = [
   { at: 5.7, mode: "split2" },
   { at: 6.7, mode: "split3" },
   { at: 7.42, mode: "split2" },
-  { at: 9.5, mode: "full" },
+  { at: 9.4, mode: "full" },
 ];
 
 const CLIP_CUES: readonly ClipCue[] = [
-  // 0.00s – 0.60s: Full-screen opening STRICTLY with girl.mp4 (0.3s–0.6s)
+  // 0.00s – 1.05s: Full-screen opening briefing -> gimbal team
   {
     at: 0,
     slot: "full",
-    video: "girl",
-    dur: 0.6,
+    video: "briefing",
+    dur: 0.55,
     fromScale: 1.0,
     toScale: 1.025,
   },
-  // 0.60s – 1.05s: Full-screen reels.mp4 cut
   {
-    at: 0.6,
+    at: 0.55,
     slot: "full",
-    video: "reels",
-    dur: 0.45,
-    fromScale: 1.0,
-    toScale: 1.025,
-  },
-
-  // 1.05s – 2.40s: Crisp 2-column split (hero-first 0.35s -> contents | food -> cake)
-  {
-    at: 1.05,
-    slot: "s2-l",
-    video: "hero-first",
-    dur: 0.35,
-    fromScale: 1.0,
-    toScale: 1.02,
-  },
-  {
-    at: 1.4,
-    slot: "s2-l",
-    video: "contents",
-    dur: 1.0,
-    fromScale: 1.0,
-    toScale: 1.025,
-  },
-  {
-    at: 1.05,
-    slot: "s2-r",
-    video: "food",
-    dur: 0.65,
-    fromScale: 1.0,
-    toScale: 1.025,
-  },
-  {
-    at: 1.7,
-    slot: "s2-r",
-    video: "cake",
-    dur: 0.7,
-    fromScale: 1.0,
-    toScale: 1.025,
-  },
-
-  // 2.40s – 4.10s: Full-bleed production sequence
-  {
-    at: 2.4,
-    slot: "full",
-    video: "take",
-    dur: 0.6,
-    fromScale: 1.02,
-    toScale: 1.0,
-  },
-  {
-    at: 3.0,
-    slot: "full",
-    video: "shooting",
+    video: "gimbal-team",
     dur: 0.5,
     fromScale: 1.0,
     toScale: 1.025,
   },
+
+  // 1.05s – 2.40s: 2-column split (setup-desk -> wok-fire | ots-host -> spice-pour)
   {
-    at: 3.5,
-    slot: "full",
-    video: "contents",
-    dur: 0.6,
+    at: 1.05,
+    slot: "s2-l",
+    video: "setup-desk",
+    dur: 0.55,
+    fromScale: 1.0,
+    toScale: 1.02,
+  },
+  {
+    at: 1.6,
+    slot: "s2-l",
+    video: "wok-fire",
+    dur: 0.8,
+    fromScale: 1.0,
+    toScale: 1.025,
+  },
+  {
+    at: 1.05,
+    slot: "s2-r",
+    video: "ots-host",
+    dur: 0.5,
+    fromScale: 1.0,
+    toScale: 1.02,
+  },
+  {
+    at: 1.55,
+    slot: "s2-r",
+    video: "spice-pour",
+    dur: 0.85,
     fromScale: 1.0,
     toScale: 1.025,
   },
 
-  // 4.10s – 4.75s: 2-column creator split
+  // 2.40s – 4.10s: Full-bleed kitchen flame -> overhead dish cinematography
+  {
+    at: 2.4,
+    slot: "full",
+    video: "kitchen-flame",
+    dur: 0.8,
+    fromScale: 1.02,
+    toScale: 1.0,
+  },
+  {
+    at: 3.2,
+    slot: "full",
+    video: "overhead-plating",
+    dur: 0.9,
+    fromScale: 1.0,
+    toScale: 1.025,
+  },
+
+  // 4.10s – 4.75s: 2-column split (chef-prep | table-spread)
   {
     at: 4.1,
     slot: "s2-l",
-    video: "girl",
+    video: "chef-prep",
     dur: 0.65,
     fromScale: 1.0,
     toScale: 1.025,
@@ -204,17 +214,17 @@ const CLIP_CUES: readonly ClipCue[] = [
   {
     at: 4.1,
     slot: "s2-r",
-    video: "shootin",
+    video: "table-spread",
     dur: 0.65,
     fromScale: 1.02,
     toScale: 1.0,
   },
 
-  // 4.75s – 5.70s: 3-column BTS triptych
+  // 4.75s – 5.70s: 3-column BTS & culinary triptych
   {
     at: 4.75,
     slot: "s3-l",
-    video: "reels",
+    video: "spice-pour",
     dur: 0.95,
     fromScale: 1.0,
     toScale: 1.025,
@@ -222,7 +232,7 @@ const CLIP_CUES: readonly ClipCue[] = [
   {
     at: 4.75,
     slot: "s3-c",
-    video: "cam",
+    video: "wok-fire",
     dur: 0.95,
     fromScale: 1.0,
     toScale: 1.025,
@@ -230,33 +240,33 @@ const CLIP_CUES: readonly ClipCue[] = [
   {
     at: 4.75,
     slot: "s3-r",
-    video: "shootin",
+    video: "overhead-plating",
     dur: 0.95,
     fromScale: 1.02,
     toScale: 1.0,
   },
 
-  // 5.70s – 6.70s: 2-column split (hero-first 0.35s -> take | model)
+  // 5.70s – 6.70s: 2-column split (ots-host -> bts-table | wok-fire)
   {
     at: 5.7,
     slot: "s2-l",
-    video: "hero-first",
-    dur: 0.35,
+    video: "ots-host",
+    dur: 0.5,
     fromScale: 1.0,
     toScale: 1.02,
   },
   {
-    at: 6.05,
+    at: 6.2,
     slot: "s2-l",
-    video: "take",
-    dur: 0.65,
+    video: "bts-table",
+    dur: 0.5,
     fromScale: 1.02,
     toScale: 1.0,
   },
   {
     at: 5.7,
     slot: "s2-r",
-    video: "model",
+    video: "wok-fire",
     dur: 1.0,
     fromScale: 1.0,
     toScale: 1.025,
@@ -266,7 +276,7 @@ const CLIP_CUES: readonly ClipCue[] = [
   {
     at: 6.7,
     slot: "s3-l",
-    video: "take",
+    video: "gimbal-team",
     dur: 0.72,
     fromScale: 1.02,
     toScale: 1.0,
@@ -274,7 +284,7 @@ const CLIP_CUES: readonly ClipCue[] = [
   {
     at: 6.7,
     slot: "s3-c",
-    video: "cam",
+    video: "kitchen-flame",
     dur: 0.72,
     fromScale: 1.0,
     toScale: 1.02,
@@ -282,44 +292,60 @@ const CLIP_CUES: readonly ClipCue[] = [
   {
     at: 6.7,
     slot: "s3-r",
-    video: "food",
+    video: "chef-prep",
     dur: 0.72,
     fromScale: 1.02,
     toScale: 1.0,
   },
 
-  // 7.42s – 9.50s: Closing 2-column split
+  // 7.42s – 9.40s: Closing 2-column split
   {
     at: 7.42,
     slot: "s2-l",
-    video: "food",
-    dur: 1.28,
-    fromScale: 1.0,
-    toScale: 1.025,
-  },
-  {
-    at: 7.42,
-    slot: "s2-r",
-    video: "contents",
-    dur: 2.08,
-    fromScale: 1.02,
-    toScale: 1.0,
-  },
-  {
-    at: 8.7,
-    slot: "s2-l",
-    video: "shootin",
+    video: "table-spread",
     dur: 0.8,
     fromScale: 1.0,
     toScale: 1.025,
   },
-
-  // 9.50s – 9.90s: Full-bleed studio wrap cutting cleanly to girl.mp4 on loop
   {
-    at: 9.5,
+    at: 8.22,
+    slot: "s2-l",
+    video: "overhead-plating",
+    dur: 1.18,
+    fromScale: 1.02,
+    toScale: 1.0,
+  },
+  {
+    at: 7.42,
+    slot: "s2-r",
+    video: "ots-booth",
+    dur: 0.5,
+    fromScale: 1.0,
+    toScale: 1.02,
+  },
+  {
+    at: 7.92,
+    slot: "s2-r",
+    video: "setup-desk",
+    dur: 0.55,
+    fromScale: 1.02,
+    toScale: 1.0,
+  },
+  {
+    at: 8.47,
+    slot: "s2-r",
+    video: "spice-pour",
+    dur: 0.93,
+    fromScale: 1.0,
+    toScale: 1.025,
+  },
+
+  // 9.40s – 9.90s: Full-bleed wok fire finale cutting cleanly to briefing.mp4 on loop
+  {
+    at: 9.4,
     slot: "full",
-    video: "shooting",
-    dur: 0.4,
+    video: "wok-fire",
+    dur: 0.5,
     fromScale: 1.02,
     toScale: 1.0,
   },
@@ -458,9 +484,9 @@ export default function Hero() {
           playVideo(vid);
         };
 
-        // Initialize strict exclusive state: ONLY full + girl.mp4 visible at t=0
+        // Initialize strict exclusive state: ONLY full + briefing.mp4 visible at t=0
         activateLayout("full");
-        activateClip("full", "girl");
+        activateClip("full", "briefing");
         gsap.set(q(".hero-layer"), { force3D: true });
 
         // Master 9.90s timeline with clean hard cuts and zero underlying video playback
@@ -500,7 +526,7 @@ export default function Hero() {
 
           timelineStarted = true;
           activateLayout("full");
-          activateClip("full", "girl");
+          activateClip("full", "briefing");
           tl.play(0);
         };
         const startDelay = gsap.delayedCall(1.4, startTimeline);
@@ -590,9 +616,9 @@ export default function Hero() {
     >
       {/* Steady Full HD GPU video canvas — clean natural HD color & crisp contrast */}
       <div className="hero-rig transform-gpu relative h-full w-full [filter:brightness(1.02)_contrast(1.16)_saturate(1.05)]">
-        {/* Full-frame single shot layer (active at t=0 with ONLY girl.mp4) */}
+        {/* Full-frame single shot layer (active at t=0 with ONLY briefing.mp4) */}
         <div className="layout-full absolute inset-0 z-10">
-          <VideoSlot slotId="full" initialVideo="girl" />
+          <VideoSlot slotId="full" initialVideo="briefing" />
         </div>
 
         {/* 2-Column 50/50 responsive split layer */}
@@ -600,8 +626,8 @@ export default function Hero() {
           className="layout-split2 absolute inset-0 z-20 grid grid-cols-1 grid-rows-2 gap-0 sm:grid-cols-2 sm:grid-rows-1"
           style={{ display: "none", opacity: 0 }}
         >
-          <VideoSlot slotId="s2-l" initialVideo="hero-first" />
-          <VideoSlot slotId="s2-r" initialVideo="food" />
+          <VideoSlot slotId="s2-l" initialVideo="setup-desk" />
+          <VideoSlot slotId="s2-r" initialVideo="ots-host" />
         </div>
 
         {/* 3-Column 33/33/33 responsive triptych layer */}
@@ -609,9 +635,9 @@ export default function Hero() {
           className="layout-split3 absolute inset-0 z-30 grid grid-cols-1 grid-rows-3 gap-0 sm:grid-cols-3 sm:grid-rows-1"
           style={{ display: "none", opacity: 0 }}
         >
-          <VideoSlot slotId="s3-l" initialVideo="reels" />
-          <VideoSlot slotId="s3-c" initialVideo="cam" />
-          <VideoSlot slotId="s3-r" initialVideo="shootin" />
+          <VideoSlot slotId="s3-l" initialVideo="spice-pour" />
+          <VideoSlot slotId="s3-c" initialVideo="wok-fire" />
+          <VideoSlot slotId="s3-r" initialVideo="overhead-plating" />
         </div>
       </div>
 

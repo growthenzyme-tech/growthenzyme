@@ -7,17 +7,16 @@ import {
   ChevronDown,
   Loader2,
   Mail,
-  MessageCircle,
   Phone,
   Send,
   Sparkles,
 } from "lucide-react";
 import Footer from "@/app/components/sections/Footer";
 
-const DEFAULT_WHATSAPP_NUMBER = "918807457959";
+const TARGET_EMAIL = "contact@growthenzyme.com";
 const MAX_INQUIRIES_PER_24H = 3;
 const WINDOW_MS = 24 * 60 * 60 * 1000;
-const STORAGE_KEY = "ge_wa_inquiries_v1";
+const STORAGE_KEY = "ge_contact_inquiries_v1";
 
 function getRecentClientTimestamps(): number[] {
   try {
@@ -59,6 +58,9 @@ const SERVICE_OPTIONS = [
   "Search Engine Optimisation (SEO)",
   "Web Design & Development",
   "Video Production & Editing",
+  "Mobile App Development",
+  "Custom Software Development",
+  "Social Media Management",
   "Full-Funnel Growth Package",
 ] as const;
 
@@ -80,7 +82,8 @@ function ContactFormSection() {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [deliveryMode, setDeliveryMode] = useState<"server" | "mailto">("mailto");
+  const [mailtoUrl, setMailtoUrl] = useState("");
   const [remainingToday, setRemainingToday] = useState<number | null>(null);
   const [error, setError] = useState("");
   const formLoadedAtRef = useRef<number>(0);
@@ -135,7 +138,6 @@ function ContactFormSection() {
           phone: cleanPhone,
           service,
           brief: cleanBrief,
-          ownerPhone: DEFAULT_WHATSAPP_NUMBER,
           formLoadedAt: formLoadedAtRef.current || Date.now(),
           website,
         }),
@@ -143,12 +145,17 @@ function ContactFormSection() {
 
       const data = (await res.json()) as {
         ok?: boolean;
-        whatsappUrl?: string;
+        delivered?: "server" | "mailto";
+        mailtoUrl?: string;
         remaining?: number;
         error?: string;
       };
 
-      if (!res.ok || !data.whatsappUrl) {
+      if (
+        !res.ok ||
+        !data.ok ||
+        (data.delivered !== "server" && !data.mailtoUrl)
+      ) {
         setError(
           data.error ||
             "Unable to process your inquiry right now. Please try again shortly."
@@ -157,7 +164,9 @@ function ContactFormSection() {
       }
 
       saveClientTimestamp(Date.now());
-      setWhatsappUrl(data.whatsappUrl);
+      const mode = data.delivered === "server" ? "server" : "mailto";
+      setDeliveryMode(mode);
+      setMailtoUrl(data.mailtoUrl || "");
       setRemainingToday(
         typeof data.remaining === "number" ? data.remaining : null
       );
@@ -168,7 +177,9 @@ function ContactFormSection() {
       setPhone("");
       setBrief("");
 
-      window.open(data.whatsappUrl, "_blank", "noopener,noreferrer");
+      if (mode === "mailto" && data.mailtoUrl) {
+        window.location.href = data.mailtoUrl;
+      }
     } catch (err) {
       console.error("Project inquiry submission error:", err);
       setError(
@@ -249,10 +260,28 @@ function ContactFormSection() {
                   <CheckCircle2 className="h-7 w-7" strokeWidth={2.2} aria-hidden="true" />
                 </div>
                 <h2 className="font-heading mt-4 text-2xl font-extrabold text-brand-deep">
-                  Ready on WhatsApp!
+                  {deliveryMode === "server"
+                    ? "Inquiry Sent!"
+                    : "Email Ready to Send!"}
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-text-muted sm:text-base">
-                  WhatsApp was opened with your pre-filled inquiry. If it didn&apos;t open automatically, click below to send directly.
+                  {deliveryMode === "server" ? (
+                    <>
+                      Your project inquiry has been sent to{" "}
+                      <span className="font-semibold text-brand-indigo">
+                        {TARGET_EMAIL}
+                      </span>
+                      . We reply within 24 business hours.
+                    </>
+                  ) : (
+                    <>
+                      Your email app was opened with your pre-filled inquiry to{" "}
+                      <span className="font-semibold text-brand-indigo">
+                        {TARGET_EMAIL}
+                      </span>
+                      . If it didn&apos;t open automatically, click below to send directly.
+                    </>
+                  )}
                   {remainingToday !== null && (
                     <span className="mt-1 block text-xs font-semibold text-brand-indigo">
                       {remainingToday} of {MAX_INQUIRIES_PER_24H} inquiries remaining in the next 24 hours.
@@ -260,20 +289,21 @@ function ContactFormSection() {
                   )}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                  {whatsappUrl && (
+                  {deliveryMode === "mailto" && mailtoUrl && (
                     <a
-                      href={whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={mailtoUrl}
                       className="font-instrument inline-flex items-center justify-center gap-2 rounded-xl bg-brand-lime px-6 py-3 text-sm font-extrabold text-text shadow-[0_4px_0_var(--brand-indigo)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-green hover:text-on-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     >
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Send via WhatsApp
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                      Send via Email
                     </a>
                   )}
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setSubmitted(false);
+                      setMailtoUrl("");
+                    }}
                     className="font-instrument inline-flex cursor-pointer items-center justify-center rounded-xl bg-brand-blue px-6 py-3 text-sm font-bold text-on-blue shadow-[0_4px_0_var(--brand-indigo)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand-indigo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                   >
                     Send Another Inquiry
